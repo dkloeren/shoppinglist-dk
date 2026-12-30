@@ -50,7 +50,7 @@ Ab jetzt startest du die App über das gelbe Listen-Icon.
 ## Update auf eine neue Version
 
 1. Vorher in der App sichern: **⋮ → Alles als Datei sichern**, und die Datei z. B. in „Dateien“ ablegen.
-2. Im GitHub-Repository **Add file → Upload files** und die neue `index.html` hochladen. Sie ersetzt die alte. Dann **Commit changes**.
+2. Im GitHub-Repository **Add file → Upload files** und die neue `index.html` und `sw.js` hochladen. Sie ersetzen die alten. Dann **Commit changes**.
 3. Etwa zehn Minuten warten, so lange hält GitHub die alte Version noch vor. Dann die App auf dem iPhone mit Internetverbindung öffnen. Zeigt sie noch die alte Version, schließ sie ganz (vom unteren Rand hochwischen und die App wegschieben) und öffne sie erneut.
 
 Deine Einträge bleiben bei einem Update erhalten. Die Sicherung ist nur zur Vorsicht.
@@ -62,7 +62,28 @@ Deine Einträge bleiben bei einem Update erhalten. Die Sicherung ist nur zur Vor
 - **Sichern:** ⋮ → **Alles als Datei sichern**, dann z. B. „In Dateien sichern“ oder per AirDrop verschicken.
 - **Laden:** ⋮ → **Sicherung importieren** und die Datei auswählen. Gleich danach kannst du das noch mit **Rückgängig** zurücknehmen.
 
-Die Sicherung enthält Liste, Kategorien, Aktiv-Profile, Sortierung und Status.
+Die Sicherung enthält Liste, Kategorien, Unterlisten, Sortierung, Status und die Preise aus den Kassenbons. Den API-Key enthält sie nicht.
+
+---
+
+## Kassenbons einlesen
+
+**⋮ → Kassenbon einlesen**, dann einen Weg wählen:
+
+- **Mit KI:** API-Key auf [console.anthropic.com](https://console.anthropic.com) anlegen (kostenpflichtig, am besten mit Ausgabenlimit) und einmal in der App eintragen. Das Foto geht an Anthropic. Den Key niemals in eine Datei im GitHub-Repository schreiben.
+- **Auf dem Gerät (Tesseract):** kostenlos, das Foto bleibt auf dem iPhone. Beim ersten Mal ist Internet nötig. Ungenauer als die KI.
+
+Danach prüfst du Laden, Datum und alle Positionen und tippst **Speichern**. Die Preisdatei sicherst du unter **⋮ → Bons und Preise**.
+
+**Preisverlauf:** beim Bearbeiten eines Produkts oder unter **⋮ → Bons und Preise**. Die dicke Linie ist der Normalpreis, orange Punkte sind Angebote.
+
+**Kostenschätzung:** die Zeile „≈ … €“ über der Liste antippen. Dort steht, wie sich die Summe zusammensetzt.
+
+---
+
+## Schätzpreise
+
+**⋮ → Mitgelieferte Schätzpreise laden.** Danach gilt für jeden Artikel ohne eigenen Preis eine Schätzung (mit ~ markiert). Ändern kannst du sie unter „Element bearbeiten“. Neue Schätzungen lädst du als Datei über **Schätzpreise aus Datei laden**; sie ersetzen die alten je Artikel. Deine bezahlten Preise bleiben getrennt. **Export für KI oder andere App** speichert alle Elemente mit Menge, Einheit und Schätzpreisen samt Anleitung für die KI; die angepasste Datei lädst du genauso wieder.
 
 ---
 

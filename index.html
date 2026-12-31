@@ -92,6 +92,8 @@ h1{flex:1;min-width:0;font-size:23px;font-weight:700;letter-spacing:-.02em;white
 #titlebtn{display:flex;align-items:center;gap:4px;max-width:100%;min-height:44px;font-weight:inherit}
 #title{overflow:hidden;text-overflow:ellipsis}
 #titlebtn .i{width:18px;height:18px;stroke-width:2.6;color:var(--tint)}
+#bar #kbon{width:64px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600}#bar #kbon[hidden]{display:none}#bar #kbon .i{width:20px;height:20px}
+#bar #allbtn[hidden],#bar #allakt[hidden]{display:none}body.kauf #bar #kbon,body.kauf #bar #ksave{flex:1;width:auto}
 #bar #ksave{width:94px;padding:0 8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600;line-height:1.15}
 
 /* Aufklapp-Menüs (Listen, Sortierung) */
@@ -192,6 +194,12 @@ body[data-modus="dunkel"]{--offen:color-mix(in srgb,var(--accent) 9%,var(--card)
 :where(body.kauf,body.hide-done,body.akt-sort) .row{background:var(--card)}
 .row.marked{background:color-mix(in srgb,var(--accent) 30%,var(--card))}
 #selwrap{position:relative;z-index:3;height:0}
+/* Bearbeiten-Modus: rechts über den Elementen „Alles wählen“, nach vollständiger Auswahl „Löschen“ */
+#editrow{display:flex;justify-content:flex-end;flex:none;padding:2px 12px 6px}#editrow[hidden]{display:none}
+#allewahl{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:var(--r);background:var(--card);color:var(--tint);font-size:14px;font-weight:600}
+#allewahl.weg{background:var(--danger);color:#fff}
+#allewahl .i{width:18px;height:18px}
+body.editing #selbar{top:4px}
 #selbar{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:max-content;display:flex;align-items:center;gap:2px;padding:5px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);white-space:nowrap}
 #seldel{display:flex;align-items:center;gap:6px;min-height:40px;margin-left:4px;padding:0 12px;border-radius:var(--r);background:var(--danger);color:#fff;font-weight:600}
 #seldel .i{width:20px;height:20px}
@@ -235,6 +243,9 @@ body[data-modus="dunkel"]{--offen:color-mix(in srgb,var(--accent) 9%,var(--card)
 .gfilter{margin-top:14px}
 .gfilter .chip{--c:var(--accent)}
 .gfilter .chip[aria-pressed="true"]{color:var(--on-accent)}
+.gfilter .chip.kchip[aria-pressed="true"]{color:#1c1c1e}
+.fteil>.note{margin:0 0 8px}.fteil .gfilter{margin-top:0}.fteil .gfilter+.gfilter{margin-top:10px}
+.fteil+.fteil{margin-top:16px;padding-top:14px;border-top:.5px solid var(--sep)}
 
 /* Symbol-Kacheln */
 .symtabs{margin-top:14px}.symtabs .chip{--c:var(--accent)}.symtabs .chip[aria-pressed="true"]{color:var(--on-accent)}
@@ -272,6 +283,7 @@ h2.obergruppe{font-size:19px;font-weight:700;color:var(--ink)}
 .tile.imp .dd small{font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .tile .stern{position:absolute;top:0;right:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--faint);z-index:1}
 .tile .stern .i{width:17px;height:17px}
+.tile .stern.pstern{right:auto;left:0}
 .stern[aria-pressed="true"],.tile .stern[aria-pressed="true"]{color:var(--tint)}
 .stern[aria-pressed="true"] .i{fill:currentColor}
 .btn.stern[aria-pressed="true"]{background:none}
@@ -313,6 +325,8 @@ input[type=range]{width:100%;height:36px;accent-color:var(--tint);cursor:pointer
 .group:has([data-tag="show"]:not(:checked)) .sub{opacity:.4;pointer-events:none}
 
 /* Liste bearbeiten */
+#sortbtn{position:relative}#sortbtn.gefiltert::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--tint)}
+#sortlist{max-height:75vh;overflow-y:auto}
 .member .ctl,.selbar{display:flex;align-items:center;gap:8px;flex:none}
 .selbar{justify-content:flex-end;padding:0 14px 6px}
 #allsel{width:40px;margin:0 -8px}
@@ -326,11 +340,18 @@ input[type=range]{width:100%;height:36px;accent-color:var(--tint);cursor:pointer
 /* Kassenbon */
 .ptag{opacity:.75}
 .field select,.bpos input,.bpos select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:.5px solid var(--sep);border-radius:9px;padding:8px}
-.field select,#bladen,#bdatum,#bsumme,#apikey,#gwunsch{width:100%;min-width:0;background:var(--card);font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:var(--r);padding:12px}
+.field select,#bladen,#bdatum,#bsumme,#ename,#edatum,#esumme,#apikey,#gwunsch{width:100%;min-width:0;background:var(--card);font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:var(--r);padding:12px}
 .bpos{background:var(--card);border-radius:var(--r);padding:8px 10px 10px;margin-bottom:8px}
 .bkopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bpos input.btext{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:16px}
 .del2{flex:none;width:34px;min-width:34px;height:34px}
+#bonabgleich .sheethead .btn{min-width:44px;min-height:40px;font-size:20px}.bzeile .sym{flex:none;width:32px;display:flex;justify-content:center;font-size:24px}.bzeile .sym>*{max-width:32px;max-height:32px}.bfertig{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.lchip{display:flex;align-items:center;gap:6px;min-height:36px;padding:3px 11px 3px 6px;border-radius:18px;border:1.5px solid var(--sep);background:transparent;color:var(--mute);font:inherit;font-size:14px}
+.lchip[aria-pressed=true]{border-color:var(--ok);background:var(--card);color:var(--ink)}.lchip.aus{opacity:.55}.lchip.weg{border-color:var(--danger,#ff453a)}.lchip:disabled{opacity:.35}
+.lchip .sym{flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:18px}.lchip .sym>*{max-width:24px;max-height:24px}.lchip small{color:var(--mute);font-size:12px}.lchip .i{width:16px;height:16px}
+.lgruppe{border-bottom:.5px solid var(--sep)}.lkopf{display:flex;align-items:center;gap:8px}.lkopf .grow{flex:1;display:flex;justify-content:flex-start;padding-left:2px;align-items:center;gap:8px;min-height:44px;text-align:left;font-size:15px;color:var(--ink)}.lkopf .grow small{color:var(--mute)}.lkopf .grow .i{width:16px;height:16px}.lalle{font-size:14px;min-height:44px}
+.epos .ename,.epos .emenge{flex:1;min-width:0}.epos .epreis{width:6em;text-align:right}
 .bwahl{display:flex;align-items:center;gap:6px;margin:6px 0}
 .bprod{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:inherit;font-size:16px;text-align:left;color:var(--ink);background:var(--bg);border:.5px solid var(--sep);border-radius:9px;padding:6px 8px;min-height:44px}
 .bprod .sym{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:22px}.bprod .sym>*{max-width:30px;max-height:30px}
@@ -372,10 +393,17 @@ body:has(#gesamt:not([hidden])) #bar{border-top:.5px solid var(--sep)}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#1c1c1ee8;color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 #toast button{flex:none;color:var(--link);font-weight:700}
 /* schmale Leiste: Zurücksetzen, Rückgängig, Wiederholen */
-.hist{display:flex;flex:none;gap:8px;padding:2px 10px;background:var(--card);border-top:.5px solid var(--sep)}
-.hist button{flex:1;height:36px;display:flex;align-items:center;justify-content:center;color:var(--tint)}
-.hist button:disabled{color:var(--mute);opacity:.4}
-.hist button:not(:disabled):active{opacity:.6}
+/* Änderungsleiste: eingeklappt ist nur die Schnalle zu sehen */
+.hist{flex:none;position:relative;z-index:1;margin-top:-18px;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.hist>*{pointer-events:auto}
+.schnalle{display:flex;justify-content:center;align-items:flex-end;padding-bottom:3px;width:96px;height:18px;margin:0 auto;cursor:grab}
+.schnalle i{width:42px;height:9px;border-radius:5px;border:1px solid var(--faint);background-color:var(--card);background-image:repeating-linear-gradient(90deg,var(--mute) 0 1.5px,transparent 1.5px 4px);background-position:center;background-size:22px 5px;background-repeat:no-repeat}
+.schnalle:active{cursor:grabbing;opacity:.6}
+.hreihe{display:flex;gap:8px;padding:0 10px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .18s ease,visibility .18s}
+.histauf .hreihe{max-height:44px;visibility:visible;padding-bottom:2px;background:var(--card);border-top:.5px solid var(--sep)}
+.hreihe button{flex:1;height:36px;display:flex;align-items:center;justify-content:center;color:var(--tint)}
+.hreihe button:disabled{color:var(--mute);opacity:.4}
+.hreihe button:not(:disabled):active{opacity:.6}
 .layer>.hist:last-child{padding-bottom:calc(env(safe-area-inset-bottom) / var(--z,1) + 2px)}
 #toast{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 body:has(#gesamt:not([hidden])) #toast{bottom:calc(env(safe-area-inset-bottom) + 172px)}
@@ -398,7 +426,8 @@ body.testmodus::after{content:"TEST";position:fixed;top:env(safe-area-inset-top)
 .rzut .eingabe{background:var(--bg)}.rzut .rmenge{padding-left:40px}.rzut .rmenge .eingabe{flex:1;min-width:0}
 .rregler{width:100%;height:32px;accent-color:var(--accent)}.rum:empty{display:none}.rport{min-width:3ch;text-align:center}
 .emenge .eingabe{flex:1;min-width:0}
-.pzeile{display:flex;flex-direction:column;align-items:stretch;gap:8px}.pzeile .eingabe{background:var(--bg);padding:8px 10px}.pzeile .pweiter{align-self:flex-start;display:flex;align-items:center;gap:4px;font-size:14px;padding:2px 0}.pzeile .pweiter .i{width:16px;height:16px}
+.pzeile{display:flex;flex-direction:column;align-items:stretch;gap:8px}.pzeile .eingabe{background:var(--bg);padding:8px 10px}.pbons summary{font-size:14px;color:var(--mute);padding:4px 0;cursor:pointer}.pbons[open]{display:flex;flex-direction:column;gap:8px}
+.pzeile .pweiter{align-self:flex-start;display:flex;align-items:center;gap:4px;font-size:14px;padding:2px 0}.pzeile .pweiter .i{width:16px;height:16px}
 .pkopf{display:flex;align-items:center;gap:8px}.pkopf .grow{flex:1;min-width:0}.pkopf .chip{flex:none;--c:var(--accent)}.pkopf .chip[aria-pressed="true"]{color:var(--on-accent)}
 .pwert{display:flex;align-items:center;gap:6px}.pwert .eingabe{flex:1;min-width:0}.pwert select.eingabe{flex:none;width:92px}.pwert small{flex:none;color:var(--mute)}
 .pang{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
@@ -453,13 +482,14 @@ a.rlink{display:flex;align-items:center;justify-content:center;text-decoration:n
 <div id="app">
   <header>
     <h1><button id="titlebtn" data-a="listen" aria-haspopup="true" aria-expanded="false"><span id="titleicon"></span><span id="title">Einkaufsliste</span><span data-i="down"></span></button></h1>
+    <button class="btn" data-a="produkte" data-i="apfel" aria-label="Produkte" title="Produkte"></button>
     <button class="btn" data-a="gerichteliste" data-i="topf" aria-label="Gerichte" title="Gerichte"></button>
     <button class="btn" id="sortbtn" data-a="sort" data-i="sort" aria-label="Sortierung" title="Sortierung" aria-haspopup="true"></button>
     <button class="btn" id="editmode" data-a="editmode" data-i="pencil" aria-label="Bearbeiten-Modus" title="Bearbeiten-Modus" aria-pressed="false"></button>
-    <button class="btn" data-a="cats" aria-label="Kategorien" title="Kategorien"><svg id="catico" class="i" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5"/><rect x="2" y="13" width="9" height="9" rx="2.5"/><rect x="13" y="13" width="9" height="9" rx="2.5"/></svg></button>
     <button class="btn" data-a="menu" data-i="more" aria-label="Menü" title="Menü"></button>
   </header>
   <div id="pwrap" hidden><div id="shade" data-a="closemenu"></div><div class="pop" id="listen"></div><div class="pop" id="sortlist"></div></div>
+  <div id="editrow" hidden><button type="button" id="allewahl"></button></div>
   <div id="selwrap"><div id="selbar" hidden><button class="btn" id="seldone" data-sel="done" aria-label="Als erledigt markieren" title="Erledigt"></button><button class="btn" id="selopen" data-sel="open" aria-label="Als nicht erledigt markieren" title="Nicht erledigt"></button><button class="btn" data-sel="on" aria-label="Aktivieren" title="Aktivieren"><span class="dot on"></span></button><button class="btn" data-sel="off" aria-label="Deaktivieren" title="Deaktivieren"><span class="dot"></span></button><button id="seldel"></button><button class="btn" id="selcancel" aria-label="Auswahl aufheben" title="Abbrechen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div id="list"></div>
   <nav id="bar">
@@ -468,6 +498,7 @@ a.rlink{display:flex;align-items:center;justify-content:center;text-decoration:n
     <button class="btn" id="allakt" data-a="allaktiv"></button>
     <button class="btn" id="hidedone" data-a="hidedone" data-i="eyeoff" aria-label="Erledigte ausblenden" title="Erledigte ausblenden" aria-pressed="false"></button>
     <button class="btn" id="hideoff" data-a="hideoff" data-i="dotoff" aria-label="Inaktive ausblenden" title="Inaktive ausblenden" aria-pressed="false"></button>
+    <button class="btn" id="kbon" data-a="bonfoto" aria-label="Kassenbon fotografieren" hidden></button>
     <button class="btn" id="ksave" data-a="einkauf" hidden>Einkauf speichern</button>
     <button class="btn" id="kauf" data-a="kauf" data-i="cart" aria-label="Aktuellen Einkauf anzeigen" title="Aktueller Einkauf" aria-pressed="false"></button>
   </nav>
@@ -479,7 +510,7 @@ a.rlink{display:flex;align-items:center;justify-content:center;text-decoration:n
 <script>
 /* Version der App. Bei jeder Änderung um 0.0.1 erhöhen (außer es wird anders gewünscht), auch den Cache-Namen in sw.js,
    und im Changelog kurz eintragen: https://claude.ai/artifact/6ihrR2SVAqaWPhg9SEEfHg */
-const APP_VERSION = "0.1.5";
+const APP_VERSION = "0.1.10";
 "use strict";
 /* Grundrezepte der App: Zutaten und Mengen nach der Quelle, Schritte in eigenen Worten; portionen 0 = nicht angegeben */
 const GRUND = {"kimbap":{"portionen":2,"zutaten":[{"name":"Nori","menge":5.0,"einheit":"Stk"},{"name":"Rundkornreis","menge":480.0,"einheit":"ml"},{"name":"Rindfleisch","menge":225.0,"einheit":"g"},{"name":"Karotten","menge":1.0,"einheit":"Stk"},{"name":"Danmuji (eingelegter Rettich)","text":"5 Streifen"},{"name":"Spinat","menge":250.0,"einheit":"g"},{"name":"Eier","menge":3.0,"einheit":"Stk"},{"name":"Knoblauch","text":"3 Zehen"},{"name":"Sojasauce","menge":2.0,"einheit":"TL"},{"name":"Zucker","menge":4.0,"einheit":"TL"},{"name":"Salz","menge":1.5,"einheit":"TL"},{"name":"Pfeffer","menge":0.25,"einheit":"TL"},{"name":"Sesamöl","menge":2.5,"einheit":"EL"},{"name":"Öl","text":"zum Braten"},{"name":"Sesam","text":"zum Bestreuen"}],"zubereitung":[{"text":"480 ml Rundkornreis waschen und garen. Den warmen Reis mit 0,5 TL Salz und 2 TL Sesamöl mischen und abkühlen lassen, bis er nicht mehr dampft.","zutaten":["Rundkornreis","Salz","Sesamöl"]},{"text":"250 g Spinat in kochendem Wasser etwa 30 Sekunden blanchieren, kalt abschrecken und ausdrücken. Mit 2 Zehen gehacktem Knoblauch, 0,5 TL Salz und 2 TL Sesamöl mischen.","zutaten":["Spinat","Knoblauch","Salz","Sesamöl"]},{"text":"1 Karotte in feine Stifte schneiden, mit 0,25 TL Salz mischen und 5–10 Minuten ziehen lassen. Ausdrücken und in etwas Öl etwa 1 Minute anbraten.","zutaten":["Karotten","Salz","Öl"]},{"text":"Das Rindfleisch in etwa 5 mm dicke Streifen schneiden. Mit 2 TL Sojasauce, 1 Zehe Knoblauch, 0,25 TL Pfeffer, 4 TL Zucker und 2 TL Sesamöl marinieren und bei mittlerer bis starker Hitze durchbraten.","zutaten":["Rindfleisch","Sojasauce","Knoblauch","Pfeffer","Zucker","Sesamöl"]},{"text":"3 Eier mit 0,25 TL Salz verquirlen und in einer geölten beschichteten Pfanne bei kleiner Hitze dünn ausbacken. Wenden, sobald die Unterseite fest ist, vom Herd nehmen und etwa 5 Minuten nachgaren. In gut 1 cm breite Streifen schneiden.","zutaten":["Eier","Salz","Öl"]},{"text":"Ein Noriblatt auf die Bambusmatte legen und etwa 180 ml gekochten Reis verteilen, am hinteren Rand 5 cm frei lassen. Rindfleisch, Spinat, Karotte, Ei und 1 Streifen Danmuji in die Mitte legen, fest aufrollen und auf die Naht legen. So 5 Rollen machen.","zutaten":["Nori","Danmuji (eingelegter Rettich)"]},{"text":"Die Rollen mit Sesamöl bestreichen, mit Sesam bestreuen und in etwa 5 mm dicke Scheiben schneiden. Das Messer zwischendurch feucht abwischen.","zutaten":["Sesamöl","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gimbap"}},"japchae":{"portionen":4,"zutaten":[{"name":"Rindfleisch","menge":115.0,"einheit":"g"},{"name":"Shiitake","menge":2.0,"einheit":"Stk"},{"name":"Glasnudeln","menge":115.0,"einheit":"g"},{"name":"Spinat","menge":115.0,"einheit":"g"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","text":"2–3 Stangen"},{"name":"Champignons","text":"4–5 Stück"},{"name":"Karotten","menge":1.0,"einheit":"Stk"},{"name":"Paprika","menge":0.5,"einheit":"Stk"},{"name":"Eier","menge":1.0,"einheit":"Stk"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Zucker","menge":5.0,"einheit":"TL"},{"name":"Sojasauce","menge":7.0,"einheit":"TL"},{"name":"Sesamöl","menge":2.0,"einheit":"EL"},{"name":"Sesam","menge":1.0,"einheit":"EL"},{"name":"Pfeffer","menge":0.75,"einheit":"TL"},{"name":"Salz","text":"nach Bedarf"},{"name":"Öl","text":"zum Braten"}],"zubereitung":[{"text":"Die 2 getrockneten Shiitake 2–3 Stunden in warmem Wasser einweichen und in feine Streifen schneiden.","zutaten":["Shiitake"]},{"text":"Rindfleisch in dünne, etwa 6 cm lange Streifen schneiden und mit den Shiitake, 1 Zehe Knoblauch, 1 TL Zucker, 0,25 TL Pfeffer, 2 TL Sojasauce und 1 TL Sesamöl marinieren, kalt stellen.","zutaten":["Rindfleisch","Shiitake","Knoblauch","Zucker","Pfeffer","Sojasauce","Sesamöl"]},{"text":"1 Ei trennen. Das Eigelb mit einer Prise Salz verquirlen, in die leicht geölte Pfanne geben (Herd aus) und in der Restwärme je etwa 1 Minute pro Seite stocken lassen. In feine Streifen schneiden.","zutaten":["Eier","Salz","Öl"]},{"text":"Spinat 30–60 Sekunden blanchieren, kalt abschrecken, ausdrücken und mit 1 TL Sojasauce und 1 TL Sesamöl mischen.","zutaten":["Spinat","Sojasauce","Sesamöl"]},{"text":"Glasnudeln in kochendes Wasser geben, 1 Minute zugedeckt garen, umrühren und zugedeckt noch etwa 7 Minuten weich-elastisch kochen. Abgießen, mit der Schere kürzen und mit 2 TL Sesamöl, 1 TL Sojasauce und 1 TL Zucker mischen.","zutaten":["Glasnudeln","Sesamöl","Sojasauce","Zucker"]},{"text":"Nacheinander in wenig Öl bei mittlerer bis starker Hitze braten: Zwiebel und Frühlingszwiebeln 2 Minuten, Champignons 2 Minuten (jeweils mit etwas Salz), Karotte 20 Sekunden und dann die Paprika 20 Sekunden mit.","zutaten":["Zwiebeln","Frühlingszwiebeln","Champignons","Karotten","Paprika","Öl","Salz"]},{"text":"Die Fleischmischung einige Minuten braten, bis das Fleisch nicht mehr rosa ist.","zutaten":["Rindfleisch","Shiitake"]},{"text":"Alles zu den Nudeln geben, mit 1 Zehe Knoblauch, 1 EL Sojasauce, 1 EL Zucker, 0,5 TL Pfeffer und 2 TL Sesamöl mit den Händen mischen. Eistreifen und 1 EL Sesam unterheben.","zutaten":["Knoblauch","Sojasauce","Zucker","Pfeffer","Sesamöl","Eier","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/japchae"}},"dakgalbi":{"portionen":2,"zutaten":[{"name":"Hähnchenschenkel","menge":450.0,"einheit":"g"},{"name":"Milch","menge":2.0,"einheit":"EL"},{"name":"Sojasauce","menge":3.0,"einheit":"EL"},{"name":"Pfeffer","menge":0.75,"einheit":"TL"},{"name":"Knoblauch","text":"12 Zehen"},{"name":"Ingwer","menge":1.0,"einheit":"TL"},{"name":"Gochugaru","menge":80.0,"einheit":"ml"},{"name":"Reissirup","menge":2.0,"einheit":"EL"},{"name":"Tteok (Reiskuchen)","menge":115.0,"einheit":"g"},{"name":"Weißkohl","menge":225.0,"einheit":"g"},{"name":"Zwiebeln","menge":0.5,"einheit":"Stk"},{"name":"Karotten","menge":1.0,"einheit":"Stk"},{"name":"Peperoni","text":"1–2 Stück"},{"name":"Süßkartoffeln","text":"180 ml geschnitten"},{"name":"Shiso","text":"12 Blätter"}],"zubereitung":[{"text":"Die Tteok mindestens 10 Minuten in kaltem Wasser einweichen.","zutaten":["Tteok (Reiskuchen)"]},{"text":"Das entbeinte Hähnchenfleisch in mundgerechte Stücke schneiden, mit 2 EL Milch, 1 EL Sojasauce und 0,25 TL Pfeffer mischen und abgedeckt stehen lassen.","zutaten":["Hähnchenschenkel","Milch","Sojasauce","Pfeffer"]},{"text":"Für die Sauce 12 Zehen gehackten Knoblauch, 1 TL Ingwer, 2 EL Sojasauce, 120 ml Wasser, 80 ml Gochugaru, 2 EL Reissirup und 0,5 TL Pfeffer verrühren.","zutaten":["Knoblauch","Ingwer","Sojasauce","Gochugaru","Reissirup","Pfeffer"]},{"text":"In einer großen, flachen, schweren Pfanne nacheinander schichten: Weißkohl, Zwiebel, Karotte, Peperoni, Süßkartoffel, Tteok und die zerrissenen Shisoblätter (Perilla).","zutaten":["Weißkohl","Zwiebeln","Karotten","Peperoni","Süßkartoffeln","Tteok (Reiskuchen)","Shiso"]},{"text":"Das Hähnchen in die Mitte legen, die Sauce darüber verstreichen und noch 120 ml Wasser angießen.","zutaten":["Hähnchenschenkel"]},{"text":"Zugedeckt bei mittlerer bis starker Hitze 3–4 Minuten aufkochen. Auf mittlere Hitze stellen, umrühren und zugedeckt 13–15 Minuten garen, bis Hähnchen und Süßkartoffel durch sind.","zutaten":[]},{"text":"Bei kleiner Hitze am Tisch warm halten. Zum Schluss nach Wunsch gekochten Reis und gehacktes Kimchi im Rest anbraten.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dakgalbi"}},"gericht-kimchi":{"portionen":0,"zutaten":[{"name":"Chinakohl","menge":2.7,"einheit":"kg"},{"name":"Salz","menge":72.0,"einheit":"g"},{"name":"Reismehl","menge":2.0,"einheit":"EL"},{"name":"Zucker","menge":2.0,"einheit":"EL"},{"name":"Daikon-Rettich","text":"480 ml Stifte"},{"name":"Karotten","text":"240 ml Stifte"},{"name":"Frühlingszwiebeln","text":"7–8 Stangen"},{"name":"Schnittlauch","text":"240 ml gehackt"},{"name":"Knoblauch","text":"24 Zehen"},{"name":"Ingwer","menge":2.0,"einheit":"TL"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Fischsauce","menge":120.0,"einheit":"ml"},{"name":"Garnelenpaste","menge":60.0,"einheit":"ml"},{"name":"Gochugaru","menge":480.0,"einheit":"ml"}],"zubereitung":[{"text":"Chinakohl halbieren, den Strunk einschneiden und die Hälften wässern. Mit 72 g Salz zwischen alle Blätter salzen, an den dicken Stielen mehr. 2 Stunden ziehen lassen, alle 30 Minuten wenden.","zutaten":["Chinakohl","Salz"]},{"text":"Den Kohl mehrmals gründlich kalt abspülen, vierteln, Strunk entfernen und gut abtropfen lassen.","zutaten":["Chinakohl"]},{"text":"480 ml Wasser mit 2 EL Reismehl (Klebreismehl) bei mittlerer Hitze etwa 10 Minuten köcheln, bis es blubbert. 2 EL Zucker 1 Minute mitkochen, dann vollständig abkühlen lassen.","zutaten":["Reismehl","Zucker"]},{"text":"Gehackten Knoblauch, Ingwer, fein gehackte Zwiebel, 120 ml Fischsauce, 60 ml gehackte Garnelenpaste (mit Lake) und 480 ml Gochugaru in den Brei rühren.","zutaten":["Knoblauch","Ingwer","Zwiebeln","Fischsauce","Garnelenpaste","Gochugaru"]},{"text":"Rettich- und Karottenstifte, Frühlingszwiebeln und Schnittlauch untermischen.","zutaten":["Daikon-Rettich","Karotten","Frühlingszwiebeln","Schnittlauch"]},{"text":"Jedes Blatt der Kohlviertel mit der Paste bestreichen, die Viertel zu Päckchen falten und dicht in ein Gefäß schichten.","zutaten":["Chinakohl"]},{"text":"1–2 Tage bei Raumtemperatur fermentieren, bis es säuerlich riecht und Blasen bildet, dann in den Kühlschrank stellen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/tongbaechu-kimchi"}},"manduguk":{"portionen":2,"zutaten":[{"name":"Rindfleisch","menge":230.0,"einheit":"g"},{"name":"Knoblauch","text":"3 Zehen"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Mandu","menge":14.0,"einheit":"Stk"},{"name":"Fischsauce","menge":1.0,"einheit":"EL"},{"name":"Eier","menge":1.0,"einheit":"Stk"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Pfeffer","menge":0.5,"einheit":"TL"}],"zubereitung":[{"text":"1,9 l Wasser bei mittlerer bis starker Hitze zum Kochen bringen. 230 g Rindfleisch (Brust) in kleine Stücke schneiden.","zutaten":["Rindfleisch"]},{"text":"Fleisch und gehackten Knoblauch zugeben und zugedeckt bei mittlerer Hitze etwa 30 Minuten kochen. Ist das Fleisch noch zäh, etwas Wasser nachgießen und länger garen.","zutaten":["Rindfleisch","Knoblauch"]},{"text":"14 Mandu zugeben, Hitze etwas erhöhen und garen, bis sie oben schwimmen und glasig sind: frisch etwa 7 Minuten, tiefgekühlt 10–12 Minuten.","zutaten":["Mandu"]},{"text":"1 EL Fischsauce und die geschnittenen Frühlingszwiebeln 1 Minute mitkochen.","zutaten":["Fischsauce","Frühlingszwiebeln"]},{"text":"1 verquirltes Ei hineingießen, 20 Sekunden stocken lassen und vorsichtig umrühren.","zutaten":["Eier"]},{"text":"Mit 1 TL Sesamöl und 0,5 TL Pfeffer abschmecken und vom Herd nehmen. Dazu passt Kimchi.","zutaten":["Sesamöl","Pfeffer"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/mandu-guk"}},"miyeokguk":{"portionen":2,"zutaten":[{"name":"Wakame","menge":16.0,"einheit":"g"},{"name":"Rindfleisch","menge":450.0,"einheit":"g"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Fischsauce","menge":5.0,"einheit":"TL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"}],"zubereitung":[{"text":"16 g getrockneten Wakame 30 Minuten in kaltem Wasser einweichen, abspülen, ausdrücken und mundgerecht schneiden.","zutaten":["Wakame"]},{"text":"Den Wakame mit 1,9 l Wasser in einen schweren Topf geben und zugedeckt 10–12 Minuten kochen.","zutaten":["Wakame"]},{"text":"Auf mittlere Hitze stellen, 450 g dünn und klein geschnittenes Rindfleisch zugeben und zugedeckt 40 Minuten köcheln.","zutaten":["Rindfleisch"]},{"text":"Gehackten Knoblauch und 5 TL Fischsauce einrühren und weitere 10 Minuten garen, bis das Fleisch zart ist.","zutaten":["Knoblauch","Fischsauce"]},{"text":"2 TL Sesamöl einrühren und mit Reis und Kimchi servieren. Gekühlt bis zu 4 Tage haltbar.","zutaten":["Sesamöl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/miyeokguk"}},"kkakdugi":{"portionen":0,"zutaten":[{"name":"Daikon-Rettich","menge":1.8,"einheit":"kg"},{"name":"Salz","menge":2.0,"einheit":"EL"},{"name":"Zucker","menge":2.0,"einheit":"EL"},{"name":"Fischsauce","menge":60.0,"einheit":"ml"},{"name":"Gochugaru","menge":160.0,"einheit":"ml"},{"name":"Frühlingszwiebeln","menge":4.0,"einheit":"Stk"},{"name":"Knoblauch","menge":2.0,"einheit":"EL"},{"name":"Ingwer","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"Rettich schälen, waschen, trocken tupfen und in 2–2,5 cm große Würfel schneiden.","zutaten":["Daikon-Rettich"]},{"text":"Mit 2 EL Salz und 2 EL Zucker mischen und 30 Minuten ziehen lassen. Die Flüssigkeit abgießen und aufheben.","zutaten":["Salz","Zucker"]},{"text":"2 EL gehackten Knoblauch, 1 TL Ingwer, gehackte Frühlingszwiebeln, 60 ml Fischsauce, 160 ml Gochugaru und 80 ml der Flüssigkeit zugeben und gründlich mischen.","zutaten":["Knoblauch","Ingwer","Frühlingszwiebeln","Fischsauce","Gochugaru"]},{"text":"Fest in ein Glas drücken, damit keine Luft eingeschlossen ist.","zutaten":[]},{"text":"Sofort essen oder 1–2 Tage bei Raumtemperatur stehen lassen, bis kleine Blasen entstehen und es säuerlich riecht. Danach kühlen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/kkakdugi"}},"oisobagi":{"portionen":0,"zutaten":[{"name":"Gurke","menge":900.0,"einheit":"g"},{"name":"Salz","menge":2.0,"einheit":"EL"},{"name":"Schnittlauch","text":"240 ml gehackt"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Karotten","menge":1.0,"einheit":"Stk"},{"name":"Zwiebeln","text":"240 ml Scheiben"},{"name":"Gochugaru","menge":120.0,"einheit":"ml"},{"name":"Fischsauce","menge":3.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"EL"},{"name":"Sesam","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"900 g kleine Gurken (9–10 Stück) zweimal über Kreuz längs einschneiden, dabei etwa 1 cm am Ende stehen lassen.","zutaten":["Gurke"]},{"text":"Innen und außen mit 2 EL Salz einreiben, 10 Minuten ruhen lassen, wenden und nochmals 10 Minuten.","zutaten":["Salz"]},{"text":"Mehrmals kalt abspülen und abtropfen lassen.","zutaten":["Gurke"]},{"text":"Schnittlauch, gehackten Knoblauch, Karottenstifte, dünne Zwiebelscheiben, 120 ml Gochugaru, 3 EL Fischsauce, 1 EL Zucker, 1 EL Sesam und 60 ml Wasser zu einer Paste mischen (am besten mit Handschuhen).","zutaten":["Schnittlauch","Knoblauch","Karotten","Zwiebeln","Gochugaru","Fischsauce","Zucker","Sesam"]},{"text":"Die Paste in die Einschnitte füllen.","zutaten":[]},{"text":"Sofort mit Reis essen oder ein paar Tage bei Raumtemperatur säuern lassen, dann gekühlt servieren.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/oisobagi-kimchi"}},"pakimchi":{"portionen":0,"zutaten":[{"name":"Frühlingszwiebeln","menge":1.35,"einheit":"kg"},{"name":"Fischsauce","menge":240.0,"einheit":"ml"},{"name":"Reismehl","menge":60.0,"einheit":"ml"},{"name":"Zucker","menge":2.0,"einheit":"EL"},{"name":"Gochugaru","menge":360.0,"einheit":"ml"}],"zubereitung":[{"text":"Frühlingszwiebeln putzen, quer halbieren und waschen. Mit 240 ml Fischsauce mischen und 1 Stunde ziehen lassen, alle 20 Minuten wenden.","zutaten":["Frühlingszwiebeln","Fischsauce"]},{"text":"60 ml Reismehl (Klebreismehl) mit 720 ml Wasser bei mittlerer bis starker Hitze 4–5 Minuten kochen, bis es blubbert. 2 EL Zucker 1 Minute einrühren und vollständig abkühlen lassen.","zutaten":["Reismehl","Zucker"]},{"text":"Die Zwiebeln herausheben. Den Brei und 360 ml Gochugaru in die Fischsauce rühren und 30 Minuten quellen lassen.","zutaten":["Gochugaru","Fischsauce"]},{"text":"Die Zwiebeln vorsichtig in der Paste wenden und fest in ein luftdichtes Gefäß drücken.","zutaten":["Frühlingszwiebeln"]},{"text":"5–7 Tage bei Raumtemperatur (oder etwa 2 Wochen im Kühlschrank) fermentieren, bis es säuerlich ist. Dann kühlen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/pa-kimchi"}},"baekkimchi":{"portionen":0,"zutaten":[{"name":"Chinakohl","menge":1.35,"einheit":"kg"},{"name":"Salz","text":"80 ml + 2 EL + 2 TL"},{"name":"Daikon-Rettich","menge":225.0,"einheit":"g"},{"name":"Karotten","text":"60 ml Stifte"},{"name":"Schnittlauch","text":"180 ml Stücke"},{"name":"Jujuben","menge":3.0,"einheit":"Stk"},{"name":"Maronen","menge":2.0,"einheit":"Stk"},{"name":"Pinienkerne","menge":2.0,"einheit":"EL"},{"name":"Paprika","menge":0.5,"einheit":"Stk"},{"name":"Birnen","menge":1.0,"einheit":"Stk"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Zwiebeln","text":"120 ml"},{"name":"Ingwer","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"Chinakohl halbieren, den Strunk einschneiden, waschen und 80 ml Salz zwischen die Blätter streuen. 1,5–2 Stunden ziehen lassen, alle 20 Minuten wenden.","zutaten":["Chinakohl","Salz"]},{"text":"Gründlich kalt abspülen, die Hälften vierteln und den Strunk herausschneiden.","zutaten":["Chinakohl"]},{"text":"Rettich- und Karottenstifte, entkernte Jujuben in Streifen, Schnittlauch, geschälte Maronen in Streifen und Paprikastreifen mischen.","zutaten":["Daikon-Rettich","Karotten","Jujuben","Schnittlauch","Maronen","Paprika"]},{"text":"Die geschälte, entkernte Birne mit Knoblauch, Zwiebel und Ingwer glatt pürieren.","zutaten":["Birnen","Knoblauch","Zwiebeln","Ingwer"]},{"text":"Für die Lake 2 EL und 2 TL Salz in 960 ml Wasser lösen. Das Püree in einem Tuch hineinhängen, ausdrücken und das Tuch entfernen.","zutaten":["Salz"]},{"text":"Füllung und ein paar Pinienkerne zwischen die Blätter schichten, die Viertel zusammenfalten, in ein Gefäß legen und vollständig mit Lake bedecken.","zutaten":["Pinienkerne"]},{"text":"Zugedeckt 1,5–3 Tage bei Raumtemperatur stehen lassen, bis die Lake säuerlich ist, dann kühlen. Hält etwa 1 Monat.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/baek-kimchi"}},"chonggak":{"portionen":0,"zutaten":[{"name":"Daikon-Rettich","menge":2.0,"einheit":"kg"},{"name":"Salz","menge":120.0,"einheit":"ml"},{"name":"Mehl","menge":60.0,"einheit":"ml"},{"name":"Zucker","menge":2.0,"einheit":"EL"},{"name":"Knoblauch","text":"12 Zehen"},{"name":"Zwiebeln","menge":0.5,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":5.0,"einheit":"Stk"},{"name":"Gochugaru","menge":240.0,"einheit":"ml"},{"name":"Fischsauce","menge":60.0,"einheit":"ml"}],"zubereitung":[{"text":"2 kg junge Rettiche mit Grün (Chonggakmu) putzen und schälen, das Grün dranlassen. Längs halbieren, kleine ganz lassen.","zutaten":["Daikon-Rettich"]},{"text":"Waschen, abtropfen und mit 120 ml Salz salzen. 30 Minuten ziehen lassen, wenden, weitere 30 Minuten. Dann 4–5 Mal abspülen und abtropfen.","zutaten":["Salz"]},{"text":"60 ml Mehl mit 480 ml Wasser bei mittlerer Hitze rühren, bis es dick wird und blubbert. 2 EL Zucker 1 Minute mitrühren, abkühlen lassen.","zutaten":["Mehl","Zucker"]},{"text":"Gehackten Knoblauch, Zwiebel, Frühlingszwiebeln, 240 ml Gochugaru und 60 ml Fischsauce unterrühren.","zutaten":["Knoblauch","Zwiebeln","Frühlingszwiebeln","Gochugaru","Fischsauce"]},{"text":"Die Rettiche mit Handschuhen gründlich mit der Paste mischen.","zutaten":["Daikon-Rettich"]},{"text":"In ein Gefäß packen und ein paar Tage bei Raumtemperatur fermentieren, bis es säuerlich riecht und das Grün olivfarben ist. Ab und zu den Saft nach oben drücken, dann kühlen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/chonggak-kimchi"}},"buchukimchi":{"portionen":0,"zutaten":[{"name":"Schnittlauch","menge":450.0,"einheit":"g"},{"name":"Fischsauce","menge":120.0,"einheit":"ml"},{"name":"Reismehl","menge":1.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"EL"},{"name":"Gochugaru","menge":120.0,"einheit":"ml"},{"name":"Zwiebeln","menge":0.5,"einheit":"Stk"},{"name":"Sesam","menge":2.0,"einheit":"EL"}],"zubereitung":[{"text":"450 g Schnittlauch (am besten Knoblauchschnittlauch) in etwa 6 cm lange Stücke schneiden, mit 120 ml Fischsauce mischen und 30 Minuten ziehen lassen, alle 5 Minuten wenden.","zutaten":["Schnittlauch","Fischsauce"]},{"text":"1 EL Reismehl mit 240 ml Wasser bei mittlerer Hitze rühren, bis es blubbert. 1 EL Zucker 1 Minute einrühren und vollständig abkühlen lassen.","zutaten":["Reismehl","Zucker"]},{"text":"Den Schnittlauch abseihen und die Salzflüssigkeit auffangen. Brei und 120 ml Gochugaru in die Flüssigkeit rühren.","zutaten":["Gochugaru"]},{"text":"Zwiebelscheiben und Schnittlauch behutsam unterheben und mit 2 EL Sesam bestreuen.","zutaten":["Zwiebeln","Schnittlauch","Sesam"]},{"text":"Sofort essen oder ein paar Tage bei Raumtemperatur leicht säuern lassen und dann kühlen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/buchu-kimchi"}},"sigeumchi":{"portionen":0,"zutaten":[{"name":"Spinat","menge":225.0,"einheit":"g"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Sojasauce","menge":1.5,"einheit":"TL"},{"name":"Sesamöl","menge":1.5,"einheit":"TL"},{"name":"Sesam","menge":2.0,"einheit":"TL"}],"zubereitung":[{"text":"2 l Wasser in einem großen Topf zum Kochen bringen.","zutaten":[]},{"text":"225 g Spinat 30–60 Sekunden ohne Deckel blanchieren und dabei umrühren.","zutaten":["Spinat"]},{"text":"Abgießen, mehrmals kalt abspülen, ausdrücken und mundgerecht schneiden.","zutaten":["Spinat"]},{"text":"Mit den Händen mit 1 Zehe gehacktem Knoblauch, gehackter Frühlingszwiebel, 1,5 TL Sojasauce, 1,5 TL Sesamöl und 2 TL Sesam mischen. Mit Reis servieren.","zutaten":["Knoblauch","Frühlingszwiebeln","Sojasauce","Sesamöl","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/sigumchi-namul"}},"kongnamul":{"portionen":0,"zutaten":[{"name":"Sprossen","menge":450.0,"einheit":"g"},{"name":"Salz","menge":1.0,"einheit":"TL"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Gochugaru","menge":0.5,"einheit":"TL"},{"name":"Fischsauce","menge":1.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"TL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"}],"zubereitung":[{"text":"450 g Sojabohnensprossen waschen und abtropfen lassen.","zutaten":["Sprossen"]},{"text":"Mit 1 TL Salz und 120 ml Wasser zugedeckt bei mittlerer bis starker Hitze 10 Minuten kochen, dann abgießen.","zutaten":["Sprossen","Salz"]},{"text":"Noch warm mit den Händen mit gehacktem Knoblauch, 0,5 TL Gochugaru, Frühlingszwiebel, 1 TL Fischsauce, 1 TL Sesam und 2 TL Sesamöl mischen.","zutaten":["Knoblauch","Gochugaru","Frühlingszwiebeln","Fischsauce","Sesam","Sesamöl"]},{"text":"Als Beilage zu Reis servieren.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/kongnamul-muchim"}},"myeolchibokkeum":{"portionen":0,"zutaten":[{"name":"Myeolchi (getrocknete kleine Fische)","menge":60.0,"einheit":"g"},{"name":"Erdnüsse","text":"120 ml, geröstet"},{"name":"Öl","menge":1.0,"einheit":"EL"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Sojasauce","menge":1.0,"einheit":"TL"},{"name":"Zucker","menge":1.0,"einheit":"EL"},{"name":"Reissirup","menge":1.0,"einheit":"TL"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"60 g getrocknete kleine Sardellen (Myeolchi) im Sieb schütteln, damit die Krümel herausfallen.","zutaten":["Myeolchi (getrocknete kleine Fische)"]},{"text":"1 TL Sojasauce, 1 TL Wasser, 1 EL Zucker und 1 TL Reissirup verrühren.","zutaten":["Sojasauce","Zucker","Reissirup"]},{"text":"1 EL Öl bei mittlerer bis starker Hitze erhitzen und den gehackten Knoblauch etwa 10 Sekunden rühren.","zutaten":["Öl","Knoblauch"]},{"text":"Sardellen und Erdnüsse zugeben, auf mittlere Hitze stellen und einige Minuten rühren, bis alles leicht gebräunt und knusprig ist.","zutaten":["Myeolchi (getrocknete kleine Fische)","Erdnüsse"]},{"text":"Alles an den Rand schieben, die Pfanne vom Herd nehmen, die Sauce in die freie Stelle gießen und rühren, bis sie blubbert. Dann alles darin wenden.","zutaten":[]},{"text":"1 TL Sesamöl und 1 TL Sesam untermischen. Gekühlt bis zu 1 Monat haltbar.","zutaten":["Sesamöl","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/myeolchi-bokkeum"}},"gamjajorim":{"portionen":0,"zutaten":[{"name":"Kartoffeln","menge":450.0,"einheit":"g"},{"name":"Öl","menge":2.0,"einheit":"EL"},{"name":"Sojasauce","menge":3.0,"einheit":"EL"},{"name":"Reissirup","menge":3.0,"einheit":"EL"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"450 g sehr kleine Kartoffeln von schlechten Stellen befreien, waschen und abtropfen lassen.","zutaten":["Kartoffeln"]},{"text":"2 EL Öl in einer weiten Pfanne bei mittlerer Hitze erhitzen und die Kartoffeln hineingeben.","zutaten":["Öl","Kartoffeln"]},{"text":"Zugedeckt etwa 20 Minuten weich garen, die Pfanne alle 5 Minuten rütteln, damit nichts anbrennt.","zutaten":["Kartoffeln"]},{"text":"Auf kleine Hitze stellen und 3 EL Sojasauce, 3 EL Reissirup und den gehackten Knoblauch einrühren.","zutaten":["Sojasauce","Reissirup","Knoblauch"]},{"text":"Bei mittlerer Hitze 4–5 Minuten einkochen, bis die Kartoffeln glänzen und schrumpelig sind.","zutaten":[]},{"text":"Vom Herd nehmen, mit 1 TL Sesamöl mischen und mit 1 EL Sesam bestreuen. Gekühlt bis zu 4 Tage haltbar.","zutaten":["Sesamöl","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/algamja-jorim"}},"gyeranmari":{"portionen":0,"zutaten":[{"name":"Eier","menge":4.0,"einheit":"Stk"},{"name":"Salz","menge":1.0,"einheit":"TL"},{"name":"Zwiebeln","menge":0.5,"einheit":"Stk"},{"name":"Pfeffer","menge":0.25,"einheit":"TL"},{"name":"Paprika","text":"1–2 EL fein gehackt (nach Wunsch)"},{"name":"Öl","text":"1–2 EL"}],"zubereitung":[{"text":"4 Eier mit 1 TL Salz verquirlen. Fein gehackte Zwiebel, 0,25 TL Pfeffer und nach Wunsch Paprika einrühren.","zutaten":["Eier","Salz","Zwiebeln","Pfeffer","Paprika"]},{"text":"Eine große beschichtete Pfanne bei mittlerer Hitze erwärmen, dann auf mittel-niedrig stellen, mit Öl bepinseln und ein Drittel der Masse zu einem dünnen Rechteck verstreichen. 1–2 Minuten stocken lassen, bis die Oberseite noch leicht flüssig ist.","zutaten":["Öl"]},{"text":"Von rechts nach links aufrollen, die freie Fläche ölen und die Rolle zurückschieben.","zutaten":[]},{"text":"Die Hälfte der restlichen Masse daneben gießen, sodass sie an die Rolle anschließt. 1–2 Minuten stocken lassen, weiterrollen, ölen und zurückschieben.","zutaten":[]},{"text":"Mit dem Rest genauso. Dann bei kleiner Hitze 3–4 Minuten rundum garen.","zutaten":[]},{"text":"Nach Wunsch in einer Bambusmatte formen, 5 Minuten abkühlen lassen und in 1,5–2 cm breite Stücke schneiden.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gyeran-mari"}},"oimuchim":{"portionen":4,"zutaten":[{"name":"Gurke","menge":1.0,"einheit":"Stk"},{"name":"Zwiebeln","text":"60 ml Scheiben"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Gochugaru","menge":2.0,"einheit":"TL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"},{"name":"Sesam","menge":2.0,"einheit":"TL"},{"name":"Zucker","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"1 Salatgurke (oder 2–3 kleine Gurken) längs halbieren und schräg in dünne Scheiben schneiden.","zutaten":["Gurke"]},{"text":"Mit dünnen Zwiebelscheiben, gehackter Frühlingszwiebel, Knoblauch, 2 EL Sojasauce, 2 TL Gochugaru, 2 TL Sesamöl, 2 TL Sesam und 1 TL Zucker in eine Schüssel geben.","zutaten":["Zwiebeln","Frühlingszwiebeln","Knoblauch","Sojasauce","Gochugaru","Sesamöl","Sesam","Zucker"]},{"text":"Umrühren, bis sich der Zucker gelöst hat.","zutaten":[]},{"text":"Erst kurz vor dem Essen mischen, damit die Gurke knackig bleibt.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/oi-muchim"}},"eomukbokkeum":{"portionen":0,"zutaten":[{"name":"Eomuk (Fischkuchen)","menge":225.0,"einheit":"g"},{"name":"Zwiebeln","menge":0.5,"einheit":"Stk"},{"name":"Karotten","text":"60 ml Scheiben"},{"name":"Peperoni","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Öl","menge":1.0,"einheit":"EL"},{"name":"Gochujang","text":"2–3 EL"},{"name":"Reissirup","menge":1.0,"einheit":"EL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"225 g Fischkuchen, Zwiebel und Karotte dünn schneiden, Knoblauch, Peperoni und Frühlingszwiebel hacken.","zutaten":["Eomuk (Fischkuchen)","Zwiebeln","Karotten","Knoblauch","Peperoni","Frühlingszwiebeln"]},{"text":"Eine Pfanne bei mittlerer bis starker Hitze mit 2 TL Öl erhitzen und den Fischkuchen einige Minuten goldgelb braten.","zutaten":["Öl","Eomuk (Fischkuchen)"]},{"text":"Zwiebel, Karotte, Knoblauch und Peperoni einige Minuten mitbraten, bis die Zwiebel leicht glasig ist.","zutaten":["Zwiebeln","Karotten","Knoblauch","Peperoni"]},{"text":"Auf kleine Hitze stellen, alles an den Rand schieben. In die Mitte 1 TL Öl, Gochujang und 1 EL Reissirup geben, kurz verrühren und dann alles mischen.","zutaten":["Öl","Gochujang","Reissirup"]},{"text":"Vom Herd nehmen, Frühlingszwiebel und 2 TL Sesamöl untermischen, mit 1 TL Sesam bestreuen.","zutaten":["Frühlingszwiebeln","Sesamöl","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/uhmook-bokkeum"}},"dubujorim":{"portionen":0,"zutaten":[{"name":"Frischer Tofu","menge":510.0,"einheit":"g"},{"name":"Öl","menge":3.0,"einheit":"EL"},{"name":"Zwiebeln","text":"120 ml gehackt"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Sojasauce","menge":1.0,"einheit":"EL"},{"name":"Salz","menge":1.0,"einheit":"TL"},{"name":"Zucker","menge":1.0,"einheit":"TL"},{"name":"Gochugaru","menge":1.0,"einheit":"EL"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"510 g Tofu abspülen, trocken tupfen und in etwa 6 mm dicke, mundgerechte Stücke schneiden.","zutaten":["Frischer Tofu"]},{"text":"Für die Sauce 1 EL Sojasauce, 1 TL Salz, 1 TL Zucker, 1 EL Gochugaru und 120 ml Wasser verrühren.","zutaten":["Sojasauce","Salz","Zucker","Gochugaru"]},{"text":"Den Tofu in 3 EL Öl bei starker Hitze 7–8 Minuten je Seite goldbraun und knusprig braten, bei zu starker Bräunung die Hitze senken. Herausnehmen, das Öl in der Pfanne lassen.","zutaten":["Frischer Tofu","Öl"]},{"text":"Zwiebel, Knoblauch und Frühlingszwiebeln (1 EL Grün zurückhalten) bei mittlerer bis starker Hitze braten, bis die Zwiebel leicht knusprig ist.","zutaten":["Zwiebeln","Knoblauch","Frühlingszwiebeln"]},{"text":"Die Sauce zugießen und einkochen, bis sie andickt.","zutaten":[]},{"text":"Den Tofu etwa 1 Minute darin schmoren, 1 TL Sesamöl unterrühren. Mit 1 TL Sesam und dem Frühlingszwiebelgrün bestreuen.","zutaten":["Frischer Tofu","Sesamöl","Sesam","Frühlingszwiebeln"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dubu-jorim"}},"kkaennip":{"portionen":0,"zutaten":[{"name":"Shiso","text":"40 Blätter"},{"name":"Sojasauce","menge":4.0,"einheit":"EL"},{"name":"Gochugaru","menge":2.0,"einheit":"EL"},{"name":"Zucker","menge":2.0,"einheit":"TL"},{"name":"Knoblauch","text":"3 Zehen"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Sesam","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"40 Shisoblätter (Perilla) einzeln waschen und gut trocken tupfen.","zutaten":["Shiso"]},{"text":"4 EL Sojasauce, 2 EL Wasser, 2 EL Gochugaru, 2 TL Zucker, gehackten Knoblauch, fein geschnittene Frühlingszwiebeln und 1 EL Sesam verrühren.","zutaten":["Sojasauce","Gochugaru","Zucker","Knoblauch","Frühlingszwiebeln","Sesam"]},{"text":"Die Blätter in eine Dose stapeln und auf jedes zweite Blatt etwas Würzsauce streichen.","zutaten":["Shiso"]},{"text":"Zugedeckt mindestens 1 Stunde in den Kühlschrank stellen und innerhalb etwa einer Woche essen.","zutaten":[]}]},"d-11w15sr":{"portionen":4,"zutaten":[{"name":"Rundkornreis","menge":480.0,"einheit":"ml"},{"name":"Sprossen","menge":340.0,"einheit":"g"},{"name":"Spinat","menge":225.0,"einheit":"g"},{"name":"Karotten","menge":1.0,"einheit":"Stk"},{"name":"Paprika","menge":1.0,"einheit":"Stk"},{"name":"Zucchini","menge":1.0,"einheit":"Stk"},{"name":"Gurke","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","text":"3–4 Stangen"},{"name":"Rindfleisch","menge":225.0,"einheit":"g"},{"name":"Gosari (Adlerfarn)","text":"115 g (oder 14 g getrocknet)"},{"name":"Doraji (Glockenblumenwurzel)","text":"28 g getrocknet"},{"name":"Eier","menge":4.0,"einheit":"Stk"},{"name":"Knoblauch","text":"nach Bedarf"},{"name":"Sojasauce","text":"1 EL + 2 TL"},{"name":"Honig","menge":1.0,"einheit":"EL"},{"name":"Zucker","menge":2.0,"einheit":"TL"},{"name":"Gochujang","text":"zum Servieren"},{"name":"Sesamöl","text":"nach Bedarf"},{"name":"Sesam","text":"nach Bedarf"},{"name":"Salz","text":"nach Bedarf"},{"name":"Öl","text":"zum Braten"}],"zubereitung":[{"text":"Doraji 18–24 Stunden kalt einweichen. Getrockneten Gosari 30 Minuten kochen, im Kochwasser 2–3 Stunden abkühlen lassen und mindestens 8 Stunden in frischem Wasser einweichen (2–3 Mal wechseln).","zutaten":["Doraji (Glockenblumenwurzel)","Gosari (Adlerfarn)"]},{"text":"480 ml Reis waschen, bis das Wasser klar bleibt, 30 Minuten in 480 ml Wasser quellen lassen. Zugedeckt bei mittlerer bis starker Hitze 7–8 Minuten kochen, dann 10 Minuten bei kleinster Hitze garen.","zutaten":["Rundkornreis"]},{"text":"Sprossen in 960 ml Wasser mit 2–3 TL Salz zugedeckt 20 Minuten kochen. Herausnehmen (etwas Sprossen und Brühe als Suppe aufheben) und mit 0,5 TL Salz, 1 TL Knoblauch und 2 TL Sesamöl mischen.","zutaten":["Sprossen","Salz","Knoblauch","Sesamöl"]},{"text":"Spinat blanchieren, ausdrücken, hacken und mit 1 TL Knoblauch, 1 TL Sesamöl, 0,5 TL Salz und 1 TL Sesam mischen.","zutaten":["Spinat","Knoblauch","Sesamöl","Salz","Sesam"]},{"text":"Karotte und Zucchini in Stifte schneiden und salzen (Karotte 5–10 Minuten ziehen lassen). Paprika halbieren und in Streifen, Gurke in dünne Scheiben schneiden und mit 0,25 TL Salz mischen.","zutaten":["Karotten","Zucchini","Paprika","Gurke","Salz"]},{"text":"Rindfleisch in feine Streifen schneiden, mit 1 EL Knoblauch, 1 EL Sojasauce, 1 EL Honig, 2 TL Sesamöl und 1 TL Sesam marinieren und kalt stellen.","zutaten":["Rindfleisch","Knoblauch","Sojasauce","Honig","Sesamöl","Sesam"]},{"text":"Doraji mit 1–2 EL Salz etwa 1 Minute reiben, abspülen und dicke Stücke längs teilen. Gosari mundgerecht schneiden.","zutaten":["Doraji (Glockenblumenwurzel)","Gosari (Adlerfarn)","Salz"]},{"text":"Nacheinander in wenig Öl bei mittlerer bis starker Hitze braten, die Pfanne dazwischen auswischen: Karotte 1 Minute; Gurke 30 Sekunden mit Knoblauch und Sesamöl; Paprika 30 Sekunden mit einer Prise Salz; Zucchini 1 Minute mit Knoblauch, Frühlingszwiebel und Sesamöl.","zutaten":["Karotten","Gurke","Paprika","Zucchini","Frühlingszwiebeln","Knoblauch","Sesamöl","Öl"]},{"text":"Doraji 2–3 Minuten braten, dann mit Knoblauch und Sesamöl bei mittlerer Hitze 1 Minute. Gosari 2 Minuten braten, mit Knoblauch, 2 TL Sojasauce und 2 TL Zucker 1 weitere Minute.","zutaten":["Doraji (Glockenblumenwurzel)","Gosari (Adlerfarn)","Knoblauch","Sojasauce","Zucker"]},{"text":"Das Fleisch kurz anbraten (im Original auch roh möglich), Eier als Spiegeleier braten.","zutaten":["Rindfleisch","Eier"]},{"text":"Reis auf Schalen verteilen, Gemüse und Fleisch darauf anordnen, Ei und Gochujang daraufsetzen, mit Sesam und Sesamöl abschließen und vor dem Essen alles mischen.","zutaten":["Gochujang","Sesam","Sesamöl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/bibimbap"}},"d-1j6fjx2":{"portionen":3,"zutaten":[{"name":"Tteok (Reiskuchen)","menge":450.0,"einheit":"g"},{"name":"Myeolchi (getrocknete kleine Fische)","text":"7 große"},{"name":"Kombu","text":"1 Stück (15 × 20 cm)"},{"name":"Gochujang","menge":80.0,"einheit":"ml"},{"name":"Gochugaru","menge":1.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"EL"},{"name":"Frühlingszwiebeln","menge":3.0,"einheit":"Stk"},{"name":"Eier","text":"2 hart gekocht (nach Wunsch)"},{"name":"Eomuk (Fischkuchen)","text":"225 g (nach Wunsch)"}],"zubereitung":[{"text":"Tiefgekühlte Reiskuchen auftauen und in kaltem Wasser weich werden lassen.","zutaten":["Tteok (Reiskuchen)"]},{"text":"960 ml Wasser mit den entdarmten Sardellen ohne Köpfe und dem Kombu 15 Minuten offen bei mittlerer bis starker Hitze köcheln.","zutaten":["Myeolchi (getrocknete kleine Fische)","Kombu"]},{"text":"Gochujang, Gochugaru und Zucker verrühren.","zutaten":["Gochujang","Gochugaru","Zucker"]},{"text":"Sardellen und Kombu entfernen. In etwa 600 ml Brühe Reiskuchen, Würzpaste, Frühlingszwiebeln in Stücken und nach Wunsch Fischkuchen und Eier geben.","zutaten":["Tteok (Reiskuchen)","Frühlingszwiebeln","Eomuk (Fischkuchen)","Eier"]},{"text":"Aufkochen und 10–15 Minuten köcheln, dabei umrühren, bis die Reiskuchen weich sind und die Sauce dick und glänzend ist. Sind sie noch fest, etwas Wasser nachgießen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/tteokbokki"}},"d-72j0g":{"portionen":1,"zutaten":[{"name":"Myeolchi (getrocknete kleine Fische)","text":"8 große"},{"name":"Daikon-Rettich","menge":140.0,"einheit":"g"},{"name":"Kombu","text":"1 Stück (10 × 15 cm)"},{"name":"Gochugaru","menge":2.0,"einheit":"EL"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Öl","menge":1.0,"einheit":"TL"},{"name":"Schweinefleisch","text":"70 g Bauch, klein geschnitten"},{"name":"Zwiebeln","text":"60 ml gehackt"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Kimchi","text":"115 g, gut vergoren"},{"name":"Salz","menge":1.0,"einheit":"TL"},{"name":"Zucker","menge":0.5,"einheit":"TL"},{"name":"Seidentofu","text":"1 Schlauch (ca. 350 g)"},{"name":"Eier","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"}],"zubereitung":[{"text":"Für die Brühe entdarmte Sardellen ohne Köpfe, Rettichscheiben, Kombu und 960 ml Wasser zugedeckt etwa 10 Minuten bei mittlerer bis starker Hitze aufkochen, dann 20 Minuten bei kleiner Hitze ziehen lassen. Abseihen (etwa 480 ml).","zutaten":["Myeolchi (getrocknete kleine Fische)","Daikon-Rettich","Kombu"]},{"text":"Gochugaru mit 1 TL Sesamöl zu einer Paste rühren.","zutaten":["Gochugaru","Sesamöl"]},{"text":"Einen Ton- oder schweren Topf 3–4 Minuten vorheizen. 1 TL Öl, Zwiebel und Knoblauch 1 Minute rühren.","zutaten":["Öl","Zwiebeln","Knoblauch"]},{"text":"Schweinefleisch etwa 3 Minuten mitbraten, bis es nicht mehr rosa ist.","zutaten":["Schweinefleisch"]},{"text":"Kimchi 1 Minute mitrühren, 120 ml Brühe angießen und zugedeckt bei mittlerer Hitze 7 Minuten köcheln.","zutaten":["Kimchi"]},{"text":"Mit 1 TL Salz und 0,5 TL Zucker würzen.","zutaten":["Salz","Zucker"]},{"text":"Seidentofu hineingeben und grob zerteilen; für mehr Suppe etwas Brühe ergänzen.","zutaten":["Seidentofu"]},{"text":"Die Chilipaste darauf verstreichen, das Ei in die Mitte schlagen und etwa 1 Minute blubbern lassen. Mit Frühlingszwiebel bestreuen.","zutaten":["Eier","Frühlingszwiebeln"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/sundubu-jjigae"}},"d-1ha8au":{"portionen":2,"zutaten":[{"name":"Kartoffeln","menge":1.0,"einheit":"Stk"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Zucchini","menge":1.0,"einheit":"Stk"},{"name":"Peperoni","menge":1.0,"einheit":"Stk"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Garnelen","menge":4.0,"einheit":"Stk"},{"name":"Myeolchi (getrocknete kleine Fische)","text":"7 Stück"},{"name":"Doenjang","menge":5.0,"einheit":"EL"},{"name":"Tofu","menge":170.0,"einheit":"g"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"}],"zubereitung":[{"text":"Kartoffel, Zwiebel und Zucchini gut 1 cm groß würfeln, Peperoni und Knoblauch hacken, Garnelen putzen und grob hacken. Alles in einen Ton- oder schweren Topf geben.","zutaten":["Kartoffeln","Zwiebeln","Zucchini","Peperoni","Knoblauch","Garnelen"]},{"text":"Die entdarmten Sardellen in einen Teebeutel oder ein Tuch binden, dazulegen, 600 ml Wasser angießen und zudecken.","zutaten":["Myeolchi (getrocknete kleine Fische)"]},{"text":"Bei mittlerer bis starker Hitze aufkochen (Tontopf etwa 15, Edelstahl 7–8 Minuten).","zutaten":[]},{"text":"5 EL Doenjang einrühren und zugedeckt bei mittlerer Hitze 20 Minuten köcheln.","zutaten":["Doenjang"]},{"text":"Tofuwürfel 3 Minuten mitgaren, den Sardellenbeutel entfernen, mit Frühlingszwiebeln bestreuen und mit Reis servieren.","zutaten":["Tofu","Frühlingszwiebeln"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/doenjang-jjigae"}},"d-de3pi1":{"portionen":0,"zutaten":[{"name":"Kimchi","text":"225 g + 2 EL Saft"},{"name":"Frühlingszwiebeln","menge":3.0,"einheit":"Stk"},{"name":"Zucker","menge":0.5,"einheit":"TL"},{"name":"Mehl","menge":120.0,"einheit":"ml"},{"name":"Öl","menge":4.0,"einheit":"EL"}],"zubereitung":[{"text":"225 g gut vergorenes Kimchi klein schneiden und mit 2 EL Kimchisaft, gehackten Frühlingszwiebeln, 0,5 TL Zucker, 120 ml Mehl und 120 ml Wasser verrühren.","zutaten":["Kimchi","Frühlingszwiebeln","Zucker","Mehl"]},{"text":"Eine beschichtete 30-cm-Pfanne (sonst kleiner und zwei Fladen) bei mittlerer Hitze mit 2 EL Öl erhitzen und den Teig groß verstreichen.","zutaten":["Öl"]},{"text":"3–5 Minuten backen, bis die Unterseite goldbraun und knusprig ist.","zutaten":[]},{"text":"Wenden, 2 EL Öl am Rand zugeben und unter den Fladen laufen lassen, weitere 3–5 Minuten backen.","zutaten":["Öl"]},{"text":"Nochmals wenden, etwa 1 Minute backen und sofort servieren.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/kimchijeon"}},"d-1bay4sy":{"portionen":2,"zutaten":[{"name":"Weizennudeln","text":"für 2–3 Portionen"},{"name":"Schweinefleisch","text":"225 g Bauch"},{"name":"Daikon-Rettich","text":"240 ml Würfel"},{"name":"Zucchini","text":"240 ml Würfel"},{"name":"Kartoffeln","text":"240 ml Würfel"},{"name":"Zwiebeln","text":"360 ml Stücke"},{"name":"Öl","menge":3.0,"einheit":"EL"},{"name":"Schwarze Bohnenpaste","text":"60 ml + 1 EL (Chunjang)"},{"name":"Speisestärke","menge":2.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"TL"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Gurke","text":"120 ml Stifte"}],"zubereitung":[{"text":"Fleisch, Rettich, Kartoffeln und Zucchini gut 1 cm groß würfeln, Zwiebeln grob schneiden. 2 EL Speisestärke (Kartoffelstärke) mit 60 ml Wasser und 1 TL Zucker anrühren.","zutaten":["Schweinefleisch","Daikon-Rettich","Kartoffeln","Zucchini","Zwiebeln","Speisestärke","Zucker"]},{"text":"Fleisch in einem Wok mit 1 EL Öl 4–5 Minuten goldbraun braten und das überschüssige Fett abgießen.","zutaten":["Schweinefleisch","Öl"]},{"text":"Rettich 1 Minute braten, dann Kartoffeln, Zwiebeln und Zucchini etwa 3 Minuten, bis die Kartoffeln leicht glasig sind.","zutaten":["Daikon-Rettich","Kartoffeln","Zwiebeln","Zucchini"]},{"text":"In der Mitte Platz schaffen, 2 EL Öl und die Bohnenpaste hineingeben, 1 Minute braten und dann untermischen.","zutaten":["Öl","Schwarze Bohnenpaste"]},{"text":"480 ml Wasser angießen und zugedeckt etwa 10 Minuten köcheln, bis Rettich und Kartoffeln gar sind.","zutaten":[]},{"text":"Die Stärke nach und nach einrühren, bis die Sauce dick ist, 1 TL Sesamöl unterrühren.","zutaten":["Speisestärke","Sesamöl"]},{"text":"Nudeln kochen, abgießen, kalt abspülen, mit Sauce und Gurkenstiften anrichten.","zutaten":["Weizennudeln","Gurke"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/jjajangmyeon"}},"d-5zcw7w":{"portionen":2,"zutaten":[{"name":"Rundkornreis","text":"720 ml gekocht"},{"name":"Kimchi","text":"240 ml gehackt + 60 ml Saft"},{"name":"Gochujang","text":"2–3 EL"},{"name":"Sesamöl","menge":3.0,"einheit":"TL"},{"name":"Öl","menge":1.0,"einheit":"TL"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Sesam","menge":1.0,"einheit":"EL"},{"name":"Nori","menge":1.0,"einheit":"Stk"}],"zubereitung":[{"text":"Eine weite Pfanne erhitzen, 1 TL Öl hineingeben und das gehackte, gut vergorene Kimchi bei mittlerer bis starker Hitze etwa 1 Minute braten.","zutaten":["Öl","Kimchi"]},{"text":"Reis, 60 ml Kimchisaft, 60 ml Wasser und Gochujang zugeben und etwa 7 Minuten rühren.","zutaten":["Rundkornreis","Gochujang"]},{"text":"3 TL Sesamöl untermischen und vom Herd nehmen.","zutaten":["Sesamöl"]},{"text":"Mit Frühlingszwiebel, zerzupftem geröstetem Nori und Sesam bestreuen. Nach Wunsch ein Spiegelei daraufsetzen.","zutaten":["Frühlingszwiebeln","Nori","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/kimchi-bokkeumbap"}},"d-qro5ua":{"portionen":2,"zutaten":[{"name":"Rindfleisch","menge":450.0,"einheit":"g"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Zucker","menge":2.0,"einheit":"EL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"},{"name":"Sesam","menge":1.0,"einheit":"EL"},{"name":"Pfeffer","menge":0.5,"einheit":"TL"}],"zubereitung":[{"text":"Zartes Rindfleisch (Filet, Hüfte oder Skirt) etwa 3 mm dünn schneiden. Leichter geht es, wenn es vorher etwa 1,5 Stunden anfriert.","zutaten":["Rindfleisch"]},{"text":"Gehackten Knoblauch und Frühlingszwiebeln, 2 EL Sojasauce, 2 EL Zucker, 45 ml Wasser, 1 EL Sesamöl, 1 EL grob gemahlenen Sesam und 0,5 TL Pfeffer verrühren, bis der Zucker gelöst ist.","zutaten":["Knoblauch","Frühlingszwiebeln","Sojasauce","Zucker","Sesamöl","Sesam","Pfeffer"]},{"text":"Das Fleisch mit den Händen gründlich mit der Marinade mischen und mindestens 30 Minuten kalt stellen.","zutaten":["Rindfleisch"]},{"text":"In einer sehr heißen großen Pfanne bei starker Hitze unter Wenden wenige Minuten braten (oder grillen).","zutaten":[]},{"text":"Mit Reis, Salatblättern und Ssamjang servieren.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/easy-bulgogi"}},"d-1pi2rzk":{"portionen":3,"zutaten":[{"name":"Schweinefleisch","text":"450 g Bauch"},{"name":"Gochujang","menge":60.0,"einheit":"ml"},{"name":"Sojasauce","menge":1.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"EL"},{"name":"Gochugaru","menge":2.0,"einheit":"EL"},{"name":"Pfeffer","menge":0.25,"einheit":"TL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"},{"name":"Knoblauch","text":"5 Zehen"},{"name":"Ingwer","menge":1.0,"einheit":"TL"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":4.0,"einheit":"Stk"},{"name":"Sesam","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"Schweinebauch in etwa 3 mm dünne, mundgerechte Stücke schneiden.","zutaten":["Schweinefleisch"]},{"text":"Eine große, schwere Pfanne bei mittlerer bis starker Hitze erhitzen.","zutaten":[]},{"text":"Fleisch mit 60 ml Gochujang, 1 EL Sojasauce, 1 EL Zucker, 2 EL Gochugaru, 0,25 TL Pfeffer und 1 EL Sesamöl hineingeben und einige Minuten rühren, bis alles überzogen ist.","zutaten":["Schweinefleisch","Gochujang","Sojasauce","Zucker","Gochugaru","Pfeffer","Sesamöl"]},{"text":"Knoblauch, Ingwer, Zwiebel und Frühlingszwiebeln zugeben und 12–15 Minuten braten, bis das Fleisch durch und leicht knusprig ist. Die Hitze hoch halten, sonst wird es wässrig.","zutaten":["Knoblauch","Ingwer","Zwiebeln","Frühlingszwiebeln"]},{"text":"Mit Sesam bestreuen und mit Reis, Salat und Kimchi servieren.","zutaten":["Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dwaejigogi-bokkeum"}},"d-7tfkz":{"portionen":2,"zutaten":[{"name":"Hähnchenbrust","menge":450.0,"einheit":"g"},{"name":"Milch","menge":60.0,"einheit":"ml"},{"name":"Salz","menge":0.5,"einheit":"TL"},{"name":"Äpfel","text":"1 kleiner"},{"name":"Kartoffeln","menge":225.0,"einheit":"g"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Peperoni","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Gochugaru","menge":1.0,"einheit":"EL"},{"name":"Gochujang","menge":2.0,"einheit":"EL"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Ingwer","menge":1.0,"einheit":"TL"},{"name":"Pfeffer","menge":0.5,"einheit":"TL"}],"zubereitung":[{"text":"Hähnchenbrust in etwa 6 cm große Stücke schneiden und im Abstand von gut 1 cm etwa 2–3 cm tief einschneiden.","zutaten":["Hähnchenbrust"]},{"text":"0,5 TL Salz in die Einschnitte reiben, 60 ml Milch zugeben und 30 Minuten bis 2 Stunden kalt stellen.","zutaten":["Salz","Milch","Hähnchenbrust"]},{"text":"Sojasauce, Gochugaru, Gochujang, Knoblauch, Ingwer und Pfeffer zu einer Paste verrühren.","zutaten":["Sojasauce","Gochugaru","Gochujang","Knoblauch","Ingwer","Pfeffer"]},{"text":"Dünne Apfelscheiben in die Einschnitte stecken, die Stücke in eine flache Pfanne legen, restlichen Apfel dazugeben.","zutaten":["Äpfel"]},{"text":"Die Paste darauf streichen, 600 ml Wasser angießen und zugedeckt 15 Minuten bei mittlerer bis starker Hitze garen.","zutaten":[]},{"text":"Kartoffelstücke, Zwiebel und Peperoni zugeben, vorsichtig umrühren und zugedeckt bei mittlerer Hitze weitere 15 Minuten garen; bei Bedarf Wasser nachgießen.","zutaten":["Kartoffeln","Zwiebeln","Peperoni"]},{"text":"Offen mit den Frühlingszwiebeln etwa 1 Minute bei mittlerer bis starker Hitze sprudelnd kochen.","zutaten":["Frühlingszwiebeln"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dakbokkeumtang"}},"d-l4pu3u":{"portionen":0,"zutaten":[{"name":"Eier","text":"4–5 Stück"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Brühe","menge":240.0,"einheit":"ml"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"}],"zubereitung":[{"text":"4–5 Eier mit gehackter Frühlingszwiebel und 240 ml gesalzener Hühnerbrühe (oder 240 ml Wasser mit 4 TL Fischsauce) in einem kleinen Ton- oder schweren Topf gut verquirlen.","zutaten":["Eier","Frühlingszwiebeln","Brühe"]},{"text":"Mit einer passenden hitzefesten Schüssel oder einem gewölbten Deckel abdecken.","zutaten":[]},{"text":"Bei mittlerer bis kleiner Hitze garen (Tontopf 12–13, Edelstahl 8–10 Minuten), bis Dampf unter dem Deckel austritt und es nussig riecht.","zutaten":[]},{"text":"Vorsichtig öffnen, 2 TL Sesamöl darüberträufeln und sofort mit Reis servieren.","zutaten":["Sesamöl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/ttukbaegi-gyeranjjim"}},"d-1pc31yy":{"portionen":0,"zutaten":[{"name":"Frühlingszwiebeln","menge":10.0,"einheit":"Stk"},{"name":"Mehl","menge":120.0,"einheit":"ml"},{"name":"Doenjang","menge":1.0,"einheit":"TL"},{"name":"Zucker","menge":1.5,"einheit":"TL"},{"name":"Öl","menge":3.0,"einheit":"EL"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Essig","menge":1.0,"einheit":"EL"},{"name":"Sesam","menge":1.0,"einheit":"TL"},{"name":"Zwiebeln","text":"etwas, gehackt"},{"name":"Peperoni","text":"etwas, gehackt"}],"zubereitung":[{"text":"Frühlingszwiebeln waschen und in etwa 12 cm lange Stücke schneiden.","zutaten":["Frühlingszwiebeln"]},{"text":"120 ml Mehl, 120 ml Wasser, 1 TL Doenjang und 0,5 TL Zucker glatt rühren.","zutaten":["Mehl","Doenjang","Zucker"]},{"text":"Eine beschichtete Pfanne erhitzen und etwa 3 EL Öl hineingeben.","zutaten":["Öl"]},{"text":"Die Zwiebelstücke nebeneinander als Rechteck legen (nach Wunsch Meeresfrüchte darauf), den Teig gleichmäßig darübergießen und mit dem Wender andrücken.","zutaten":["Frühlingszwiebeln"]},{"text":"Einige Minuten backen, bis die Unterseite goldbraun und knusprig ist, wenden, ebenso backen und noch 1 Minute nachgaren.","zutaten":[]},{"text":"Für den Dip 2 EL Sojasauce, 1 EL Essig, 1 TL Zucker, gehackte Zwiebel, Peperoni und 1 TL Sesam mischen.","zutaten":["Sojasauce","Essig","Zucker","Zwiebeln","Peperoni","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/pajeon"}},"d-1n4t2w4":{"portionen":0,"zutaten":[{"name":"Kartoffeln","menge":450.0,"einheit":"g"},{"name":"Salz","menge":0.5,"einheit":"TL"},{"name":"Schnittlauch","text":"60 ml gehackt"},{"name":"Öl","text":"zum Braten"},{"name":"Paprika","text":"Streifen (nach Wunsch)"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Essig","menge":1.0,"einheit":"EL"},{"name":"Sesam","text":"1 Prise"}],"zubereitung":[{"text":"450 g geschälte Kartoffeln in Stücke schneiden und mit 60 ml Wasser, Schnittlauch und 0,5 TL Salz cremig pürieren.","zutaten":["Kartoffeln","Schnittlauch","Salz"]},{"text":"Das Püree in einem Sieb ausdrücken. Die Flüssigkeit 1 Minute stehen lassen, das Wasser abgießen und die abgesetzte Stärke wieder untermischen.","zutaten":[]},{"text":"Eine beschichtete Pfanne bei starker Hitze mit wenig Öl erhitzen und etwa 5 cm große Puffer formen.","zutaten":["Öl"]},{"text":"Wenden, sobald die Unterseite braun ist, Paprikastreifen andrücken, etwa 1 Minute backen und kurz (10 Sekunden) nochmals wenden.","zutaten":["Paprika"]},{"text":"Mit Dip aus Sojasauce, Essig und Sesam servieren.","zutaten":["Sojasauce","Essig","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gamjajeon"}},"d-11szl61":{"portionen":0,"zutaten":[{"name":"Zucchini","text":"1 kleine (ca. 360 ml Stifte)"},{"name":"Mehl","menge":120.0,"einheit":"ml"},{"name":"Salz","menge":0.5,"einheit":"TL"},{"name":"Öl","menge":2.0,"einheit":"EL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Essig","menge":1.0,"einheit":"EL"},{"name":"Zwiebeln","text":"1 EL gehackt"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Peperoni","menge":1.0,"einheit":"Stk"}],"zubereitung":[{"text":"Die Zucchini in feine Stifte schneiden und mit 120 ml Mehl, 0,5 TL Salz und 120 ml Wasser gut mischen.","zutaten":["Zucchini","Mehl","Salz"]},{"text":"2 EL Öl in der Pfanne bei mittlerer Hitze erhitzen und den Teig dünn und rund verstreichen.","zutaten":["Öl"]},{"text":"Nach etwa 1 Minute, wenn die Unterseite fest ist, 1 EL Sesamöl an den Rand geben und darunterlaufen lassen.","zutaten":["Sesamöl"]},{"text":"Etwa 1 Minute weiterbacken, dabei andrücken, bis die Unterseite goldgelb und knusprig ist.","zutaten":[]},{"text":"Wenden, nach Wunsch etwas Öl zugeben und 1–2 Minuten backen.","zutaten":[]},{"text":"Für den Dip Sojasauce, Essig, Zwiebel, gehackten Knoblauch und Peperoniringe mischen.","zutaten":["Sojasauce","Essig","Zwiebeln","Knoblauch","Peperoni"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/hobakjeon"}},"d-1is84j0":{"portionen":1,"zutaten":[{"name":"Somyeon (dünne Nudeln)","menge":110.0,"einheit":"g"},{"name":"Kimchi","text":"115 g + 60 ml Saft"},{"name":"Gochujang","menge":2.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"TL"},{"name":"Knoblauch","text":"1 Zehe"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"},{"name":"Gurke","text":"120 ml Stifte"},{"name":"Eier","menge":1.0,"einheit":"Stk"},{"name":"Sesam","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"Gehacktes Kimchi, 60 ml Kimchisaft (oder kaltes Wasser), 2 EL Gochujang, 1 TL Zucker (nach Wunsch), Knoblauch und 1 EL Sesamöl in einer großen Schüssel mischen.","zutaten":["Kimchi","Gochujang","Zucker","Knoblauch","Sesamöl"]},{"text":"Das Ei wachsweich oder hart kochen.","zutaten":["Eier"]},{"text":"Die Nudeln in kochendes Wasser geben, zudecken und etwa 3,5 Minuten bei starker Hitze kochen, einmal früh umrühren (schäumt leicht über).","zutaten":["Somyeon (dünne Nudeln)"]},{"text":"Sobald kein harter Kern mehr da ist, abgießen, unter kaltem Wasser spülen, bis sie kühl sind, und gut abtropfen lassen.","zutaten":[]},{"text":"In der Sauce wenden, mit Gurkenstiften, Ei und gemahlenem Sesam anrichten und sofort servieren.","zutaten":["Gurke","Eier","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/bibim-guksu"}},"d-tgrg1x":{"portionen":3,"zutaten":[{"name":"Mehl","menge":480.0,"einheit":"ml"},{"name":"Salz","menge":0.5,"einheit":"TL"},{"name":"Öl","menge":1.0,"einheit":"EL"},{"name":"Myeolchi (getrocknete kleine Fische)","text":"12 große"},{"name":"Kombu","menge":14.0,"einheit":"g"},{"name":"Kartoffeln","menge":2.0,"einheit":"Stk"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Knoblauch","text":"6 Zehen"},{"name":"Zucchini","menge":1.0,"einheit":"Stk"},{"name":"Karotten","text":"60 ml Stifte"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Fischsauce","menge":2.0,"einheit":"EL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"480 ml Mehl, 180 ml Wasser, 0,5 TL Salz und 1 EL Öl 10–15 Minuten glatt kneten, eingepackt mindestens 30 Minuten ruhen lassen.","zutaten":["Mehl","Salz","Öl"]},{"text":"2,4 l Wasser aufkochen, Sardellen (im Sieb) und Kombu zugeben und zugedeckt 20 Minuten bei mittlerer Hitze köcheln.","zutaten":["Myeolchi (getrocknete kleine Fische)","Kombu"]},{"text":"Kartoffelstücke und Zwiebelscheiben etwa 15 Minuten mitkochen, bis die Kartoffeln weich sind, aber nicht zerfallen.","zutaten":["Kartoffeln","Zwiebeln"]},{"text":"Herd aus, Sardellen und Kombu herausnehmen.","zutaten":[]},{"text":"Bei mittlerer bis starker Hitze mit nassen Fingern Teigstücke dünn ziehen (etwa 3 mm), abreißen und in die kochende Brühe geben.","zutaten":[]},{"text":"Umrühren, Knoblauch, Zucchini- und Karottenstifte, Frühlingszwiebeln und 2 EL Fischsauce (oder Suppen-Sojasauce) zugeben und zugedeckt 5 Minuten kochen, bis die Teigstücke schwimmen.","zutaten":["Knoblauch","Zucchini","Karotten","Frühlingszwiebeln","Fischsauce"]},{"text":"Vom Herd nehmen, 1 EL Sesamöl einrühren und mit Kimchi servieren.","zutaten":["Sesamöl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/sujebi"}},"d-ev5jhf":{"portionen":4,"zutaten":[{"name":"Ganzes Hähnchen","menge":2.0,"einheit":"kg"},{"name":"Knoblauch","text":"15 Zehen"},{"name":"Zwiebeln","text":"1 + 60 ml Stücke"},{"name":"Ingwer","text":"1 EL + 1 TL"},{"name":"Frühlingszwiebeln","text":"2 große Stangen"},{"name":"Salz","text":"1 EL + 0,5 TL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"},{"name":"Rundkornreis","text":"4 Portionen, gekocht"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Essig","menge":1.0,"einheit":"EL"},{"name":"Peperoni","menge":1.0,"einheit":"Stk"},{"name":"Gochugaru","menge":60.0,"einheit":"ml"},{"name":"Fischsauce","menge":2.0,"einheit":"EL"},{"name":"Pfeffer","text":"zum Servieren"}],"zubereitung":[{"text":"Das Hähnchen abspülen und mit etwa 3,8 l Wasser, 12 Knoblauchzehen, 1 halbierten Zwiebel, 1 EL Ingwer und 1 großen Frühlingszwiebel zugedeckt bei mittlerer bis starker Hitze etwa 30 Minuten sprudelnd kochen, dann 40 Minuten bei mittlerer Hitze.","zutaten":["Ganzes Hähnchen","Knoblauch","Zwiebeln","Ingwer","Frühlingszwiebeln"]},{"text":"Huhn und Gemüse herausheben, 1 EL Salz in die Brühe rühren und warm halten. Den Knoblauch aufheben.","zutaten":["Salz"]},{"text":"Fleisch von den Knochen lösen. Die Brust in Streifen zupfen und mit 0,5 TL Salz, 1 EL Sesamöl und dem gekochten Knoblauch mischen, das dunkle Fleisch auf eine Platte legen.","zutaten":["Salz","Sesamöl"]},{"text":"Die Knochen zugedeckt bei kleiner Hitze 30–60 Minuten in der Brühe köcheln; so viel Wasser ergänzen, dass 2,4–2,8 l bleiben.","zutaten":[]},{"text":"Für den Dip Sojasauce, Essig, gehackte Peperoni, 60 ml Zwiebelstücke und 3 Knoblauchzehen in Scheiben mischen. Für die Chilipaste Gochugaru, 60 ml heiße Brühe, Fischsauce und 1 TL Ingwer verrühren.","zutaten":["Sojasauce","Essig","Peperoni","Zwiebeln","Knoblauch","Gochugaru","Fischsauce","Ingwer"]},{"text":"Die Brühe durch ein Tuch abseihen und wieder erhitzen.","zutaten":[]},{"text":"Reis in 4 Schalen füllen, Brustfleisch darauf, mit Brühe übergießen und mit Frühlingszwiebelringen bestreuen. Dunkles Fleisch, Dip, Chilipaste, Pfeffer und Kimchi dazu reichen.","zutaten":["Rundkornreis","Frühlingszwiebeln","Pfeffer"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dakgomtang"}},"d-l8wgz3":{"portionen":0,"zutaten":[{"name":"Garnelen","menge":110.0,"einheit":"g"},{"name":"Venusmuscheln","text":"110 g Muschelfleisch"},{"name":"Tintenfisch","menge":225.0,"einheit":"g"},{"name":"Peperoni","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","text":"2–3 Stangen"},{"name":"Karotten","text":"1 EL gehackt"},{"name":"Mehl","menge":120.0,"einheit":"ml"},{"name":"Speisestärke","text":"120 ml Kartoffelstärke (oder Mehl)"},{"name":"Eier","menge":1.0,"einheit":"Stk"},{"name":"Fischsauce","menge":1.0,"einheit":"EL"},{"name":"Salz","menge":0.25,"einheit":"TL"},{"name":"Pfeffer","menge":0.5,"einheit":"TL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"},{"name":"Öl","text":"4–6 EL zum Braten"}],"zubereitung":[{"text":"110 g geschälte Garnelen, 110 g Muschelfleisch und 225 g geputzten Tintenfisch klein schneiden. Peperoni, Frühlingszwiebeln und 1 EL Karotte hacken.","zutaten":["Garnelen","Venusmuscheln","Tintenfisch","Peperoni","Frühlingszwiebeln","Karotten"]},{"text":"Alles mit 120 ml Mehl, 120 ml Kartoffelstärke, 1 Ei, 120 ml Wasser, 1 EL Fischsauce, 0,25 TL Salz, 0,5 TL Pfeffer und 2 TL Sesamöl mit einem Löffel verrühren.","zutaten":["Mehl","Speisestärke","Eier","Fischsauce","Salz","Pfeffer","Sesamöl"]},{"text":"Eine beschichtete Pfanne bei mittlerer Hitze mit 2–3 EL Öl ausschwenken.","zutaten":["Öl"]},{"text":"Löffelweise kleine Fladen (etwa 8 cm breit, gut 1 cm dick) hineinsetzen, bis die Pfanne voll ist.","zutaten":[]},{"text":"Etwa 2 Minuten backen, wenden, weitere 2 Minuten, nochmals wenden und 1–2 Minuten backen, bis beide Seiten hellgoldbraun und knusprig sind.","zutaten":[]},{"text":"Pfanne auswischen, wieder 2–3 EL Öl hineingeben und den restlichen Teig ebenso backen (ergibt 10–11 Stück).","zutaten":["Öl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/haemuljeon"}},"d-1f5l4xp":{"portionen":0,"zutaten":[{"name":"Kimchi","menge":450.0,"einheit":"g"},{"name":"Zwiebeln","text":"60 ml gehackt"},{"name":"Öl","menge":1.0,"einheit":"EL"},{"name":"Zucker","menge":1.0,"einheit":"TL"},{"name":"Gochujang","text":"1–2 EL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"450 g gut vergorenes Kimchi hacken (sehr saftiges vorher etwas ausdrücken).","zutaten":["Kimchi"]},{"text":"1 EL Öl bei mittlerer bis starker Hitze erhitzen, Kimchi und Zwiebel etwa 1 Minute rühren.","zutaten":["Öl","Kimchi","Zwiebeln"]},{"text":"1 TL Zucker und Gochujang zugeben und etwa 4 Minuten weiterrühren, bis das Kimchi weich und die Zwiebel glasig ist.","zutaten":["Zucker","Gochujang"]},{"text":"Vom Herd nehmen, 1 EL Sesamöl unterrühren und als Beilage zu Reis servieren. Hält im Kühlschrank bis zu 1 Woche.","zutaten":["Sesamöl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/kimchi-bokkeum"}},"d-1qudh4g":{"portionen":0,"zutaten":[{"name":"Daikon-Rettich","text":"720–840 ml feine Stifte"},{"name":"Salz","menge":1.0,"einheit":"EL"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Essig","menge":1.0,"einheit":"EL"},{"name":"Gochugaru","menge":2.0,"einheit":"TL"},{"name":"Zucker","menge":2.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"Den Rettich schälen und in feine Stifte schneiden.","zutaten":["Daikon-Rettich"]},{"text":"Mit 1 EL Salz durchmischen, 5 Minuten ziehen lassen und dann ausdrücken.","zutaten":["Salz"]},{"text":"Gehackten Knoblauch und Frühlingszwiebel, 1 EL Essig (z. B. Apfelessig), 2 TL Gochugaru und 2 TL Zucker zugeben und mit der Hand gut vermengen.","zutaten":["Knoblauch","Frühlingszwiebeln","Essig","Gochugaru","Zucker"]},{"text":"1 TL gerösteten Sesam untermischen und servieren.","zutaten":["Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/musaeng-chae"}},"d-r70zjm":{"portionen":0,"zutaten":[{"name":"Gosari (Adlerfarn)","text":"30 g getrocknet (ergibt ca. 310 g)"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Perillaöl","menge":1.0,"einheit":"EL"},{"name":"Öl","menge":2.0,"einheit":"TL"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"30 g getrockneten Gosari mehrmals kalt abspülen. Mit 3,8 l Wasser zugedeckt 1 Stunde bei mittlerer bis starker Hitze kochen, dabei einige Male umrühren.","zutaten":["Gosari (Adlerfarn)"]},{"text":"Herd ausschalten und zugedeckt 3 Stunden im heißen Wasser lassen.","zutaten":[]},{"text":"Abgießen, mehrmals kalt spülen und mindestens 1 Stunde (oder über Nacht) in kaltem Wasser einweichen.","zutaten":[]},{"text":"In etwa 2 l kochendem Wasser 30 Sekunden blanchieren, abgießen und mundgerecht schneiden.","zutaten":[]},{"text":"Mit 2 EL Sojasauce und 1 EL Perillaöl (ersatzweise Sesamöl) mischen.","zutaten":["Sojasauce","Perillaöl"]},{"text":"2 TL Öl erhitzen und den Farn 5–6 Minuten behutsam rühren, bis die Flüssigkeit fast verdampft ist.","zutaten":["Öl"]},{"text":"Vom Herd nehmen, 1 TL Sesamöl und 1 TL gemahlenen Sesam unterheben. Hält im Kühlschrank bis zu 3 Tage.","zutaten":["Sesamöl","Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gosari-namul"}},"d-1mh7ee4":{"portionen":4,"zutaten":[{"name":"Aubergine","text":"450 g (3–4 schlanke)"},{"name":"Knoblauch","text":"3 Zehen"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Sojasauce","menge":1.0,"einheit":"EL"},{"name":"Fischsauce","menge":1.0,"einheit":"TL"},{"name":"Gochugaru","menge":1.0,"einheit":"TL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"},{"name":"Sesam","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"Etwa 480 ml Wasser im Dämpftopf zum Kochen bringen.","zutaten":[]},{"text":"Die Auberginen quer in gut 6 cm lange Stücke schneiden, dicke Stücke längs halbieren.","zutaten":["Aubergine"]},{"text":"Zugedeckt 5 Minuten bei mittlerer bis starker Hitze dämpfen, 5–10 Minuten abkühlen lassen und in mundgerechte Streifen reißen.","zutaten":[]},{"text":"Gehackten Knoblauch und Frühlingszwiebeln mit 1 EL Sojasauce, 1 TL Fischsauce (vegetarisch: Sojasauce), 1 TL Gochugaru und 2 TL Sesamöl verrühren.","zutaten":["Knoblauch","Frühlingszwiebeln","Sojasauce","Fischsauce","Gochugaru","Sesamöl"]},{"text":"Die Auberginen mit der Würzsauce mischen und mit 1 EL zerstoßenem Sesam bestreuen.","zutaten":["Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gaji-namul"}},"d-7gzt1j":{"portionen":4,"zutaten":[{"name":"Salat","text":"1 Kopf Blattsalat (ca. 250 g)"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Zwiebeln","text":"60 ml dünne Scheiben"},{"name":"Sojasauce","menge":2.0,"einheit":"EL"},{"name":"Fischsauce","menge":1.0,"einheit":"TL"},{"name":"Zucker","menge":1.0,"einheit":"TL"},{"name":"Essig","menge":1.0,"einheit":"EL"},{"name":"Gochugaru","menge":2.0,"einheit":"EL"},{"name":"Sesamöl","menge":1.0,"einheit":"EL"},{"name":"Sesam","menge":1.0,"einheit":"EL"}],"zubereitung":[{"text":"Den Salat waschen, gut trocken schütteln und mundgerecht zupfen.","zutaten":["Salat"]},{"text":"Gehackten Knoblauch und Frühlingszwiebel, Zwiebelscheiben, 2 EL Sojasauce, 1 TL Fischsauce (oder Salz), 1 TL Zucker, 1 EL Essig, 2 EL Gochugaru und 1 EL Sesamöl verrühren, bis der Zucker gelöst ist.","zutaten":["Knoblauch","Frühlingszwiebeln","Zwiebeln","Sojasauce","Fischsauce","Zucker","Essig","Gochugaru","Sesamöl"]},{"text":"Den Salat behutsam mit der Hand unterheben, mit 1 EL Sesam bestreuen und sofort servieren.","zutaten":["Sesam"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/sangchu-geotjeori"}},"d-1kgsdu2":{"portionen":2,"zutaten":[{"name":"Pollack (Seelachs)","menge":200.0,"einheit":"g"},{"name":"Salz","text":"einige Prisen"},{"name":"Pfeffer","text":"nach Geschmack"},{"name":"Mehl","menge":80.0,"einheit":"ml"},{"name":"Eier","menge":2.0,"einheit":"Stk"},{"name":"Öl","text":"1–2 EL, bei Bedarf mehr"},{"name":"Sojasauce","text":"1 EL zum Dippen (nach Wunsch)"},{"name":"Essig","text":"0,5 EL zum Dippen (nach Wunsch)"}],"zubereitung":[{"text":"Das tiefgekühlte Filet kalt abspülen und etwa 20 Minuten antauen lassen, es soll noch fest sein.","zutaten":["Pollack (Seelachs)"]},{"text":"Schräg in 8–9 etwa 3 mm dünne Scheiben schneiden, salzen und pfeffern.","zutaten":["Salz","Pfeffer"]},{"text":"Die Scheiben in 80 ml Mehl wenden.","zutaten":["Mehl"]},{"text":"2 Eier mit etwas Salz verquirlen.","zutaten":["Eier","Salz"]},{"text":"Eine beschichtete Pfanne bei mittlerer bis starker Hitze heiß werden lassen und 1–2 EL Öl hineingeben. Die Scheiben durchs Ei ziehen und einlegen.","zutaten":["Öl"]},{"text":"Hitze reduzieren, 1 Minute braten, wenden und 1 weitere Minute braten, bis der Fisch gar ist.","zutaten":[]},{"text":"Nach Wunsch mit Dip aus 1 EL Sojasauce und 0,5 EL Essig servieren.","zutaten":["Sojasauce","Essig"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dongtaejeon"}},"d-1l6vrf2":{"portionen":0,"zutaten":[{"name":"Makrele","text":"1 Stück (ca. 600 g)"},{"name":"Salz","menge":1.5,"einheit":"EL"},{"name":"Mehl","text":"zum Wenden"},{"name":"Öl","menge":2.0,"einheit":"EL"}],"zubereitung":[{"text":"Die Makrele ausnehmen, kalt abspülen, abtropfen lassen und quer halbieren.","zutaten":["Makrele"]},{"text":"Rundum mit 1,5 EL Salz bestreuen und mindestens 30 Minuten in den Kühlschrank legen.","zutaten":["Salz"]},{"text":"In der Pfanne: die Stücke in Mehl wenden und in 2 EL Öl bei mittlerer bis starker Hitze 3 Minuten goldbraun braten.","zutaten":["Mehl","Öl"]},{"text":"Wenden, bei kleiner Hitze 7 Minuten garen, nochmals wenden und 1–2 Minuten braten, bis der Fisch durch ist.","zutaten":[]},{"text":"Alternativ im Ofen: Grillfunktion auf etwa 260 °C, Fisch beidseitig einölen, unten im Ofen 10–12 Minuten grillen, wenden und 4–5 Minuten weitergrillen.","zutaten":["Öl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/godeungeo-gui"}},"d-l5ykcr":{"portionen":2,"zutaten":[{"name":"Degenfisch (Galchi)","menge":450.0,"einheit":"g"},{"name":"Daikon-Rettich","menge":225.0,"einheit":"g"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Peperoni","text":"1–2 Stk"},{"name":"Knoblauch","text":"8 Zehen"},{"name":"Ingwer","menge":1.0,"einheit":"TL"},{"name":"Sojasauce","menge":60.0,"einheit":"ml"},{"name":"Gochugaru","menge":1.0,"einheit":"EL"},{"name":"Pfeffer","menge":0.25,"einheit":"TL"}],"zubereitung":[{"text":"Gehackten Knoblauch, 1 TL Ingwer, 60 ml Sojasauce, 1 EL Gochugaru und 0,25 TL Pfeffer verrühren.","zutaten":["Knoblauch","Ingwer","Sojasauce","Gochugaru","Pfeffer"]},{"text":"Aufgetaute Fischstücke abspülen, dunkle Häute in der Bauchhöhle entfernen und trocken tupfen.","zutaten":["Degenfisch (Galchi)"]},{"text":"Rettich in halbe Scheiben (6 mm) schneiden und eine große Pfanne damit auslegen, darauf die Zwiebelscheiben, dann den Fisch nebeneinander.","zutaten":["Daikon-Rettich","Zwiebeln"]},{"text":"Die Würzsauce auf den Fisch geben und 480 ml Wasser am Rand angießen.","zutaten":[]},{"text":"Zugedeckt 15 Minuten bei mittlerer bis starker Hitze kochen.","zutaten":[]},{"text":"Peperoni und Frühlingszwiebel zugeben, etwas Sud über den Fisch löffeln und zugedeckt bei mittlerer Hitze weitere 15 Minuten garen.","zutaten":["Peperoni","Frühlingszwiebeln"]},{"text":"Nochmals mit Sud begießen (den Fisch nicht wenden, er zerfällt leicht) und 5 Minuten bei kleiner Hitze köcheln, bis der Rettich weich ist.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/galchi-jorim"}},"d-1j3xag9":{"portionen":2,"zutaten":[{"name":"Fisch","text":"450 g Wittling"},{"name":"Daikon-Rettich","text":"140–170 g"},{"name":"Zwiebeln","text":"0,5 Stück"},{"name":"Frühlingszwiebeln","text":"2–3 Stangen"},{"name":"Peperoni","text":"1–2 Stk"},{"name":"Doenjang","menge":1.0,"einheit":"EL"},{"name":"Sojasauce","menge":1.0,"einheit":"EL"},{"name":"Gochugaru","text":"2–3 EL"},{"name":"Fischsauce","menge":1.0,"einheit":"EL"},{"name":"Knoblauch","text":"4 Zehen"}],"zubereitung":[{"text":"1 EL Doenjang, 1 EL Sojasauce, Gochugaru, 1 EL Fischsauce und gehackten Knoblauch verrühren.","zutaten":["Doenjang","Sojasauce","Gochugaru","Fischsauce","Knoblauch"]},{"text":"Dünne Rettichstücke mit 960 ml Wasser zugedeckt 15 Minuten bei mittlerer bis starker Hitze kochen.","zutaten":["Daikon-Rettich"]},{"text":"Den geputzten, in 5 cm große Stücke geschnittenen Fisch und die Würzpaste behutsam einrühren.","zutaten":["Fisch"]},{"text":"Zugedeckt 15 Minuten bei mittlerer bis starker Hitze kochen; droht es überzukochen, den Deckel etwas öffnen.","zutaten":[]},{"text":"Zwiebel, Frühlingszwiebeln und Peperoni zugeben und zugedeckt 5 Minuten bei mittlerer Hitze garen.","zutaten":["Zwiebeln","Frühlingszwiebeln","Peperoni"]},{"text":"Sofort servieren, nach Wunsch mit 2–3 Zweigen Chrysanthemengrün (Ssukgat) obenauf.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/whiting-maeuntang"}},"d-11y8ps0":{"portionen":0,"zutaten":[{"name":"Cheonggukjang-Paste","menge":185.0,"einheit":"g"},{"name":"Zucchini","menge":1.0,"einheit":"Stk"},{"name":"Zwiebeln","text":"0,5 Stück"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Myeolchi (getrocknete kleine Fische)","text":"7 große"},{"name":"Kimchi","text":"240 ml gehackt, nach Wunsch + 2 EL Saft"},{"name":"Fischsauce","menge":1.0,"einheit":"TL"},{"name":"Frühlingszwiebeln","text":"3–4 Stangen"},{"name":"Tofu","menge":225.0,"einheit":"g"}],"zubereitung":[{"text":"Gewürfelte Zucchini, Zwiebelstücke und gehackten Knoblauch in einen flachen Topf geben. Die entdarmten Sardellen ohne Köpfe in einem Gewürzbeutel oder Sieb dazulegen.","zutaten":["Zucchini","Zwiebeln","Knoblauch","Myeolchi (getrocknete kleine Fische)"]},{"text":"Kimchi (nach Wunsch mit 2 EL Saft) und 1,1 l Wasser zugeben, zugedeckt 20 Minuten bei mittlerer bis starker Hitze kochen.","zutaten":["Kimchi"]},{"text":"1 TL Fischsauce (oder Salz) einrühren, dann die Paste hineingeben und mit dem Löffel zerteilen.","zutaten":["Fischsauce","Cheonggukjang-Paste"]},{"text":"6 mm dicke Tofuscheiben und den größten Teil der Frühlingszwiebeln zugeben.","zutaten":["Tofu","Frühlingszwiebeln"]},{"text":"5–10 Minuten weiterkochen, bis die Brühe leicht sämig ist. Sardellenbeutel entfernen, mit den restlichen Frühlingszwiebeln bestreuen und mit Reis servieren.","zutaten":["Frühlingszwiebeln"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/cheonggukjang-jjigae"}},"d-sx0rds":{"portionen":2,"zutaten":[{"name":"Kartoffeln","menge":900.0,"einheit":"g"},{"name":"Salz","text":"1,25 TL + 0,25 TL"},{"name":"Myeolchi (getrocknete kleine Fische)","text":"7 große"},{"name":"Daikon-Rettich","menge":115.0,"einheit":"g"},{"name":"Zwiebeln","menge":115.0,"einheit":"g"},{"name":"Kombu","text":"15 g"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Knoblauch","text":"2 Zehen"},{"name":"Zucchini","text":"0,5 kleine"},{"name":"Karotten","text":"60 ml Stifte"},{"name":"Sesamöl","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"1,7 l Wasser aufkochen, Rettich, Zwiebel, Kombu und entdarmte Sardellen ohne Köpfe zugeben und 20 Minuten bei mittlerer bis starker Hitze kochen.","zutaten":["Daikon-Rettich","Zwiebeln","Kombu","Myeolchi (getrocknete kleine Fische)"]},{"text":"Abseihen, bei Bedarf auf etwa 1,1 l auffüllen und mit 1,25 TL Salz würzen.","zutaten":["Salz"]},{"text":"Die geschälten Kartoffeln reiben, in ein Tuch geben und eine Schüssel darunterstellen.","zutaten":["Kartoffeln"]},{"text":"Den Beutel in einer Schüssel mit kaltem Wasser kneten, damit die Stärke austritt, dann kräftig auspressen.","zutaten":[]},{"text":"Die zuerst abgetropfte Flüssigkeit dazugeben, 10–15 Minuten stehen lassen, das bräunliche Wasser abgießen und die abgesetzte Stärke behalten.","zutaten":[]},{"text":"Kartoffelmasse und 0,25 TL Salz mit der Stärke verkneten und 24–28 Klößchen (wachteleigroß) formen.","zutaten":["Kartoffeln","Salz"]},{"text":"Die Brühe aufkochen und die Klößchen 3–4 Minuten garen, bis sie oben schwimmen.","zutaten":[]},{"text":"Knoblauch, Frühlingszwiebeln, Zucchini- und Karottenstifte zugeben und zugedeckt 3–4 Minuten kochen.","zutaten":["Knoblauch","Frühlingszwiebeln","Zucchini","Karotten"]},{"text":"Vom Herd nehmen, 1 TL Sesamöl einrühren und mit Kimchi servieren.","zutaten":["Sesamöl"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gamja-ongsimi-guk"}},"d-8gzprw":{"portionen":0,"zutaten":[{"name":"Instant-Nudeln","menge":1.0,"einheit":"Stk"},{"name":"Eier","menge":1.0,"einheit":"Stk"},{"name":"Frühlingszwiebeln","menge":2.0,"einheit":"Stk"},{"name":"Kimchi","text":"zum Servieren"}],"zubereitung":[{"text":"600 ml Wasser bei starker Hitze zum Kochen bringen.","zutaten":[]},{"text":"Nudeln und Suppenpulver aus der Packung hineingeben und zugedeckt 1 Minute kochen.","zutaten":["Instant-Nudeln"]},{"text":"Die Nudeln wenden, das Ei direkt in die Brühe schlagen und zugedeckt ohne Rühren 1–2 Minuten pochieren.","zutaten":["Eier"]},{"text":"Vom Herd nehmen, Frühlingszwiebeln und das Trockengemüse aus der Packung zugeben und mit Kimchi servieren.","zutaten":["Frühlingszwiebeln","Kimchi"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/ramyeon"}},"d-uimm16":{"portionen":4,"zutaten":[{"name":"Tofu","text":"400–450 g fest"},{"name":"Speisestärke","menge":60.0,"einheit":"ml"},{"name":"Öl","menge":480.0,"einheit":"ml"},{"name":"Ketchup","menge":60.0,"einheit":"ml"},{"name":"Reissirup","menge":60.0,"einheit":"ml"},{"name":"Gochujang","menge":3.0,"einheit":"EL"}],"zubereitung":[{"text":"60 ml Ketchup, 60 ml Reissirup und 3 EL Gochujang in einer Pfanne bei mittlerer bis starker Hitze 1–2 Minuten rühren, bis es blubbert. Beiseitestellen.","zutaten":["Ketchup","Reissirup","Gochujang"]},{"text":"Tofu in etwa 2,5 × 4 cm große Stücke schneiden und trocken tupfen.","zutaten":["Tofu"]},{"text":"In einem Beutel mit 60 ml Kartoffelstärke behutsam wenden und die Stücke einzeln nebeneinanderlegen.","zutaten":["Speisestärke"]},{"text":"480 ml Öl etwa 5 Minuten auf rund 170 °C erhitzen, Tofu einzeln hineinlegen und bei mittlerer Hitze 2–3 Minuten frittieren.","zutaten":["Öl"]},{"text":"Wenden und weitere 2–3 Minuten frittieren, bis alle Seiten hellbraun sind, dann abtropfen lassen.","zutaten":[]},{"text":"Öl 1 Minute nachheizen und den Tofu ein zweites Mal 3–4 Minuten goldbraun und knusprig frittieren.","zutaten":[]},{"text":"Nach Wunsch 1 EL Kürbiskerne 10 Sekunden in einer Schaumkelle ins heiße Öl tauchen.","zutaten":[]},{"text":"Die Sauce wieder erhitzen, den Tofu darin schwenken und nach Wunsch mit den Kernen bestreuen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/dubu-gangjeong"}},"d-qyk5uw":{"portionen":0,"zutaten":[{"name":"Rinderfilet","menge":225.0,"einheit":"g"},{"name":"Nashi-Birne","text":"0,5 Stück"},{"name":"Zucker","menge":1.0,"einheit":"EL"},{"name":"Knoblauch","text":"6–7 Zehen"},{"name":"Frühlingszwiebeln","text":"0,5 Stange"},{"name":"Sojasauce","menge":1.0,"einheit":"EL"},{"name":"Honig","menge":1.0,"einheit":"EL"},{"name":"Sesamöl","menge":2.0,"einheit":"EL"},{"name":"Pfeffer","text":"1 Prise"},{"name":"Sesam","menge":1.0,"einheit":"EL"},{"name":"Pinienkerne","text":"7–8 Stück"},{"name":"Eier","text":"1 Eigelb pro Person (nach Wunsch)"}],"zubereitung":[{"text":"Achtung: Rohes Rindfleisch und rohes Eigelb können krank machen. Nicht für Schwangere, kleine Kinder, ältere oder immungeschwächte Menschen. Nur ganz frisches Fleisch vom Metzger verwenden, der es zum Rohverzehr empfiehlt; Anfrieren tötet Keime nicht zuverlässig ab.","zutaten":["Rinderfilet","Eier"]},{"text":"225 g Filet 1–2 Stunden anfrieren, so lässt es sich fein schneiden.","zutaten":["Rinderfilet"]},{"text":"Gehackten Knoblauch und Frühlingszwiebel, 1 EL Sojasauce, 1 EL Honig, Pfeffer, 2 EL Sesamöl und 1 EL Sesam verrühren.","zutaten":["Knoblauch","Frühlingszwiebeln","Sojasauce","Honig","Pfeffer","Sesamöl","Sesam"]},{"text":"Birne schälen, in Stifte schneiden, 10 Minuten in 480 ml kaltes Wasser mit 1 EL Zucker legen, abtropfen und ringförmig auf einer gekühlten Platte anrichten.","zutaten":["Nashi-Birne","Zucker"]},{"text":"Fleisch kalt abspülen, trocken tupfen, in feine Streifen schneiden und mit der Sauce mischen.","zutaten":["Rinderfilet"]},{"text":"In die Mitte der Birne setzen, mit Pinienkernen bestreuen, nach Wunsch mit Eigelb ergänzen und sofort essen.","zutaten":["Pinienkerne","Eier"]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/yukhoe"}},"d-1qwrs5u":{"portionen":0,"zutaten":[{"name":"Chinakohl","menge":1350.0,"einheit":"g"},{"name":"Daikon-Rettich","menge":450.0,"einheit":"g"},{"name":"Gurke","menge":1.0,"einheit":"Stk"},{"name":"Zwiebeln","text":"120 ml Scheiben"},{"name":"Frühlingszwiebeln","menge":5.0,"einheit":"Stk"},{"name":"Peperoni","text":"2 grüne + 1 rote"},{"name":"Äpfel","menge":1.0,"einheit":"Stk"},{"name":"Nashi-Birne","menge":1.0,"einheit":"Stk"},{"name":"Radieschen","text":"3 (nach Wunsch)"},{"name":"Knoblauch","text":"3 Zehen"},{"name":"Ingwer","menge":1.0,"einheit":"EL"},{"name":"Salz","text":"3 EL + 1 TL + 60 ml"},{"name":"Gochugaru","menge":2.0,"einheit":"EL"}],"zubereitung":[{"text":"Den Kohl längs vierteln, Strunk kürzen und in etwa 4 cm große Stücke schneiden.","zutaten":["Chinakohl"]},{"text":"Mit 720 ml Wasser und 3 EL Salz mischen, 30 Minuten ziehen lassen, wenden und weitere 30 Minuten ziehen lassen.","zutaten":["Salz"]},{"text":"Rettich in dünne mundgerechte Plättchen schneiden, mit 1 TL Salz mischen und 1 Stunde ziehen lassen.","zutaten":["Daikon-Rettich","Salz"]},{"text":"Den Kohl mehrmals kalt spülen und abtropfen lassen.","zutaten":[]},{"text":"Kohl, Rettich samt Lake, Gurke, Zwiebel, Frühlingszwiebeln, Peperoni, Apfel, Birne, Radieschen, Knoblauch und Ingwer mischen.","zutaten":["Gurke","Zwiebeln","Frühlingszwiebeln","Peperoni","Äpfel","Nashi-Birne","Radieschen","Knoblauch","Ingwer"]},{"text":"60 ml Salz in 2,4 l kaltem Wasser auflösen.","zutaten":["Salz"]},{"text":"Gochugaru in ein Tuch binden und im Salzwasser ausdrücken, bis es rosa ist; den Beutel wegwerfen.","zutaten":["Gochugaru"]},{"text":"Die Lake über das Gemüse gießen, in Gläser oder eine Dose füllen und leicht andrücken. Sofort essen oder 1–2 Tage bei Zimmertemperatur säuerlich werden lassen, dann kühlen und innerhalb von etwa 2 Wochen aufbrauchen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/nabak-kimchi"}},"d-1qifzo1":{"portionen":0,"zutaten":[{"name":"Daikon-Rettich","menge":900.0,"einheit":"g"},{"name":"Salz","text":"3 EL für den Rettich + 3 EL für die Brühe"},{"name":"Äpfel","text":"450–675 g"},{"name":"Zwiebeln","menge":1.0,"einheit":"Stk"},{"name":"Mehl","text":"1 TL (nach Wunsch)"},{"name":"Wasser","text":"ca. 3,4 l"},{"name":"Peperoni","menge":2.0,"einheit":"Stk"},{"name":"Knoblauch","text":"4 Zehen"},{"name":"Ingwer","menge":1.0,"einheit":"EL"},{"name":"Gochugaru","menge":2.0,"einheit":"EL"}],"zubereitung":[{"text":"Rettich in dünne Scheiben schneiden, mit 3 EL Salz mischen und in einem Gefäß von etwa 4 l mindestens 2 Stunden ziehen lassen.","zutaten":["Daikon-Rettich","Salz"]},{"text":"3,4 l Wasser aufkochen.","zutaten":["Wasser"]},{"text":"Äpfel, Zwiebel und nach Wunsch das Mehl pürieren, ins kochende Wasser geben, zugedeckt 20 Minuten kochen und vollständig abkühlen lassen.","zutaten":["Äpfel","Zwiebeln","Mehl"]},{"text":"Durch ein Tuch abseihen, kräftig auspressen und 3 EL Salz in die Brühe rühren.","zutaten":["Salz"]},{"text":"Gehackte Peperoni, Knoblauch, Ingwer und Gochugaru in ein doppeltes Tuch binden.","zutaten":["Peperoni","Knoblauch","Ingwer","Gochugaru"]},{"text":"Die Brühe über den Rettich gießen, den Gewürzbeutel hineindrücken, bis die Brühe orange ist, und im Gefäß lassen. Verschließen.","zutaten":[]},{"text":"2–3 Tage bei Zimmertemperatur gären lassen, bis es säuerlich riecht, dann kühlen und kalt mit etwas Brühe servieren.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/quick-dongchimi"}},"d-lr68ct":{"portionen":8,"zutaten":[{"name":"Daikon-Rettich","menge":450.0,"einheit":"g"},{"name":"Zucker","menge":80.0,"einheit":"ml"},{"name":"Essig","menge":95.0,"einheit":"ml"},{"name":"Salz","menge":1.0,"einheit":"EL"},{"name":"Wasser","menge":180.0,"einheit":"ml"}],"zubereitung":[{"text":"80 ml Zucker, 95 ml weißen Essig, 1 EL Salz und 180 ml Wasser verrühren, bis Zucker und Salz gelöst sind.","zutaten":["Zucker","Essig","Salz","Wasser"]},{"text":"450 g geschälten Rettich in etwa 8 mm große Würfel schneiden.","zutaten":["Daikon-Rettich"]},{"text":"Die Würfel in die Lake rühren und in ein Glas oder eine Dose füllen.","zutaten":[]},{"text":"Mindestens 2 Stunden kühlen. Hält im Kühlschrank bis zu 2 Wochen.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/chicken-mu"}},"d-1qzq5ba":{"portionen":10,"zutaten":[{"name":"Nori","menge":20.0,"einheit":"Stk"},{"name":"Öl","menge":2.0,"einheit":"EL"},{"name":"Sesamöl","menge":2.0,"einheit":"TL"},{"name":"Salz","menge":1.0,"einheit":"TL"}],"zubereitung":[{"text":"2 EL Öl mit 2 TL Sesamöl verrühren.","zutaten":["Öl","Sesamöl"]},{"text":"Jedes Blatt auf der glänzenden Seite dünn mit Öl bestreichen und mit einer Prise Salz bestreuen (insgesamt 1 TL), dann stapeln.","zutaten":["Nori","Salz"]},{"text":"Den Stapel kurz in Küchenpapier einrollen, damit überschüssiges Öl aufgesaugt wird.","zutaten":[]},{"text":"Eine große Pfanne oder Platte bei kleiner Hitze (etwa 180 °C) vorheizen.","zutaten":[]},{"text":"Ein Blatt mit der glänzenden Seite nach oben etwa 15 Sekunden andrücken, bis die Unterseite knusprig und grün ist.","zutaten":[]},{"text":"Das nächste Blatt mit der rauen Seite nach oben darauflegen, den Stapel wenden und so weiterrösten, bis alle 20 Blätter knusprig sind; die raue Seite bleibt außen.","zutaten":[]},{"text":"In kleine Rechtecke schneiden. Luftdicht 3–4 Tage haltbar, eingefroren länger.","zutaten":[]}],"autor":"Maangchi","quelle":{"name":"Maangchi","url":"https://www.maangchi.com/recipe/gim-gui"}}};
@@ -2138,6 +2169,8 @@ const DOTS = { more: 3.2 };
 /* „entfernen“ (aus einer Liste) hat ein eigenes Zeichen, der Mülleimer steht nur für „löschen“ */
 ICON.stern = "M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z";
 ICON.filter = "M3 5h18l-7 8v6l-4-2v-4z";
+ICON.kamera = "M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7z";
+ICON.apfel = "M12 8c-1.5-1.8-7-1.7-7 4 0 4.5 3 9 5 9 1 0 1.2-.6 2-.6s1 .6 2 .6c2 0 5-4.5 5-9 0-5.7-5.5-5.8-7-4zM12 8c0-2.5 1.2-4.5 3.5-5";
 ICON.raus = "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM8 12h8";
 
 /* Kategorien sind in Klassen eingeteilt; die Reihenfolge hier gilt für Menüs und Sortierung */
@@ -2187,7 +2220,7 @@ const KAT_SYMBOLS = [
   const i = e.indexOf(" ");
   return { sym: e.slice(0, i), name: e.slice(i + 1), group: reiter, reiter, teil, cats: [] };
 }));
-const KEYS = { eigene:"Eigene Reihenfolge", manual:"Hinzugefügt", name:"Name", cat_produkt:"Produktkategorie", cat_thema:"Themenkategorie", cat_gericht:"Gerichtkategorie", aktiv:"Aktiv", erledigt:"Erledigt" };
+const KEYS = { eigene:"Eigene Reihenfolge", manual:"Hinzugefügt", name:"Name", cat_produkt:"Produktkategorie", cat_thema:"Themenkategorie", cat_gericht:"Gerichtkategorie", aktiv:"Aktiv", erledigt:"Erledigt", laden:"Läden" };
 const NOTES = { gelb:["Gelb","#ffcc00"], gruen:["Grün","#34c759"], blau:["Blau","#007aff"], rosa:["Rosa","#ff2d55"], weiss:["Grau","#8e8e93"] };
 /* Darstellung je Liste; ohne Angabe gilt dunkel */
 const MODI = [["dunkel","Dunkel"], ["hell","Hell"], ["auto","Wie das Gerät"]];
@@ -2205,6 +2238,7 @@ const STORE = tk("einkaufsliste.v1.r7kq2m");
 /* früherer Schlüssel: wird nur gelesen und bleibt als Kopie erhalten */
 const OLD_STORE = "einkaufsliste.v1";
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const ladenNamen = (a, leer) => [...new Set((Array.isArray(a) ? a : []).filter(x => typeof x === "string" && (leer || x)).map(x => x.slice(0, 60)))];
 const cleanTags = t => ({ show: t?.show === true, name: t?.name !== false, icon: t?.icon !== false });
 /* „cat_…“ sortiert nach den Kategorien einer Klasse; das frühere „cat“ entspricht den Produkt-Kategorien */
 const katKlasse = k => k?.startsWith("cat_") ? k.slice(4) : "";
@@ -2312,7 +2346,7 @@ function clean(d) {
   const known = a => (Array.isArray(a) ? a : []).filter(id => itemIds.has(id));
   const listen = (Array.isArray(d.listen ?? d.profiles) ? d.listen ?? d.profiles : []).filter(p => p && str(p.name)).map(p => ({
     id: okId(p.id), name: str(p.name), ids: known(p.ids), done: known(p.done), own: known(p.own),
-    ownA: known(p.ownA), off: known(p.off), order: known(p.order), sort: cleanSort(p.sort), logo: str(p.logo), gewaehlt: cleanWahl(p.gewaehlt), tags: cleanTags(d.tagsAus ? p.tags || d.tags : { ...(p.tags || d.tags), show: false }),
+    ownA: known(p.ownA), off: known(p.off), laeden: ladenNamen(p.laeden), ladenAus: ladenNamen(p.ladenAus, true), order: known(p.order), sort: cleanSort(p.sort), logo: str(p.logo), gewaehlt: cleanWahl(p.gewaehlt), tags: cleanTags(d.tagsAus ? p.tags || d.tags : { ...(p.tags || d.tags), show: false }),
     note: noteWert(p.note) || noteWert(d.note) || "gelb", modus: modusWert(p.modus || d.modus), hideDone: (p.hideDone ?? d.hideDone) === true,
     hideOff: (p.hideOff ?? d.hideOff) === true, kauf: (p.kauf ?? d.kauf) === true,
     groesse: [p.groesse, d.groesse].find(v => ["1", "0.9", "0.8"].includes(v)) || "" }));
@@ -2322,7 +2356,8 @@ function clean(d) {
     text: str(t.text), sym: str(t.sym), cats: (Array.isArray(t.cats) ? t.cats : []).filter(c => catIds.has(c)),
     ...(Object.hasOwn(UNITS, t.unit) && Number(t.qty) > 0 ? { qty: Number(t.qty), unit: t.unit } : {}), ...(t.eigen === true ? { eigen: true } : {}) }));
   const favoriten = (Array.isArray(d.favoriten) ? d.favoriten : []).filter(id => typeof id === "string" && /^[\w-]+$/.test(id));
-  return { favoriten, entfernt, items, cats, sort: cleanSort(d.sort), note: noteWert(d.note) || "gelb", modus: modusWert(d.modus),
+  const favProdukte = (Array.isArray(d.favProdukte) ? d.favProdukte : []).filter(n => typeof n === "string" && n && n.length <= 200);
+  return { favoriten, favProdukte, entfernt, items, cats, sort: cleanSort(d.sort), note: noteWert(d.note) || "gelb", modus: modusWert(d.modus),
     hideDone: d.hideDone === true, hideOff: d.hideOff === true, kauf: d.kauf === true, listen,
     groesse: ["1", "0.9", "0.8"].includes(d.groesse) ? d.groesse : "",
     active: listen.some(p => p.id === d.active) ? d.active : "", tags: cleanTags(d.tagsAus ? d.tags : { ...d.tags, show: false }), tagsAus: true, gewaehlt: cleanWahl(d.gewaehlt),
@@ -2571,7 +2606,8 @@ const shown = () => aktListe()
 const members = () => aktListe() ? state.items.filter(inView) : state.items;
 /* in der Liste sichtbar (nicht durch „Erledigte/Inaktive ausblenden“ verborgen); nur darauf wirken die Sammelknöpfe unten */
 /* „Aktueller Einkauf“ zeigt nur Abgehaktes, das aktiv ist, und setzt die beiden Ausblenden-Knöpfe solange außer Kraft */
-const isShown = i => ansicht().kauf ? i.erledigt && i.aktiv : (!ansicht().hideDone || !i.erledigt) && (!ansicht().hideOff || i.aktiv);
+const ladenPasst = i => !listenLaeden().length || !aktListe().ladenAus?.includes(ladenFuer(label(i)));
+const isShown = i => ladenPasst(i) && (ansicht().kauf ? i.erledigt && i.aktiv : (!ansicht().hideDone || !i.erledigt) && (!ansicht().hideOff || i.aktiv));
 const visibleItems = () => shown().filter(isShown).map(i => itemById(i.id));
 
 const markAll = v => change(() => {
@@ -2651,6 +2687,7 @@ function loeschen(ziel, after, fertig) {
 /* ---------- Sortierung ---------- */
 function rank(it, key) {
   if (key === "aktiv") return it.aktiv ? 0 : 1;
+  if (key === "laden") return ladenRang(label(it));
   if (key === "erledigt") return it.erledigt ? 1 : 0;
   if (katKlasse(key)) { const i = state.cats.findIndex(c => c.kl === katKlasse(key) && it.cats.includes(c.id)); return i < 0 ? 9999 : i; }
   if (key === "manual") return it.created;
@@ -2675,6 +2712,7 @@ function groupTitle(it) {
   if (katKlasse(p)) { const c = catsOf(it).find(c => c.kl === katKlasse(p)); return c ? `${c.icon} ${c.name}` : `Ohne ${KEYS[p]}`; }
   if (p === "aktiv") return it.aktiv ? "Aktiv" : "Inaktiv";
   if (p === "erledigt") return it.erledigt ? "Erledigt" : "Offen";
+  if (p === "laden" && listenLaeden().length) return ladenFuer(label(it)) || "Ohne Ladenpreis";
   return "";
 }
 
@@ -2742,8 +2780,25 @@ function drawMarks() {
   /* Häkchen wie in der Liste; „nicht erledigt“ ist durchgestrichen */
   $("#seldone").innerHTML = ico("check", 2.6);
   $("#selopen").innerHTML = ico("check", 2.6).replace("</svg>", '<path d="M4 4l16 16"/></svg>');
+  zeichneEditRow();
 }
+$("#allewahl").onclick = () => {
+  if (alleGewaehlt()) return entfernen(alleZeilen());
+  marked.clear();
+  alleZeilen().forEach(id => marked.add(id));
+  drawMarks();
+};
+/* neu gezeichnete Zeilen behalten ihre Markierung */
+new MutationObserver(() => { if (marked.size) drawMarks(); else zeichneEditRow(); }).observe($("#list"), { childList: true });
 const clearMarks = () => { marked.clear(); drawMarks(); };
+const alleZeilen = () => $$("#list .row").map(r => r.dataset.id);
+const alleGewaehlt = () => { const ids = alleZeilen(); return !!ids.length && ids.every(id => marked.has(id)); };
+function zeichneEditRow() {
+  $("#editrow").hidden = !editing || !alleZeilen().length;
+  const alle = alleGewaehlt(), b = $("#allewahl");
+  b.classList.toggle("weg", alle);
+  b.innerHTML = alle ? `${ico("raus")}Löschen` : "Alles wählen";
+}
 function swipeSelect(e) {
   const row = e.target.closest(".row");
   if (!row || e.button || !e.isPrimary || e.target.closest(".grip,.akt,.del")) return;
@@ -2857,12 +2912,17 @@ function flags() {
   b.toggle("hide-off", A.hideOff && !A.kauf);
   b.toggle("akt-sort", [sortOf().p, sortOf().s, sortOf().t].includes("aktiv"));
   $("#kauf").setAttribute("aria-pressed", !!A.kauf);
-  $("#hidedone").hidden = $("#hideoff").hidden = !!A.kauf;
+  $("#hidedone").hidden = $("#hideoff").hidden = $("#allbtn").hidden = $("#allakt").hidden = !!A.kauf;
   $("#editmode").setAttribute("aria-pressed", editing);
   $("#hidedone").setAttribute("aria-pressed", A.hideDone);
   $("#hideoff").setAttribute("aria-pressed", A.hideOff);
 }
-const setEditing = v => { editing = v; flags(); };
+const setEditing = v => {
+  const war = editing;
+  editing = v; flags();
+  if (war && !v) marked.clear();
+  drawMarks();
+};
 
 const PROGRESS = {
   none: '<rect x="3" y="3" width="22" height="22" rx="7" fill="none" stroke="var(--faint)" stroke-width="2"/>',
@@ -2878,11 +2938,11 @@ function render() {
   $('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue("--bg").trim();
   flags();
   const list = shown(), P = aktListe();
+  $("#sortbtn").classList.toggle("gefiltert", !!listenLaeden().length && !!P.ladenAus?.length);
 
   /* Kopfzeile: Titel, Listenmenü, Kategorie-Kacheln in den Farben der ersten Kategorien */
   $("#title").textContent = P ? P.name : "Einkaufsliste";
   $("#titleicon").innerHTML = logo(P?.logo);
-  if (state.cats.length) $$("#catico rect").forEach((r, i) => r.setAttribute("fill", soft(state.cats[i % state.cats.length].color)));
   const choice = (id, name, icon) => `<button class="cell${id ? " unter" : ""}${state.active === id ? " sel" : ""}" data-a="liste" data-p="${id}" aria-pressed="${state.active === id}">${logo(icon)}<span class="grow">${esc(name)}</span>${state.active === id ? `<span class="tick">${ico("check")}</span>` : ""}</button>`;
   $("#listen").innerHTML = (P ? `<button class="cell" data-a="editliste">${ico("sliders")}<span class="grow">Liste bearbeiten</span></button>` : "")
     + `<button class="cell" data-a="neueliste">${ico("saveliste")}<span class="grow">Neue Liste erstellen</span></button>`
@@ -2910,6 +2970,9 @@ function render() {
 
   /* Liste */
   const visible = list.filter(isShown);
+  const kbon = $("#kbon");
+  kbon.hidden = !ansicht().kauf;
+  if (!kbon.firstChild) kbon.innerHTML = `Bon ${ico("kamera")}`;
   $("#ksave").hidden = !ansicht().kauf;
   $("#ksave").disabled = !abgehakte().length;
   const k = schaetzung();
@@ -2986,8 +3049,12 @@ function drawSort() {
   const opt = (k, t) => `<button class="cell${so[lvl] === k ? " sel" : ""}" data-a="setsort" data-l="${lvl}" data-k="${k}" aria-pressed="${so[lvl] === k}"><span class="grow">${t}</span>${so[lvl] === k ? `<span class="tick">${ico("check")}</span>` : ""}</button>`;
   const tab = (l, n) => `<button class="btn" data-a="sorttab" data-l="${l}" aria-pressed="${lvl === l}" ${l === "t" && !so.s ? "disabled" : ""}>${n}</button>`;
   $("#sortlist").innerHTML = `<div class="tabs">${tab("p", 1)}${tab("s", 2)}${tab("t", 3)}</div>`
+    + (listenLaeden().length ? `<div class="pophead">Filter: Läden</div><div class="chips" style="padding:0 12px 8px">${[...listenLaeden(), ""].map(n => {
+      const an = !aktListe().ladenAus?.includes(n);
+      return `<button class="chip" data-a="ladenfilter" data-n="${esc(n)}" aria-pressed="${an}" style="--c:var(--accent)${an ? ";color:var(--on-accent)" : ""}">${esc(n || "Ohne Ladenpreis")}</button>`;
+    }).join("")}</div>` : "")
     + `<div class="pophead">${{ p:"Zuerst nach", s:"Dann nach", t:"Zuletzt nach" }[lvl]}</div>`
-    + Object.keys(KEYS).filter(k => !used.includes(k)).map(k => opt(k, KEYS[k])).join("")
+    + Object.keys(KEYS).filter(k => !used.includes(k) && (k !== "laden" || listenLaeden().length)).map(k => opt(k, KEYS[k])).join("")
     + (lvl === "p" ? "" : opt("", "Nichts weiter"));
 }
 
@@ -3017,8 +3084,10 @@ let symReiter = "Produkte";
 const GERICHT_NAMEN = new Set(Object.values(GERICHT_GRUPPEN));
 const istGericht = s => GERICHT_NAMEN.has(s.group);
 /* Kacheln mit allen Standardsymbolen; ohne Suche je ein Reiter, mit Suche alle Treffer */
+var ladenNur = null; /* nur während des Zeichnens: Laden-Filter in „Hinzufügen“ */
 function symbolGrid(q, tile, gerichte = false, aus = null, sortiere = null) {
-  const pool = gerichte ? [...ALL, ...KAT_SYMBOLS] : ALL.filter(s => !istGericht(s));
+  let pool = gerichte ? [...ALL, ...KAT_SYMBOLS] : ALL.filter(s => !istGericht(s));
+  if (ladenNur) pool = pool.filter(ladenNur);
   const reiterFuer = s => s.reiter || (gerichte ? reiterVon(s.group, s.name) : reiterGruppe(s.group));
   const tabs = [...REITER, "Kategorie"].filter(r => pool.some(s => reiterFuer(s) === r));
   const aktiv = tabs.includes(symReiter) ? symReiter : tabs[0];
@@ -3045,7 +3114,7 @@ function symbolGrid(q, tile, gerichte = false, aus = null, sortiere = null) {
 }
 /* Warengruppen eines Reiters einzeln ein- und ausblenden (nur im Menü „Hinzufügen“) */
 function gruppenFilter(gruppen, aus, sections, list, teile) {
-  if (!aus || gruppen.length < 2) return sections(list);
+  if (!aus || !list.length) return sections(list);
   const sichtbar = list.filter(s => !aus.has(teile(s)));
   /* die Auswahl selbst sitzt im Aufklapp-Menü, hier steht nur die Liste der Warengruppen dafür */
   return `<div class="gfilter" data-gruppen="${esc(JSON.stringify(gruppen))}" hidden></div>`
@@ -3064,6 +3133,10 @@ function artVon(c) {
 /* Favoriten-Gerichte: gelten für alle Listen und werden mit dem Stand gespeichert */
 const istFav = id => !!state.favoriten?.includes(id);
 function favWechsel(id) { state.favoriten = toggleIn(state.favoriten || [], id, !istFav(id)); save(); }
+/* Favoriten-Produkte werden über den Namen gemerkt, auch wenn sie noch auf keiner Liste stehen */
+const istPFav = name => !!state.favProdukte?.includes(name.toLowerCase());
+function pFavSetzen(name, an) { state.favProdukte = toggleIn(state.favProdukte || [], name.toLowerCase(), an); }
+const pStern = name => `<i class="stern pstern" data-pfav="${esc(name)}" role="button" aria-label="Favorit: ${esc(show(name))}" aria-pressed="${istPFav(name)}">${ico("stern")}</i>`;
 const stern = id => `<i class="stern" data-fav="${esc(id)}" role="button" aria-label="Favorit" aria-pressed="${istFav(id)}">${ico("stern")}</i>`;
 const FAV_KEY = "einkauf-gerichte-favansicht";
 const FAV_ANSICHTEN = [["", "Alle"], ["zuerst", "Favoriten zuerst"], ["nur", "Nur Favoriten"]];
@@ -3081,7 +3154,7 @@ function gerichteAusgeblendet() {
 const ADDSORT_KEY = "einkauf-add-sort";
 const ADD_KEYS = {
   gerichte: { status:"Status nach Zutaten", art:"Art des Gerichts", land:"Land / Küche", fav:"Favoriten zuerst", wenig:"Wenige Zutaten zuerst", viel:"Viele Zutaten zuerst", fehlt:"Wenig fehlt zuerst", name:"Name" },
-  produkte: { gruppe:"Warengruppe", drin:"Schon in der Liste zuerst", name:"Name" }
+  produkte: { gruppe:"Warengruppe", fav:"Favoriten zuerst", drin:"Schon in der Liste zuerst", laden:"Läden", name:"Name" }
 };
 const ADD_STANDARD = { gerichte: { p:"art", s:"land", t:"name" }, produkte: { p:"gruppe", s:"", t:"" } };
 function addSort(tab) {
@@ -3148,6 +3221,17 @@ function gerichtSichtbar(gAus) {
   const aus = (liste, eigen, rest) => { const key = liste.has(eigen) ? eigen : rest; return liste.has(key) && gAus.has(key); };
   return c => !aus(arten, c.art, "Sonstiges") && !aus(laender, "land:" + c.kueche, "land:" + ANDERE);
 }
+/* alle Warengruppen der Produkte, Snacks und Getränke vor Sonstigem */
+function warenGruppen() {
+  const rang = s => REITER.indexOf(reiterGruppe(s.group));
+  return [...new Set(ALL.filter(s => !istGericht(s)).sort((a, b) => rang(a) - rang(b)).map(s => s.teil || s.group))];
+}
+/* Farbe und Icon der zugeordneten Produkt-Kategorie (die genaueste, z. B. „Obst“ statt „Frisch“) */
+function warenChip(g, an) {
+  const ids = (SYMBOLS.find(x => x[0] === g)?.[1] || "").split(" ");
+  const c = catById(ids[ids.length - 1]) || state.cats.find(x => x.kl === "produkt" && x.name === g);
+  return `<button type="button" class="chip kchip" data-mg="${esc(g)}" aria-pressed="${an}" style="--c:${c ? soft(c.color) : "var(--faint)"}">${c ? catIcon(c.icon) + " " : ""}${esc(g)}</button>`;
+}
 function filterChips(gericht, menuListe, weg) {
   const knopf = (attr, name, an, mehr = "") => `<button type="button" class="chip${mehr}" ${attr} aria-pressed="${an}">${esc(name)}</button>`;
   const favChip = gericht ? knopf("data-favnur", "Favoriten", favAnsicht() === "nur") + knopf("data-wahlnur", "Hinzugefügt", gNurWahl) + knopf("data-danur", "Möglich", gNurDa) : "";
@@ -3155,7 +3239,7 @@ function filterChips(gericht, menuListe, weg) {
     const liste = menuListe(teil);
     if (!liste.length) return "";
     const alles = liste.every(g => !weg.has(g)), leer = liste.every(g => weg.has(g));
-    return `<div class="chips gfilter">${knopf(`data-malle="${alles ? "keine" : "alle"}" data-teil="${teil}"`, leer ? "Leer" : "Alles", alles || leer, " haupt")}${neben}${liste.map(g => knopf(`data-mg="${esc(g)}"`, g.replace("land:", ""), !weg.has(g))).join("")}</div>`;
+    return `<div class="chips gfilter">${knopf(`data-malle="${alles ? "keine" : "alle"}" data-teil="${teil}"`, leer ? "Leer" : "Alles", alles || leer, " haupt")}${neben}${liste.map(g => gericht ? knopf(`data-mg="${esc(g)}"`, g.replace("land:", ""), !weg.has(g)) : warenChip(g, !weg.has(g))).join("")}</div>`;
   };
   const art = reihe("art", favChip), land = gericht ? reihe("land", art ? "" : favChip) : "";
   return land ? `${art ? `<p class="note" style="margin:0 0 8px">Art des Gerichts</p>${art}` : ""}<p class="note" style="margin:12px 0 8px">Land / Küche</p>${land}` : art || (favChip ? `<div class="chips gfilter">${favChip}</div>` : `<p class="note" style="margin:0">Keine Filterbuttons eingeblendet.</p>`);
@@ -3190,7 +3274,7 @@ function sortBlatt(host, was, mitWahl, neu) {
     blattS.innerHTML = `<div class="sheet" role="dialog" aria-label="Sortierung"><div class="sheethead"><span class="grow">${was === "gerichte" ? "Gerichte" : "Produkte"} sortieren</span><button type="button" class="btn" data-zu>Schließen</button></div><div class="sheetbody">
       ${mitWahl ? `<div class="groessen">${[["produkte", "Produkte"], ["gerichte", "Gerichte"]].map(([k, n]) => `<button type="button" class="btn" data-was="${k}" aria-pressed="${was === k}">${n}</button>`).join("")}</div>` : ""}
       <div class="tabs" style="padding:8px 0 0">${[["p", 1], ["s", 2], ["t", 3]].map(([k, n]) => `<button type="button" class="btn" data-stufe="${k}" aria-pressed="${stufe === k}" ${k === "p" || k === "s" || so.s ? "" : "disabled"}>${n}</button>`).join("")}</div>
-      <h2>${{ p:"Zuerst nach", s:"Dann nach", t:"Zuletzt nach" }[stufe]}</h2>${group(Object.entries(K).filter(([k]) => !benutzt.includes(k)).map(([k, n]) => zeile(k, n)).join("") + (stufe === "p" ? "" : zeile("", "Nichts weiter")))}
+      <h2>${{ p:"Zuerst nach", s:"Dann nach", t:"Zuletzt nach" }[stufe]}</h2>${group(Object.entries(K).filter(([k]) => !benutzt.includes(k) && (k !== "laden" || listenLaeden().length)).map(([k, n]) => zeile(k, n)).join("") + (stufe === "p" ? "" : zeile("", "Nichts weiter")))}
       <h2></h2>${group(`<button type="button" class="cell" data-standard style="justify-content:center">Standard wiederherstellen</button>`)}</div></div>`;
   };
   blattS.onclick = e => {
@@ -3238,7 +3322,7 @@ const AUS_KEY = "einkauf-gruppen-aus";
 function gruppenAus() {
   try { return new Set(JSON.parse(localStorage.getItem(AUS_KEY) || "[]")); } catch { return new Set(); }
 }
-const tileHtml = (s, attr, has = false) => `<button class="tile${has ? " has" : ""}" ${attr}><b>${pic(s.sym)}</b><span lang="de">${esc(show(s.name))}</span></button>`;
+const tileHtml = (s, attr, has = false, mehr = "") => `<button class="tile${has ? " has" : ""}" ${attr}><b>${pic(s.sym)}</b><span lang="de">${esc(show(s.name))}</span>${mehr}</button>`;
 
 /* ---------- Hinzufügen ---------- */
 function newItem(data) {
@@ -3271,12 +3355,21 @@ function addByName(name, s, catId) {
   save();
 }
 
-function openAdd(catId, after, wahl = null) {
-  const l = layer(wahl ? wahl.titel || "Zutaten wählen" : catId ? `Zu „${catById(catId).name}“` : "Hinzufügen", "Fertig");
+/* „Produkte“: wie „Hinzufügen“, aber Antippen öffnet die Bearbeitung */
+const openProdukte = () => openAdd(null, null, null, true);
+/* Bearbeitung eines Produkts; was noch kein Element ist, wird beim Speichern inaktiv angelegt (nicht auf die Liste) */
+function produktBearbeiten(name, danach) {
+  const it = findByName(name);
+  if (it) return openEdit(it.id, "", danach);
+  const alt = state.entfernt.find(t => schluessel(t) === name.toLowerCase()), x = ALL.find(a => a.name === name);
+  openEdit(null, name, danach, alt?.cats || x?.cats || [], { sym: alt?.sym || x?.sym || rSym(name) || "", ...(alt?.unit ? { unit: alt.unit, qty: alt.qty } : {}), neu: true });
+}
+function openAdd(catId, after, wahl = null, seite = false) {
+  const l = layer(seite ? "Produkte" : wahl ? wahl.titel || "Zutaten wählen" : catId ? `Zu „${catById(catId).name}“` : "Hinzufügen", seite ? "" : "Fertig");
   /* Reiter nur beim Hinzufügen zur Liste, nicht beim Zuordnen zu einer Kategorie */
   let tab = "produkte";
   const reiter = (k, t) => `<button type="button" class="btn" data-tab="${k}" aria-pressed="${k === tab}">${t}</button>`;
-  l.body.innerHTML = `<div id="addkopf"><div class="qzeile"><input type="search" id="q" placeholder="${catId ? "Suchen oder eigenen Text eingeben" : "Produkt oder Gericht suchen"}" autocomplete="off" enterkeyhint="done"><button type="button" id="erk" hidden></button></div>${catId ? "" : `<div id="addwrap"><div class="groessen" id="addtabs">${reiter("produkte", "Produkte")}${reiter("gerichte", "Gerichte")}</div></div>`}</div><div id="res"></div>`;
+  l.body.innerHTML = `<div id="addkopf"><div class="qzeile"><input type="search" id="q" placeholder="${catId ? "Suchen oder eigenen Text eingeben" : seite ? "Produkt suchen" : "Produkt oder Gericht suchen"}" autocomplete="off" enterkeyhint="done"><button type="button" id="erk" hidden></button></div>${catId ? "" : `<div id="addwrap"><div class="groessen" id="addtabs">${reiter("produkte", "Produkte")}${reiter("gerichte", "Gerichte")}</div></div>`}</div><div id="res"></div>`;
   let filterKnopf = null;
   if (!catId) {
     const imp = document.createElement("button");
@@ -3287,7 +3380,7 @@ function openAdd(catId, after, wahl = null) {
     imp.innerHTML = ico("import");
     imp.onclick = () => openImport(() => { draw(); after?.(); });
     imp.hidden = !!wahl;
-    $(".confirm", l.el).before(imp);
+    if (seite) $("header", l.el).append(imp); else $(".confirm", l.el).before(imp);
     const sb = document.createElement("button");
     sb.type = "button";
     sb.className = "btn";
@@ -3307,6 +3400,7 @@ function openAdd(catId, after, wahl = null) {
     filterKnopf.onclick = () => zeigeFilter();
     sb.before(filterKnopf);
   }
+  if (seite) $("#addwrap", l.body).remove();
   const zeigeSortierung = () => {
     if ($(".sheetbg", l.el)) return;
     sortBlatt(l.el, tab, !!q.value.trim(), () => draw());
@@ -3346,10 +3440,22 @@ function openAdd(catId, after, wahl = null) {
   };
   const aus = catId ? null : gruppenAus();
   const merkeAus = () => { try { localStorage.setItem(AUS_KEY, JSON.stringify([...aus])); } catch {} };
-  const gAus = gerichteAusgeblendet();
+  const gAus = gerichteAusgeblendet(), addLadenAus = new Set(), statusF = new Set(), themaF = new Set();
+  /* Status und Themen: je Paar gilt eins von beiden, zwischen den Paaren alles zugleich */
+  const passtFilter = name => {
+    if (catId || (!statusF.size && !themaF.size)) return true;
+    if (statusF.has("fav") && !istPFav(name)) return false;
+    const it = findByName(name);
+    const paar = (a, b, ist) => (!statusF.has(a) && !statusF.has(b)) || (!!it && statusF.has(ist(it) ? a : b));
+    if (statusF.has("liste") && !(it && (!aktListe() || inView(it)))) return false;
+    if (!paar("aktiv", "inaktiv", isAktiv) || !paar("erledigt", "offen", isDone)) return false;
+    if (!themaF.size) return true;
+    const cats = it?.cats || state.entfernt.find(x => schluessel(x) === name.toLowerCase())?.cats || ALL.find(x => x.name === name)?.cats || [];
+    return cats.some(c => themaF.has(c));
+  };
   /* Filter des aktiven Reiters: Warengruppen bei Produkten, Art und Küche bei Gerichten */
   const menuListe = teil => {
-    if (tab !== "gerichte") return JSON.parse($(".gfilter", res)?.dataset.gruppen || "[]");
+    if (tab !== "gerichte") return catId ? [] : warenGruppen();
     return gerichtFilterListe(teil);
   };
   const menuAus = () => tab === "gerichte" ? gAus : aus;
@@ -3360,7 +3466,7 @@ function openAdd(catId, after, wahl = null) {
     const weg = menuAus();
     const aktiv = tab === "gerichte"
       ? gNurWahl || gNurDa || favAnsicht() === "nur" || [...menuListe("art"), ...menuListe("land")].some(x => weg.has(x))
-      : menuListe().some(x => weg.has(x));
+      : menuListe().some(x => weg.has(x)) || addLadenAus.size > 0 || statusF.size > 0 || themaF.size > 0;
     filterKnopf.setAttribute("aria-pressed", !filterKnopf.disabled && aktiv);
   };
   const zeigeFilter = () => {
@@ -3368,12 +3474,31 @@ function openAdd(catId, after, wahl = null) {
     const blattF = document.createElement("div");
     blattF.className = "sheetbg";
     blattF.innerHTML = `<div class="sheet" role="dialog" aria-label="Filter"><div class="sheethead"><span class="grow">${tab === "gerichte" ? "Gerichte" : "Produkte"} filtern</span><button type="button" class="btn" data-zu>Schließen</button></div><div class="sheetbody"></div></div>`;
-    const zeichne = () => { $(".sheetbody", blattF).innerHTML = filterChips(tab === "gerichte", menuListe, menuAus()); if (wahl) $$("[data-wahlnur], [data-danur]", blattF).forEach(x => x.remove()); };
+    const zeichne = () => {
+      const body = $(".sheetbody", blattF);
+      if (tab === "gerichte") {
+        body.innerHTML = filterChips(true, menuListe, menuAus());
+        if (wahl) $$("[data-wahlnur], [data-danur]", blattF).forEach(x => x.remove());
+        return;
+      }
+      /* Allgemeines, Warengruppen und Themen als leise getrennte Blöcke */
+      const chip = (attr, name, an) => `<button type="button" class="chip" ${attr} aria-pressed="${an}">${esc(name)}</button>`;
+      const block = (titel, inhalt) => inhalt ? `<div class="fteil"><p class="note">${titel}</p>${inhalt}</div>` : "";
+      const status = !wahl ? `<div class="chips gfilter">${[["fav", "Favoriten"], ...(seite ? [["liste", "Aktuelle Liste"], ["aktiv", "Aktiv"], ["inaktiv", "Inaktiv"], ["erledigt", "Erledigt"], ["offen", "Nicht erledigt"]] : [])].map(([k, n]) => chip(`data-status="${k}"`, n, statusF.has(k))).join("")}</div>` : "";
+      const laeden = !wahl && listenLaeden().length ? `<div class="chips gfilter">${[...listenLaeden(), ""].map(n => chip(`data-ladenf="${esc(n)}"`, n || "Ohne Ladenpreis", !addLadenAus.has(n))).join("")}</div>` : "";
+      const themen = wahl ? "" : state.cats.filter(c => c.kl === "thema").map(c => `<button type="button" class="chip kchip" data-thema="${c.id}" aria-pressed="${themaF.has(c.id)}" style="--c:${soft(c.color)}">${catIcon(c.icon)} ${esc(c.name)}</button>`).join("");
+      body.innerHTML = block("Allgemein", status + laeden)
+        + block("Warengruppen", filterChips(false, menuListe, menuAus()))
+        + block("Themen", themen && `<div class="chips gfilter">${themen}</div>`);
+    };
     blattF.onclick = e => {
       if (e.target === blattF || e.target.closest("[data-zu]")) return blattF.remove();
       const b = e.target.closest("button");
       if (!b) return;
-      if ("wahlnur" in b.dataset) gNurWahl = !gNurWahl;
+      if ("ladenf" in b.dataset) addLadenAus.delete(b.dataset.ladenf) || addLadenAus.add(b.dataset.ladenf);
+      else if (b.dataset.status) statusF.delete(b.dataset.status) || statusF.add(b.dataset.status);
+      else if (b.dataset.thema) themaF.delete(b.dataset.thema) || themaF.add(b.dataset.thema);
+      else if ("wahlnur" in b.dataset) gNurWahl = !gNurWahl;
       else if ("danur" in b.dataset) gNurDa = !gNurDa;
       else if ("favnur" in b.dataset) setFavAnsicht(favAnsicht() === "nur" ? "" : "nur");
       else {
@@ -3408,8 +3533,9 @@ function openAdd(catId, after, wahl = null) {
   };
   const eigene = () => [...state.items, ...state.entfernt].filter(i => label(i) && !eingebaut(i)).sort((a, b) => label(a).localeCompare(label(b), "de"));
   const eigenListe = t => {
-    const treffer = eigene().filter(i => words(t).every(w => words(label(i)).join(" ").includes(w)));
-    return treffer.length ? `<h2>Eigene Produkte</h2>${group(treffer.map(i => `<div class="lrow"><button type="button" class="cell" data-eig="${esc(label(i))}" aria-pressed="${isIn(label(i))}" style="padding-left:14px"><span class="sym">${pic(i.sym, i.text)}</span><span class="grow">${esc(show(label(i)))}</span>${isIn(label(i)) ? `<span class="tick">${ico("check")}</span>` : ""}</button><button type="button" class="del" data-weg="${esc(label(i))}" aria-label="${esc(label(i))} löschen" title="Element löschen">${ico("trash")}</button></div>`).join(""))}` : "";
+    const treffer = eigene().filter(i => words(t).every(w => words(label(i)).join(" ").includes(w)) && (t || passtFilter(label(i))));
+    if (addSort("produkte").p === "fav") treffer.sort((x, y) => istPFav(label(y)) - istPFav(label(x)));
+    return treffer.length ? `<h2>Eigene Produkte</h2>${group(treffer.map(i => `<div class="lrow"><button type="button" class="cell" data-eig="${esc(label(i))}" aria-pressed="${isIn(label(i))}" style="padding-left:14px"><span class="sym">${pic(i.sym, i.text)}</span><span class="grow">${esc(show(label(i)))}</span>${isIn(label(i)) ? `<span class="tick">${ico("check")}</span>` : ""}</button>${catId || wahl ? "" : `<button type="button" class="btn stern" data-pfav="${esc(label(i))}" aria-label="Favorit: ${esc(show(label(i)))}" aria-pressed="${istPFav(label(i))}">${ico("stern")}</button>`}<button type="button" class="del" data-weg="${esc(label(i))}" aria-label="${esc(label(i))} löschen" title="Element löschen">${ico("trash")}</button></div>`).join(""))}` : "";
   };
   /* Zutaten eines Gerichts: alles, was der Kategorie zugeordnet ist, auch aus der Einkaufsliste Entferntes */
   const zutaten = id => impZutaten(id); /* wie auf der Gerichtsseite: das gültige Rezept zählt */
@@ -3530,7 +3656,7 @@ function openAdd(catId, after, wahl = null) {
     }, refresh);
     refresh();
   };
-  if (!catId) $("#addtabs", l.body).onclick = e => {
+  if (!catId && !seite) $("#addtabs", l.body).onclick = e => {
     const b = e.target.closest("[data-tab]");
     if (!b || b.dataset.tab === tab) return;
     tab = b.dataset.tab;
@@ -3543,8 +3669,8 @@ function openAdd(catId, after, wahl = null) {
   const zeichneErgebnis = live => {
     const t = q.value.trim();
     /* beim Suchen: keine Reiter, Produkte und Gerichte untereinander */
-    const beides = !catId && !!t && !wahl?.nurProdukte;
-    if (!catId) $("#addwrap", l.body).hidden = beides || !!wahl?.nurProdukte;
+    const beides = !catId && !!t && !wahl?.nurProdukte && !seite;
+    if (!catId && !seite) $("#addwrap", l.body).hidden = beides || !!wahl?.nurProdukte;
     const viele = t && mehrere(t), erk = $("#erk", l.body);
     erk.hidden = !viele;
     if (viele) {
@@ -3560,15 +3686,22 @@ function openAdd(catId, after, wahl = null) {
     }).join("")}</div><h2></h2>${group(`<button type="button" class="cell" data-alleprod><span class="grow">Alle Produkte anzeigen</span>${ico("down")}</button>`)}`, live);
     const teil = name => `<h2 style="font-size:20px;font-weight:700;color:var(--ink)">${name}</h2>`;
     const eigen = eigenListe(t);
-    const kachel = s => tileHtml(s, `data-i="${imKatalog().pos.get(s)}"`, isIn(s.name));
+    const kachel = s => tileHtml(s, `data-i="${imKatalog().pos.get(s)}"`, isIn(s.name), catId || wahl ? "" : pStern(s.name));
     const so = catId ? ADD_STANDARD.produkte : addSort("produkte");
     const DIM = {
       gruppe: { wert: s => REITER.indexOf(reiterGruppe(s.group)) * 1000 + SYMBOLS.findIndex(g => g[0] === s.group), gruppe: s => s.group },
       drin: { wert: s => isIn(s.name) ? 0 : 1, gruppe: s => isIn(s.name) ? "In der Liste" : "Noch nicht in der Liste" },
-      name: { wert: s => show(s.name), gruppe: s => buchstabe(show(s.name)) }
+      name: { wert: s => show(s.name), gruppe: s => buchstabe(show(s.name)) },
+      fav: { wert: s => istPFav(s.name) ? 0 : 1, gruppe: s => istPFav(s.name) ? "Favoriten" : "Weitere Produkte" },
+      laden: { wert: s => ladenRang(s.name), gruppe: s => ladenFuer(s.name) || "Ohne Ladenpreis" }
     };
     const sortiere = so.p === "gruppe" && !so.s ? null : liste => gruppiert(liste, [so.p, so.s, so.t].filter(Boolean), DIM, s => show(s.name), kachel);
+    const ladenOk = !t && !wahl && !catId && addLadenAus.size && listenLaeden().length ? x => !addLadenAus.has(ladenFuer(x.name)) : null;
+    const gefiltert = !t && !catId && (statusF.size || themaF.size);
+    ladenNur = gefiltert || ladenOk ? x => passtFilter(x.name, t) && (!ladenOk || ladenOk(x)) : null;
     let kacheln = symbolGrid(t, kachel, false, aus, sortiere);
+    ladenNur = null;
+    if (!kacheln && !t && !eigen) kacheln = `<p class="note">Kein Produkt passt zum Filter.</p>`;
     if (beides && !kacheln.includes("data-i=")) kacheln = eigen ? "" : `<p class="note">Kein passendes Produkt gefunden.</p>`;
     const eigenText = `„${esc(t)}“ als eigenes Element …`;
     zeigeHtml(res, (viele ? `<h2></h2>${group(`<button type="button" class="cell" data-own>${ico("plus")}<span class="grow">${eigenText}</span></button>`)}`
@@ -3599,12 +3732,23 @@ function openAdd(catId, after, wahl = null) {
     if (reiterKnopf) { symReiter = reiterKnopf.dataset.symtab; return draw(); }
     const favKnopf = e.target.closest("[data-fav]");
     if (favKnopf) { favWechsel(favKnopf.dataset.fav); return draw(); }
+    const pf = e.target.closest("[data-pfav]");
+    if (pf) { pFavSetzen(pf.dataset.pfav, !istPFav(pf.dataset.pfav)); save(); return draw(); }
     const gericht = e.target.closest("[data-gericht]");
     if (gericht) {
       if (lang) { lang = false; return; }
       return e.target.closest("[data-dd]") ? zeigeZutaten(gericht.dataset.gericht) : addGericht(gericht.dataset.gericht);
     }
     if (e.target.closest("[data-alleprod]")) { wahl.alle = true; return draw(); }
+    if (seite) {
+      const eig = e.target.closest("[data-eig]"), kachel = e.target.closest(".tile[data-i]");
+      if (eig || kachel) return produktBearbeiten(eig ? eig.dataset.eig : ALL[kachel.dataset.i].name, () => draw());
+    }
+    /* gibt es das Produkt schon, wird es bearbeitet statt doppelt angelegt */
+    if (seite && e.target.closest("[data-own]")) {
+      const n = rName(q.value.trim()).toLowerCase(), vor = findByName(n) || ALL.find(a => a.name.toLowerCase() === n);
+      if (vor) return produktBearbeiten(vor.name || label(vor), () => draw());
+    }
     if (e.target.closest("[data-own]")) return wahl ? (wahl.dazu(rName(q.value.trim())), q.value = "", refresh()) : openEdit(null, q.value.trim(), () => { q.value = ""; draw(); after?.(); }, catId ? [catId] : []);
     const weg = e.target.closest("[data-weg]"), eig = e.target.closest("[data-eig]");
     if (weg) return loeschen(eigene().find(i => label(i) === weg.dataset.weg), refresh, refresh);
@@ -3671,11 +3815,12 @@ function pickSymbol(done) {
 }
 
 /* ---------- Element bearbeiten ---------- */
-function openEdit(id, text = "", after, cats = []) {
+function openEdit(id, text = "", after, cats = [], vorgabe = null) {
   const it = itemById(id), P = aktListe();
-  const d = it ? { ...it, cats: [...it.cats] } : { text, sym:"", cats:[...cats] };
+  const { neu: nurAnlegen, ...vor } = vorgabe || {};
+  const d = it ? { ...it, cats: [...it.cats] } : { text, sym:"", cats:[...cats], ...vor };
   const box = (key, label, on) => `<label class="cell"><span class="grow">${label}</span><input type="checkbox" id="${key}" ${on ? "checked" : ""}></label>`;
-  const l = layer(it ? "Element bearbeiten" : "Neues Element", "Speichern", () => {
+  const l = layer(it || nurAnlegen ? "Element bearbeiten" : "Neues Element", "Speichern", () => {
     const { aktiv, erledigt, own, ownA, ...data } = d;
     const typed = $("#t", l.body).value.trim();
     data.text = WEST[typed] || typed;
@@ -3686,7 +3831,11 @@ function openEdit(id, text = "", after, cats = []) {
     if (!neuePreise) return toast("Bitte gültige Preise und Mengen angeben.");
     const sWerte = schaetzEingabe(l.body), sAlt = it && schaetzVon(it);
     if (sWerte === null) return toast("Bitte gültige Schätzpreise angeben.");
+    const nameAlt = it ? label(it) : "";
     const target = it ? Object.assign(it, data) : newItem(data);
+    /* beim Umbenennen wandert der Favorit mit */
+    if (nameAlt && nameAlt !== label(target)) pFavSetzen(nameAlt, false);
+    pFavSetzen(label(target), $("#ef", l.body).checked);
     $$("[data-liste]", l.body).forEach(c => {
       const p = state.listen.find(x => x.id === c.dataset.liste);
       const on = c.getAttribute("aria-pressed") === "true";
@@ -3713,12 +3862,12 @@ function openEdit(id, text = "", after, cats = []) {
     <div class="rez emenge"><input class="eingabe" id="qmenge" inputmode="decimal" maxlength="12" placeholder="Menge" aria-label="Menge" autocomplete="off"><select class="eingabe" id="qeinheit" aria-label="Einheit"><option value="">Einheit –</option>${Object.keys(UNITS).map(u => `<option>${u}</option>`).join("")}</select></div>
     <input type="range" id="qrange" class="rregler" min="0" step="1" aria-label="Menge schieben" hidden>
     <h2>Listen</h2><div class="lzeile"><button type="button" class="chip haupt" id="haupt" aria-pressed="true" style="--c:var(--accent);color:var(--on-accent)">Einkaufsliste</button>
-    ${state.listen.length ? `<span class="trenn" aria-hidden="true"></span><div class="chips" id="lchips">${state.listen.map(p => { const on = it ? p.ids.includes(it.id) : p === P; return `<button type="button" class="chip" data-liste="${p.id}" aria-pressed="${on}" style="--c:var(--accent)${on ? ";color:var(--on-accent)" : ""}">${logo(p.logo)} ${esc(p.name)}</button>`; }).join("")}</div>` : ""}</div>
+    ${state.listen.length ? `<span class="trenn" aria-hidden="true"></span><div class="chips" id="lchips">${state.listen.map(p => { const on = it ? p.ids.includes(it.id) : !nurAnlegen && p === P; return `<button type="button" class="chip" data-liste="${p.id}" aria-pressed="${on}" style="--c:var(--accent)${on ? ";color:var(--on-accent)" : ""}">${logo(p.logo)} ${esc(p.name)}</button>`; }).join("")}</div>` : ""}</div>
     <div id="chips"></div>
     <button type="button" class="btn rstd" id="alleKat" aria-expanded="false"></button>
     ${preisInfo(it)}
     ${schaetzInfo(it)}
-    <h2>Status</h2>${group(box("ak", "Aktiv", it ? isAktiv(it) : true) + box("er", "Erledigt", it ? isDone(it) : false))}
+    <h2>Status</h2>${group(box("ak", "Aktiv", it ? isAktiv(it) : !nurAnlegen) + box("er", "Erledigt", it ? isDone(it) : false) + box("ef", "Favorit", istPFav(it ? label(it) : show(d.text))))}
     ${P ? `<h2>Eigenschaften in „${esc(P.name)}“</h2>${group(box("ea", "Eigener Aktiv-Status", it && hasOwnA(it)) + box("ei", "Eigener Erledigt-Status", it && hasOwn(it)))}` : ""}
     ${it ? `<h2></h2>${group(`<button type="button" class="cell danger" id="raus">Element entfernen</button>` + (eingebaut(it) ? "" : `<button type="button" class="cell danger" id="del">Element löschen</button>`))}<p class="note">Entfernen nimmt das Element aus „${esc(P ? P.name : "Einkaufsliste")}“. ${eingebaut(it) ? "Mitgelieferte Elemente kann man bearbeiten, aber nicht löschen." : "Löschen entfernt dein eigenes Element endgültig."}</p>` : ""}`;
   /* ohne eigenen Status zeigt das Kästchen wieder den globalen Stand */
@@ -5522,6 +5671,10 @@ function openNeueListe() {
 function openListe(onDone) {
   const pid = state.active, P = () => state.listen.find(p => p.id === pid);
   const chosen = new Set(P().ids);
+  let laeden = [...(P().laeden || [])];
+  /* Auswahl bis zum Speichern; base: was beim Öffnen (oder gerade neu) in der Liste ist, bleibt oben stehen */
+  const drin = new Set(chosen), base = new Set(chosen), akt = new Map(), offen = new Set();
+  let modus = "liste", mehrOffen = false, suche = "";
   const l = layer("Liste bearbeiten", "Speichern", () => {
     const name = $("#pn", l.body).value.trim();
     if (!name) return toast("Bitte einen Namen angeben.");
@@ -5529,70 +5682,129 @@ function openListe(onDone) {
     if (!p) return l.close();
     p.name = name;
     p.logo = picked();
-    $$("input[data-id]", l.body).forEach(c => { if (c.checked !== chosen.has(c.dataset.id)) setMember(p, c.dataset.id, c.checked); });
-    $$("[data-akt]", l.body).forEach(b => {
-      const it = itemById(b.dataset.akt), v = b.getAttribute("aria-pressed") === "true";
-      if (it && p.ids.includes(it.id) && v !== isAktiv(it)) setAktiv(it, v);
-    });
+    p.laeden = [...laeden];
+    p.ladenAus = (p.ladenAus || []).filter(n => !n || laeden.includes(n));
+    if (!laeden.length) { p.ladenAus = []; if (p.sort) p.sort = cleanSort(Object.fromEntries(Object.entries(p.sort).map(([k, v]) => [k, v === "laden" ? "" : v]))); }
+    for (const i of state.items) if (drin.has(i.id) !== chosen.has(i.id)) setMember(p, i.id, drin.has(i.id));
+    for (const [id, v] of akt) { const it = itemById(id); if (it && p.ids.includes(id) && v !== isAktiv(it)) setAktiv(it, v); }
     save(); l.close(); onDone?.();
   });
-  const member = i => `<label class="cell member${isDone(i) ? " done" : ""}" for="m-${i.id}">
-      <span class="sym">${pic(i.sym, i.text)}</span><span class="grow nm">${esc(show(i.text))}${qtyText(i) ? `<div class="tags">${qtyText(i)}</div>` : ""}</span>
-      <span class="ctl"><button type="button" class="akt" data-akt="${i.id}" aria-label="Aktiv umschalten" aria-pressed="${isAktiv(i)}">${dot(isAktiv(i))}</button>
-      <input type="checkbox" id="m-${i.id}" data-id="${i.id}" ${chosen.has(i.id) ? "checked" : ""}>
-      ${eingebaut(i) ? `<span class="del"></span>` : `<button type="button" class="del" data-del="${i.id}" aria-label="${esc(label(i))} löschen" title="Element löschen">${ico("trash")}</button>`}</span></label>`;
+  const aktivHier = i => akt.has(i.id) ? akt.get(i.id) : isAktiv(i);
+  const nachName = (a, b) => label(a).localeCompare(label(b), "de");
+  const gruppeVon = i => ALL.find(x => x.name === label(i))?.group || "Eigene";
+  const chip = i => `<button type="button" class="lchip${aktivHier(i) ? "" : " aus"}${modus === "weg" && !eingebaut(i) ? " weg" : ""}" data-el="${i.id}" aria-pressed="${drin.has(i.id)}" ${modus === "weg" && eingebaut(i) ? "disabled" : ""}><span class="sym">${pic(i.sym, i.text)}</span>${esc(show(i.text))}${qtyText(i) ? `<small>${esc(qtyText(i))}</small>` : ""}${modus === "weg" && !eingebaut(i) ? ico("trash") : modus === "aktiv" && drin.has(i.id) ? dot(aktivHier(i)) : ""}</button>`;
+  const passt = i => !suche || words(suche).every(w => words(label(i)).join(" ").includes(w));
   l.body.innerHTML = `<input type="text" id="pn" value="${esc(P().name)}" placeholder="Name">
     <h2>Icon (optional)</h2><div class="logos" id="logos"></div>
-    <h2>Elemente aus der Einkaufsliste (Punkt: aktiv, Haken: in der Liste)</h2>
-    <div class="selbar"><button type="button" class="btn" id="allsel"></button><button type="button" class="btn" id="delmode" aria-label="Eigene Elemente löschen" title="Eigene Elemente löschen" aria-pressed="false" ${state.items.every(eingebaut) ? "hidden" : ""}>${ico("trash")}</button></div>
-    ${group([...state.items].sort((a, b) => label(a).localeCompare(label(b), "de")).map(member).join(""))}
-    <h2>Vollständig in dieser Liste</h2><div id="komplett"></div>
+    <h2>Läden (Reihenfolge = Vorrang beim Preis)</h2><div class="chips" id="ladenwahl"></div>
+    <h2 id="drintitel"></h2>
+    <div class="groessen" id="lmodus"></div>
+    <div id="ldrin"></div>
+    <div class="group" style="margin-top:10px"><button type="button" class="cell" id="mehr" aria-expanded="false"></button></div>
+    <div id="lmehr" hidden><div class="field" style="margin:8px 0"><input type="search" id="lsuche" placeholder="In der Einkaufsliste suchen" autocomplete="off"></div>
+      <div id="lthemen"></div><div id="lgruppen"></div></div>
+    <div class="group" style="margin-top:8px">${menuCell("plus", "Neue Produkte hinzufügen", 'type="button" data-l="neu"')}</div>
+    <div id="komplett"></div>
+    <h2>Aktionen</h2>${group([["reset", "Alle Haken zurücksetzen", "haken"], ["raus", "Erledigte aus der Liste entfernen", "erledigte"], ["export", "Liste als Text teilen", "teilen"], ["saveliste", "Liste duplizieren", "kopie"]]
+      .map(([icon, text, k]) => menuCell(icon, text, `type="button" data-l="${k}"`)).join(""))}
     ${dangerButton("del", "Liste löschen")}`;
   const picked = logoPicker($("#logos", l.body), P().logo);
-  const boxes = () => $$("input[data-id]", l.body), allSel = $("#allsel", l.body);
-  const drawAll = () => {
-    const all = boxes().every(c => c.checked), text = all ? "Alle abwählen" : "Alle auswählen";
-    allSel.setAttribute("aria-label", text);
-    allSel.title = text;
-    allSel.innerHTML = ico(all ? "selnone" : "selall");
-    drawKomplett();
+  const zeichne = () => {
+    const alle = [...state.items].sort(nachName), oben = alle.filter(i => base.has(i.id)), rest = alle.filter(i => !base.has(i.id));
+    const neuDrin = rest.filter(i => drin.has(i.id)).length;
+    $("#drintitel", l.body).textContent = `In dieser Liste (${drin.size})`;
+    $("#lmodus", l.body).innerHTML = [["liste", "Aufnehmen"], ["aktiv", "Aktiv"], ...(state.items.every(eingebaut) ? [] : [["weg", "Löschen"]])]
+      .map(([k, n]) => `<button type="button" class="btn" data-modus="${k}" aria-pressed="${k === modus}">${n}</button>`).join("");
+    $("#ldrin", l.body).innerHTML = (oben.length ? `<div class="lchips">${oben.map(chip).join("")}</div>` : `<p class="note">Noch keine Elemente.</p>`)
+      + `<p class="note">${{ liste: "Antippen nimmt heraus oder wieder auf.", aktiv: "Antippen schaltet aktiv oder inaktiv.", weg: "Antippen löscht ein eigenes Element ganz." }[modus]}</p>`;
+    const knopf = $("#mehr", l.body);
+    knopf.setAttribute("aria-expanded", mehrOffen);
+    knopf.innerHTML = `<span class="grow">Aus der Einkaufsliste (${rest.length})${neuDrin ? `<div class="tags">${neuDrin} ausgewählt</div>` : ""}</span>${ico(mehrOffen ? "up" : "down")}`;
+    $("#lmehr", l.body).hidden = !mehrOffen;
+    /* ganze Kategorien auf einen Tipp */
+    const themen = state.cats.filter(c => c.kl !== "gericht").map(c => [c, state.items.filter(i => i.cats.includes(c.id))]).filter(([, t]) => t.length);
+    $("#lthemen", l.body).innerHTML = themen.length ? `<p class="note" style="margin:4px 4px 6px">Ganze Kategorie aufnehmen</p><div class="chips">${themen.map(([c, t]) => `<button type="button" class="chip" style="--c:${c.color}" data-kat="${c.id}" aria-pressed="${t.every(i => drin.has(i.id))}">${catIcon(c.icon)} ${esc(c.name)}</button>`).join("")}</div>` : "";
+    const gruppen = new Map();
+    for (const i of rest.filter(passt)) (gruppen.get(gruppeVon(i)) || gruppen.set(gruppeVon(i), []).get(gruppeVon(i))).push(i);
+    const reihe = n => { const x = SYMBOLS.findIndex(g => g[0] === n); return x < 0 ? 999 : x; };
+    $("#lgruppen", l.body).innerHTML = [...gruppen].sort((a, b) => reihe(a[0]) - reihe(b[0])).map(([n, t]) => {
+      const auf = !!suche || offen.has(n), zahlDrin = t.filter(i => drin.has(i.id)).length;
+      return `<div class="lgruppe"><div class="lkopf"><button type="button" class="btn grow" data-gruppe="${esc(n)}" aria-expanded="${auf}">${ico(auf ? "up" : "down")}<span>${esc(n)}</span><small>${zahlDrin ? `${zahlDrin} von ` : ""}${t.length}</small></button>
+        <button type="button" class="btn lalle" data-galle="${esc(n)}">${zahlDrin === t.length ? "Keine" : "Alle"}</button></div>${auf ? `<div class="lchips">${t.map(chip).join("")}</div>` : ""}</div>`;
+    }).join("") || `<p class="note">${suche ? "Nichts gefunden." : "Alle Elemente sind schon in der Liste."}</p>`;
+    /* vollständige Kategorien; Gerichte werden im Menü „Gerichte“ verwaltet */
+    const voll = themen.filter(([, t]) => t.every(i => drin.has(i.id))).map(([c]) => c);
+    $("#komplett", l.body).innerHTML = voll.length ? `<p class="note" style="margin:10px 4px 0">Vollständig in dieser Liste: ${voll.map(c => esc(c.name)).join(", ")}</p>` : "";
   };
-  /* Gerichte und Kategorien, deren Elemente alle angehakt sind; Gerichte zuerst */
-  const drawKomplett = () => {
-    const drin = new Set(boxes().filter(c => c.checked).map(c => c.dataset.id));
-    const voll = state.cats.filter(c => {
-      const teile = state.items.filter(i => i.cats.includes(c.id));
-      return teile.length && teile.every(i => drin.has(i.id));
-    });
-    const chip = c => c.kl === "gericht"
-      ? `<button type="button" class="chip" style="--c:${c.color}" data-voll="${c.id}" aria-haspopup="dialog">${catIcon(c.icon)} ${esc(c.name)} ›</button>`
-      : `<span class="chip" style="--c:${c.color}">${catIcon(c.icon)} ${esc(c.name)}</span>`;
-    /* getrennt nach Klasse, in der eingestellten Reihenfolge */
-    $("#komplett", l.body).innerHTML = voll.length
-      ? [["produkt", "Produktkategorien"], ["thema", "Themenkategorien"], ["gericht", "Gerichtkategorien"]].map(([k, titel]) => {
-          const teil = voll.filter(c => c.kl === k);
-          return teil.length ? `<p class="note" style="margin:10px 4px 6px;font-weight:600">${titel}</p><div class="chips">${teil.map(chip).join("")}</div>` : "";
-        }).join("")
-      : `<p class="note">Noch kein Gericht und keine Kategorie ist vollständig.</p>`;
+  const drawLaeden = () => $("#ladenwahl", l.body).innerHTML = [...new Set([...laeden, ...bekannteLaeden()])].map(n => {
+    const i = laeden.indexOf(n);
+    return `<button type="button" class="chip" data-ladenwahl="${esc(n)}" aria-pressed="${i >= 0}" style="--c:var(--accent)${i >= 0 ? ";color:var(--on-accent)" : ""}">${i >= 0 ? i + 1 + ". " : ""}${esc(n)}</button>`;
+  }).join("");
+  drawLaeden();
+  const setze = (liste, v) => liste.forEach(i => v ? drin.add(i.id) : drin.delete(i.id));
+  $("#lsuche", l.body).oninput = e => { suche = e.target.value.trim(); zeichne(); };
+  const aktion = {
+    /* neue Produkte landen wie gewohnt direkt in dieser Liste */
+    neu: () => {
+      const vorher = new Set(P().ids);
+      const uebernimm = () => {
+        for (const id of P().ids) if (!vorher.has(id)) { drin.add(id); base.add(id); chosen.add(id); vorher.add(id); }
+        for (const id of [...vorher]) if (!P().ids.includes(id)) { drin.delete(id); base.delete(id); chosen.delete(id); vorher.delete(id); }
+        zeichne();
+      };
+      openAdd(null, uebernimm);
+    },
+    haken: () => change(() => { members().forEach(i => setDone(i, false)); return "Alle Haken zurückgesetzt"; }, zeichne),
+    erledigte: () => {
+      const fertig = members().filter(isDone);
+      if (!fertig.length) return toast("Nichts ist abgehakt.");
+      change(() => { fertig.forEach(i => { setMember(P(), i.id, false); drin.delete(i.id); chosen.delete(i.id); base.delete(i.id); }); return `${fertig.length} erledigte entfernt`; },
+        () => { fertig.forEach(i => { drin.add(i.id); chosen.add(i.id); base.add(i.id); }); zeichne(); });
+      zeichne();
+    },
+    teilen: async () => {
+      const text = [`${P().name}:`, ...state.items.filter(i => drin.has(i.id) && !isDone(i)).sort(nachName).map(i => `- ${label(i)}${qtyText(i) ? ` (${qtyText(i)})` : ""}`)].join("\n");
+      try {
+        if (navigator.share) await navigator.share({ text });
+        else { await navigator.clipboard.writeText(text); toast("Liste in die Zwischenablage kopiert."); }
+      } catch (e) { if (e?.name !== "AbortError") toast("Teilen ist hier nicht möglich."); }
+    },
+    kopie: () => {
+      const p = P(), neu = { ...structuredClone(p), id: uid(), name: `${p.name} (Kopie)` };
+      state.listen.splice(state.listen.indexOf(p) + 1, 0, neu);
+      save(); toast(`„${neu.name}“ angelegt`);
+    }
   };
-  allSel.onclick = () => { const v = !boxes().every(c => c.checked); boxes().forEach(c => c.checked = v); drawAll(); };
-  const delMode = $("#delmode", l.body);
-  delMode.onclick = () => delMode.setAttribute("aria-pressed", l.body.classList.toggle("deleting"));
   l.body.onclick = e => {
-    const akt = e.target.closest("[data-akt]"), del = e.target.closest("[data-del]"), voll = e.target.closest("[data-voll]");
-    if (voll) return openRezeptSeite(voll.dataset.voll, drawKomplett);
-    if (akt) {
-      const v = akt.getAttribute("aria-pressed") !== "true";
-      akt.setAttribute("aria-pressed", v);
-      akt.innerHTML = dot(v);
+    const t = e.target.closest("button");
+    if (!t) return;
+    const d = t.dataset;
+    if (d.ladenwahl) { laeden = toggleIn(laeden, d.ladenwahl, !laeden.includes(d.ladenwahl)); return drawLaeden(); }
+    if (d.l) return aktion[d.l]();
+    if (d.modus) modus = d.modus;
+    else if (t.id === "mehr") mehrOffen = !mehrOffen;
+    else if (d.gruppe) offen.has(d.gruppe) ? offen.delete(d.gruppe) : offen.add(d.gruppe);
+    else if (d.galle) {
+      const teil = state.items.filter(i => !base.has(i.id) && gruppeVon(i) === d.galle && passt(i));
+      setze(teil, !teil.every(i => drin.has(i.id)));
     }
-    /* Mülleimer löscht eigene Elemente; bei „Rückgängig“ kehrt die Zeile an ihren Platz zurück */
-    if (del) {
-      const row = del.closest(".member"), mark = document.createComment("");
-      loeschen(itemById(del.dataset.del), () => { mark.replaceWith(row); drawAll(); }, () => { row.replaceWith(mark); drawAll(); });
+    else if (d.kat) {
+      const teil = state.items.filter(i => i.cats.includes(d.kat));
+      setze(teil, !teil.every(i => drin.has(i.id)));
     }
+    else if (d.el) {
+      const it = itemById(d.el);
+      if (modus === "weg") {
+        /* löschen mit Rückfrage; „Rückgängig“ bringt das Element zurück */
+        return loeschen(it, zeichne, zeichne);
+      }
+      if (modus === "aktiv" && drin.has(it.id)) akt.set(it.id, !aktivHier(it));
+      else setze([it], !drin.has(it.id));
+    }
+    else return;
+    zeichne();
   };
-  l.body.onchange = drawAll;
+  zeichne();
   $("#del", l.body).onclick = () => {
     const name = P().name;
     const frage = document.createElement("div");
@@ -5608,7 +5820,6 @@ function openListe(onDone) {
       onDone?.();
     };
   };
-  drawAll();
   return l;
 }
 
@@ -7381,7 +7592,7 @@ function openRezepte() {
 
 function openMenu() {
   const l = layer("Menü");
-  l.body.innerHTML = `<p class="note">Ansicht von ${aktListe() ? `Liste „${esc(aktListe().name)}“` : "Einkaufsliste"}: Darstellung, Farbe, Größe und Anzeige gelten nur hier, ebenso die Knöpfe unten.</p>
+  l.body.innerHTML = `${group(`<button type="button" class="cell" data-m="kategorien"><svg class="i katico" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5"/><rect x="2" y="13" width="9" height="9" rx="2.5"/><rect x="13" y="13" width="9" height="9" rx="2.5"/></svg><span class="grow">Kategorien bearbeiten</span></button>`)}<p class="note">Ansicht von ${aktListe() ? `Liste „${esc(aktListe().name)}“` : "Einkaufsliste"}: Darstellung, Farbe, Größe und Anzeige gelten nur hier, ebenso die Knöpfe unten.</p>
     <h2>Darstellung</h2>
     <div class="groessen">${MODI.map(([v, n]) => `<button class="btn" data-modus="${v}" aria-pressed="${modusWert(ansicht().modus) === v}">${n}</button>`).join("")}</div>
     <h2>Notizfarbe</h2><div class="colors">${Object.entries(NOTES).map(([k, [n, c]]) => `<button class="sw${ansicht().note === k ? " sel" : ""}" data-note-color="${k}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</div>
@@ -7412,8 +7623,10 @@ function openMenu() {
   l.body.insertAdjacentHTML("beforeend", `<h2>Zurücksetzen</h2>${group(menuCell("reset", "App auf Originalzustand zurücksetzen", "data-werk"))}`);
   $("[data-werk]", l.body).classList.add("danger");
   l.body.insertAdjacentHTML("beforeend", `<p class="note" data-version style="text-align:center">Einkaufsliste v${APP_VERSION}</p>`);
+  if (state.cats.length) $$(".katico rect", l.body).forEach((r, i) => r.setAttribute("fill", soft(state.cats[i % state.cats.length].color)));
   l.body.onchange = e => { const k = e.target.dataset.tag; if (k) { tagsOf()[k] = e.target.checked; save(); } };
   l.body.onclick = async e => {
+    if (e.target.closest('[data-m="kategorien"]')) { l.close(); return openCats(); }
     const c = e.target.dataset.noteColor;
     if (c) { ansicht().note = c; save(); return l.close(); }
     const d = e.target.closest("button[data-modus]");
@@ -7530,6 +7743,8 @@ const ACTIONS = {
   listen: () => togglePop("listen"),
   sort: () => togglePop("sort"),
   sorttab: b => { sortTab = b.dataset.l; drawSort(); },
+  bonfoto: () => bonFoto(),
+  ladenfilter: b => { const P = aktListe(), n = b.dataset.n; P.ladenAus = toggleIn(P.ladenAus || [], n, !P.ladenAus?.includes(n)); save(); drawSort(); },
   setsort: b => { const so = sortOf(); so[b.dataset.l] = b.dataset.k; Object.assign(so, cleanSort(so)); save(); drawSort(); },
   allaktiv: () => change(() => {
     const list = visibleItems(), v = !list.every(isAktiv);
@@ -7537,7 +7752,7 @@ const ACTIONS = {
     return v ? "Alle aktiviert" : "Alle deaktiviert";
   }),
   liste: b => { state.active = b.dataset.p; save(); },
-  add: () => openAdd(), cats: openCats, menu: openMenu, neueliste: openNeueListe, editliste: () => openListe(), uebersicht: () => openUebersicht(), gerichteliste: () => openListenGerichte(),
+  add: () => openAdd(), cats: openCats, menu: openMenu, neueliste: openNeueListe, editliste: () => openListe(), uebersicht: () => openUebersicht(), gerichteliste: () => openListenGerichte(), produkte: () => openProdukte(),
   editmode: () => setEditing(!editing),
   kauf: () => { ansicht().kauf = !ansicht().kauf; save(); },
   hidedone: () => { ansicht().hideDone = !ansicht().hideDone; save(); },
@@ -7552,9 +7767,9 @@ $("#app").onclick = e => {
   const b = e.target.closest("[data-a]");
   if (!b) return;
   const a = b.dataset.a;
-  if (!["listen", "sort", "sorttab", "setsort"].includes(a)) togglePop("");
+  if (!["listen", "sort", "sorttab", "setsort", "ladenfilter"].includes(a)) togglePop("");
   /* jedes Menü beendet den Bearbeiten-Modus */
-  if (["listen", "sort", "add", "cats", "menu", "neueliste", "editliste", "uebersicht", "gerichteliste"].includes(a)) setEditing(false);
+  if (["listen", "sort", "add", "cats", "menu", "neueliste", "editliste", "uebersicht", "gerichteliste", "produkte"].includes(a)) setEditing(false);
   const row = b.closest(".row");
   ACTIONS[a]?.(b, row && itemById(row.dataset.id));
 };
@@ -7784,12 +7999,30 @@ function merkeSchaetz(name, werte, alt) {
   saveSchaetz();
 }
 
+/* ----- Läden der Liste: der erste mit eigenem Preis für das Produkt gilt ----- */
+const listenLaeden = () => aktListe()?.laeden || [];
+function ladenFuer(name) {
+  const L = listenLaeden();
+  if (!L.length) return "";
+  const k = produktStats().get(name.toLowerCase())?.kaeufe;
+  return (k && L.find(l => k.some(x => x.laden === l))) || "";
+}
+const ladenRang = name => { const i = listenLaeden().indexOf(ladenFuer(name)); return i < 0 ? 999 : i; };
+function statFuer(it) {
+  const s = statVon(it), laden = s && ladenFuer(label(it));
+  if (!laden) return s;
+  const alle = s.kaeufe.filter(k => k.laden === laden), einheit = alle.at(-1).einheit, reihe = alle.filter(k => k.einheit === einheit);
+  if (einheit !== s.einheit) bewerte(reihe);
+  const stand = reihe.at(-1);
+  return { ...s, laden, einheit, stand, normal: stand.normal ?? null, schaetz: stand.normal ?? stand.jeEinheit, ausListe: true };
+}
+
 /* ----- Kosten des nächsten Einkaufs ----- */
 function posten(it) {
-  const s = statVon(it), q = schaetzVon(it), e = preisEinheit(it.unit);
+  const s = statFuer(it), q = schaetzVon(it), e = preisEinheit(it.unit);
   const hat = UNITS[it.unit] && it.qty > 0;
   let menge = 1;
-  if (q && (!s || s.einheit !== e)) {
+  if (q && (!s || (!s.ausListe && s.einheit !== e))) {
     const einheit = q[e] ? e : SE.find(u => q[u]);
     if (hat && einheit === e) menge = it.unit === "g" || it.unit === "ml" ? it.qty / 1000 : it.qty;
     return { it, einheit, preis: q[einheit], menge, summe: Math.round(menge * q[einheit] * 100) / 100 };
@@ -7891,7 +8124,7 @@ function ladenZeile(laden, k, einheit, name = "") {
       ${ohne ? "" : `<button type="button" class="chip" data-std aria-pressed="${std}" title="Als Standardladen wählen">${std ? "★" : "☆"} Standard</button>`}</div>
     <div class="pwert"><input class="eingabe" data-preis inputmode="decimal" value="${k ? dez(k.preis) : ""}" placeholder="Preis" aria-label="Preis ${esc(wo)}" autocomplete="off"><small>€ für</small>
       <input class="eingabe" data-pmenge inputmode="decimal" value="${zahlText(menge)}" aria-label="Menge ${esc(wo)}" autocomplete="off"><select class="eingabe" data-peinheit aria-label="Einheit ${esc(wo)}"${k ? "" : " data-neueinheit"}>${P_EINHEITEN.map(u => `<option ${u === e ? "selected" : ""}>${u}</option>`).join("")}</select></div>
-    ${ohne ? "" : `${(bonListe(bon).length ? bonListe(bon) : [""]).map(t => bonFeld(t, wo)).join("")}<button type="button" class="btn pweiter" data-pmehr>${ico("plus")} Weiterer Bon-Name</button>`}
+    ${ohne ? "" : `<details class="pbons"><summary>Bon-Namen${bonListe(bon).length ? ` (${bonListe(bon).length})` : ""}</summary>${(bonListe(bon).length ? bonListe(bon) : [""]).map(t => bonFeld(t, wo)).join("")}<button type="button" class="btn pweiter" data-pmehr>${ico("plus")} Weiterer Bon-Name</button></details>`}
     <label class="pang"><input type="checkbox" data-pang ${k?.offer ? "checked" : ""}> Angebot</label></div>`;
 }
 /* Mittel aller eingetragenen und eingescannten Preise, unabhängig vom Laden, je Einheit */
@@ -8112,8 +8345,11 @@ async function leseMitKI(files, key, model) {
   const content = [];
   for (const f of files) content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: (await bildLaden(f, 2200)).toDataURL("image/jpeg", .85).split(",")[1] } });
   content.push({ type: "text", text: `Lies diesen deutschen Kassenbon (mehrere Bilder sind Teile desselben Bons). Antworte nur mit JSON:
-{"laden":"","datum":"JJJJ-MM-TT","summe":0.00,"positionen":[{"bonText":"wie gedruckt","produkt":"","menge":1,"einheit":"Stk oder kg","preis":0.00,"angebot":false}]}
-preis ist der Gesamtpreis der Zeile. angebot ist nur dann true, wenn der Bon die Zeile als Aktion oder reduziert kennzeichnet, sonst lass das Feld weg. Rabatte und Pfandrückgaben sind eigene Positionen mit negativem Preis. summe ist der zu zahlende Betrag. Lass keine Position aus und erfinde keine. Was unleserlich ist, lass leer.
+{"laden":"","datum":"JJJJ-MM-TT","summe":0.00,"karte":0.00,"positionen":[{"bonText":"wie gedruckt","produkt":"","menge":1,"einheit":"Stk oder kg","preis":0.00,"angebot":false}]}
+preis ist der Gesamtpreis der Zeile. angebot ist nur dann true, wenn der Bon die Zeile als Aktion oder reduziert kennzeichnet, sonst lass das Feld weg. Rabatte und Pfandrückgaben sind eigene Positionen mit negativem Preis. summe ist der Betrag der Zeile „Summe“, karte der Betrag der Kartenzahlung (fehlt etwas, dann null).
+Jede Zeile, die mit einem Preis und einem Großbuchstaben (A, B …) endet, ist eine Position. Eine Bezeichnung kann über mehrere Zeilen gehen; bonText enthält sie vollständig samt Mengenangaben wie „4x64 31g“, „41g 15x10“ oder „190g“.
+Bei abgepackter Ware ist menge die Anzahl gekaufter Packungen und einheit "Stk" (die App liest den Packungsinhalt aus bonText); kg nur bei gewogener Ware.
+Lass keine Position aus und erfinde keine. Was unleserlich ist, lass leer.
 produkt: der passende Name aus dieser Liste, sonst eine kurze deutsche Bezeichnung; bei Pfand, Rabatt oder Tragetasche leer.
 Liste: ${produktNamen().join("; ")}` });
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -8129,6 +8365,7 @@ Liste: ${produktNamen().join("; ")}` });
   try { json = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); }
   catch (_) { throw new Error("Die Antwort der KI war nicht lesbar. Bitte noch einmal versuchen."); }
   const bon = cleanBon({ ...json, id: "", summe: json.summe == null ? null : zahl(json.summe) });
+  bon.summe = bonSummeWahl(bon.summe, json.karte == null ? null : zahl(json.karte), bon.positionen);
   const namen = produktNamen();
   bon.positionen.forEach(p => {
     if (p.angebot === false) delete p.angebot;
@@ -8173,41 +8410,58 @@ function parseBon(text) {
   const laden = LAEDEN.find(n => new RegExp(`(^|[^a-zäöü])${n.replace(" ", "\\s*")}([^a-zäöü]|$)`, "i").test(lines.slice(0, 8).join(" ") + " " + lines.slice(-12).join(" "))) || "";
   const d = text.match(/\b(\d{1,2})\.(\d{1,2})\.(20\d\d|\d\d)\b/);
   const datum = d ? `${d[3].length === 2 ? "20" + d[3] : d[3]}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}` : "";
-  const preisRe = /^(.*?)\s*(-\s?)?(\d{1,4})\s?[,.]\s?(\d{2})\s?(-)?\s*(?:€|EUR)?\s*[*AB12]{0,3}$/i;
+  const preisRe = /^(.*?)\s*(-\s?)?(\d{1,4})\s?[,.]\s?(\d{2})\s?(-)?\s*(?:€|EUR)?\s*\*?\s?[A-Z]?\s*[*12]{0,2}$/i;
   const mengeRe = /(\d+(?:[,.]\d+)?)\s*(kg|stk\.?|st\.?)?\s*[x×*]\s*(-?\d+[,.]\d{2})/i;
   const namen = produktNamen(), positionen = [];
-  let summe = null, offen = null, fertig = false;
+  let summe = null, karte = null, offen = null, fertig = false, davor = [];
   for (const line of lines) {
     const m = line.match(preisRe), menge = line.match(mengeRe);
-    if (/summe|zu zahlen|gesamtbetrag|^total/i.test(line) && !/zwischen/i.test(line)) {
+    /* Preis und Steuerbuchstabe am Ende: sicher eine Position */
+    const sicher = !!m && /\d\s?[,.]\s?\d{2}\s*-?\s*(?:€|EUR)?\s*\*?\s?[A-Z]\s*\*?$/.test(line);
+    if (m && !sicher && karte === null && /kartenzahlung|girocard|ec[- ]?(karte|cash)|mastercard|visa|^karte|kontaktlos/i.test(line)) karte = Number(`${m[3]}.${m[4]}`);
+    if (/summe|zu zahlen|gesamtbetrag|^gesamt|^total/i.test(line) && !/zwischen/i.test(line)) {
       if (m && summe === null) summe = Number(`${m[3]}.${m[4]}`) * (m[2] || m[5] ? -1 : 1);
       if (positionen.length) fertig = true;
       continue;
     }
-    if (fertig || /zwischensumme|mwst|steuer|netto |brutto|gegeben|r(ü|ue)ckgeld|kartenzahlung|girocard|visa|mastercard/i.test(line)) continue;
+    const kopf = /zwischensumme|mwst|steuer|netto |brutto|gegeben|r(ü|ue)ckgeld|kartenzahlung|girocard|visa|mastercard/i.test(line);
+    if (fertig || (kopf && !sicher)) { davor = []; continue; }
+    /* Zeile ohne Preis: gehört zur Bezeichnung der nächsten Position */
+    if (!m && !menge) {
+      if (/^(eur|€)$|str\.|straße|tel\.?|uid|filiale|gmbh|www\.|markt|\d{5}/i.test(line)) davor = [];
+      else if (/[a-zäöü]{2}|\d\s?(g|kg|ml|l|x)/i.test(line)) davor = [...davor, line].slice(-3);
+      continue;
+    }
     if (menge) {
       const q = zahl(menge[1]), kg = /kg/i.test(menge[2] || "") || /\/\s?kg/i.test(line), letzte = positionen.at(-1), einzel = zahl(menge[3]);
       const info = { menge: q, einheit: kg ? "kg" : "Stk" };
       /* gehört zur Zeile darüber, wenn Menge × Einzelpreis deren Preis ergibt */
       if (letzte && Math.abs(q * einzel - letzte.preis) < .03) { Object.assign(letzte, info); continue; }
       const rest = line.slice(0, menge.index).trim();
-      if (!(m && /[a-zäöü]{3}/i.test(rest))) { offen = info; continue; }
+      if (!(sicher || (m && /[a-zäöü]{3}/i.test(rest)))) { offen = info; continue; }
     }
-    if (!m || !/[a-zäöü]{2}/i.test(m[1])) continue;
-    let bonText = m[1].replace(mengeRe, "").replace(/\s+/g, " ").trim(), extra = offen || {};
+    if (!m || !(sicher || /[a-zäöü]{2}/i.test(m[1]))) continue;
+    let bonText = m[1].replace(mengeRe, ""), extra = offen || {};
+    /* vor der ersten Position nur, wenn die Preiszeile selbst keinen Namen hat (sonst Kopf des Bons) */
+    if (positionen.length || !/[a-zäöü]{3}/i.test(bonText)) bonText = [...davor, bonText].join(" ");
+    bonText = bonText.replace(/\s+/g, " ").trim();
+    davor = [];
     if (menge) extra = { menge: zahl(menge[1]), einheit: /kg/i.test(menge[2] || "") ? "kg" : "Stk" };
     offen = null;
     const preis = Number(`${m[3]}.${m[4]}`) * (m[2] || m[5] ? -1 : 1);
     const neutral = preis < 0 || /pfand|leergut|rabatt|tragetasche|coupon/i.test(bonText);
     positionen.push({ bonText, produkt: neutral ? "" : zuordnen(laden, bonText, namen), menge: 1, einheit: "Stk", ...extra, preis });
   }
-  return cleanBon({ laden, datum, summe, positionen });
+  const bon = cleanBon({ laden, datum, summe, positionen });
+  bon.summe = bonSummeWahl(bon.summe, karte, bon.positionen);
+  return bon;
 }
 
 /* ----- Oberfläche ----- */
-function openBon() {
+const WEG_STORE = tk("einkaufsliste.bonweg");
+function openBon(foto = null, nachher = null) {
   const l = layer("Kassenbon einlesen");
-  let weg = "lokal", files = [];
+  let weg = lies(WEG_STORE) === "ki" && (!foto || lies(KEY_STORE)) ? "ki" : "lokal", files = [];
   const draw = () => {
     l.body.innerHTML = `<div class="chips">${[["lokal", "Auf dem Gerät (Tesseract)"], ["ki", "Mit KI (API-Key)"]].map(([k, n]) => `<button class="chip" data-weg="${k}" aria-pressed="${weg === k}" style="--c:var(--accent)${weg === k ? ";color:var(--on-accent)" : ""}">${n}</button>`).join("")}</div>
       ${weg === "ki" ? `<h2>API-Key</h2><div class="field"><input type="password" id="apikey" placeholder="sk-ant-…" autocomplete="off" value="${esc(lies(KEY_STORE))}"></div>
@@ -8228,21 +8482,23 @@ function openBon() {
       if (weg === "ki") { merke(KEY_STORE, key); merke(MODEL_STORE, model); }
       const knopf = $('[data-bon="foto"]', l.body);
       knopf.disabled = true;
+      merke(WEG_STORE, weg);
       try {
         status(weg === "ki" ? "Die KI liest den Bon …" : "Bild wird vorbereitet …");
         const { bon, text } = weg === "ki" ? { bon: await leseMitKI(files, key, model) } : await leseMitTesseract(files, status);
         if (!l.el.isConnected) return;
         l.close();
-        openPruefen(bon, files, text);
+        openPruefen(bon, files, text, false, nachher);
       } catch (err) { status(err.message); knopf.disabled = false; }
     };
   };
   l.body.onclick = e => {
-    const w = e.target.closest("[data-weg]")?.dataset.weg;
+    const w = e.target.closest("button[data-weg]")?.dataset.weg;
     if (w) { merke(KEY_STORE, $("#apikey", l.body)?.value.trim() || lies(KEY_STORE)); weg = w; return draw(); }
     if (e.target.closest("[data-bon]")) $("#bonfile", l.body).click();
   };
   draw();
+  if (foto) $("#bonfile", l.body).onchange({ target: { files: foto, value: "" } });
 }
 
 const bekannteLaeden = () => [...new Set([...LAEDEN, ...preise.bons.map(b => b.laden)])].filter(n => n && n !== "Ohne Laden");
@@ -8272,12 +8528,47 @@ function besterLaden(roh, text = "") {
   }
   return best || roh;
 }
+/* Bonsumme: „Summe“; fehlt sie oder passt die Kartenzahlung besser zu den Positionen, dann diese */
+function bonSummeWahl(summe, karte, positionen) {
+  if (!(karte > 0)) return summe > 0 ? summe : null;
+  if (!(summe > 0)) return karte;
+  const p = positionen.reduce((a, x) => a + x.preis, 0);
+  return Math.abs(summe - p) > .01 && Math.abs(karte - p) < Math.abs(summe - p) ? karte : summe;
+}
+/* Packungsinhalt aus der Bezeichnung in kg oder l; null heißt „1 Packung“.
+   „4x64 31g“ = 4 Stück zu 31 g, „41g 15x10“ = 15 Stück zu 41 g (die zweite Zahl zählt Teile je Stück) */
+function bonPackung(text) {
+  const t = String(text).toLowerCase(), N = "(\\d+(?:[,.]\\d+)?)", E = "(kg|ml|g|l)(?![a-zäöü])";
+  const fertig = (wert, e, mal = 1) => {
+    const [m, einheit] = alsBon(zahl(wert) * mal, e);
+    return m > 0 && m <= 50 ? { menge: Math.round(m * 1e6) / 1e6, einheit } : null;
+  };
+  let m;
+  if ((m = t.match(new RegExp(`(\\d{1,2})\\s*x\\s*\\d{1,3}\\s+${N}\\s*${E}`)))) return fertig(m[2], m[3], Number(m[1]));
+  if ((m = t.match(new RegExp(`${N}\\s*${E}\\.?\\s*(\\d{1,3})\\s*x\\s*\\d`)))) return fertig(m[1], m[2], Number(m[3]));
+  if ((m = t.match(new RegExp(`(\\d{1,2})\\s*x\\s*${N}\\s*${E}`)))) return fertig(m[2], m[3], Number(m[1]));
+  if ((m = t.match(new RegExp(`${N}\\s*${E}`)))) return fertig(m[1], m[2]);
+  /* Lesefehler: „l“ als 1 („1,51“), „g“ als 9 („2509“) */
+  if ((m = t.match(/(?<![\d,.])([0-5][,.]\d{1,2})1(?!\d)/))) return fertig(m[1], "l");
+  if ((m = t.match(/(\d{1,2})\s*x\s*\d{1,3}\s+(\d{1,3})9(?![\d,.%])/))) return fertig(m[2], "g", Number(m[1]));
+  if ((m = t.match(/(?<![\d,.])(\d{2,3})9(?![\d,.%])/)) && Number(m[1]) % 5 === 0) return fertig(m[1], "g");
+  return null;
+}
 /* Übersicht zum Vergleich mit dem Bon; alles lässt sich korrigieren. alt = gespeicherter Bon */
-function openPruefen(bon, files = [], text = "", alt = false) {
-  const urls = files.map(f => URL.createObjectURL(f));
-  if (!alt) bon.laden = besterLaden(bon.laden, text);
-  /* roh: Menge wie gelesen; auto: Vorschlag der Erkennung */
-  const merkeRoh = p => Object.assign(p, { roh: { menge: p.menge, einheit: p.einheit }, auto: p.produkt });
+function openPruefen(bon, files = [], text = "", alt = false, fertig = null) {
+  const urls = files.map(f => URL.createObjectURL(f)), heute = new Date().toLocaleDateString("sv-SE");
+  if (!alt) { bon.laden = besterLaden(bon.laden, text); if (!bon.datum || bon.datum > heute) bon.datum = heute; }
+  let alsEinkauf = true;
+  /* anzahl: gekaufte Packungen; gewogen: Gewicht steht auf dem Bon; roh: ohne Gelerntes; auto: Vorschlag der Erkennung */
+  const merkeRoh = p => {
+    p.gewogen = p.einheit !== "Stk";
+    p.anzahl = p.gewogen ? 1 : p.menge;
+    const pk = !alt && !p.gewogen && bonPackung(p.bonText);
+    if (pk) Object.assign(p, { menge: Math.round(p.anzahl * pk.menge * 1000) / 1000, einheit: pk.einheit });
+    return Object.assign(p, { roh: { menge: p.menge, einheit: p.einheit }, auto: p.produkt });
+  };
+  /* Name geändert: Menge neu aus der Bezeichnung lesen */
+  const neuLesen = p => { if (!p.gewogen) { Object.assign(p, { menge: p.anzahl, einheit: "Stk", produkt: p.auto }); const hand = p.produkt; merkeRoh(p); p.auto = hand; } };
   bon.positionen.forEach(merkeRoh);
   /* gelernte Zuordnung dieses Ladens anwenden; von Hand Gewähltes bleibt */
   const anwenden = p => {
@@ -8289,7 +8580,7 @@ function openPruefen(bon, files = [], text = "", alt = false) {
     p.aehnlich = !!nah;
     Object.assign(p, p.roh);
     /* gewogene Ware behält die Menge vom Bon */
-    if (m && p.roh.einheit === "Stk" && m.einheit !== "Stk") Object.assign(p, { menge: Math.round(p.roh.menge * m.menge * 1000) / 1000, einheit: m.einheit });
+    if (m && !p.gewogen) Object.assign(p, { menge: Math.round(p.anzahl * m.menge * 1000) / 1000, einheit: m.einheit });
   };
   if (!alt) bon.positionen.forEach(anwenden);
   const vorhanden = n => !!n && (!!findByName(n) || state.entfernt.some(i => label(i).toLowerCase() === n.toLowerCase()) || ALL.some(a => a.name.toLowerCase() === n.toLowerCase()));
@@ -8316,13 +8607,16 @@ function openPruefen(bon, files = [], text = "", alt = false) {
         if (!Object.keys(je).length) delete preise.kuerzel[anderes];
       }
       if (p.preis > 0) { const je = preise.kuerzel[key] ||= {}; je[bon.laden] = bonVereint(je[bon.laden], p.bonText); }
-      if (p.roh.einheit !== "Stk") continue;
-      if (p.einheit === "Stk") { if (!alt) delete preise.bonMengen[k]; }
-      else preise.bonMengen[k] = { menge: Math.round(p.menge / (p.roh.menge || 1) * 1000) / 1000, einheit: p.einheit };
+      if (p.gewogen) continue;
+      const je = Math.round(p.menge / (p.anzahl || 1) * 1000) / 1000;
+      if (p.einheit === "Stk" && je === 1) { if (!alt) delete preise.bonMengen[k]; }
+      else preise.bonMengen[k] = { menge: je, einheit: p.einheit };
     }
     if (neue) save();
     preise.bons = [...preise.bons.filter(b => b.id !== bon.id), cleanBon(bon)];
-    savePreise(); l.close();
+    savePreise();
+    bonEinkauf(preise.bons.at(-1), !alt && alsEinkauf);
+    l.close(); save(); fertig?.(bon);
   });
   const produktKnopf = p => {
     const n = p.produkt, da = vorhanden(n) || p.neu;
@@ -8330,7 +8624,8 @@ function openPruefen(bon, files = [], text = "", alt = false) {
     return `<button type="button" class="bprod${da ? "" : " offen"}" data-prod aria-label="Produkt ${n ? esc(n) : "wählen"}"><span class="sym">${n ? pic(findByName(n)?.sym || rSym(n), n) : ico("plus")}</span><span class="grow">${n ? esc(show(n)) : "Produkt wählen"}${unter ? `<small>${unter}</small>` : ""}</span></button>${n ? `<button type="button" class="btn del2" data-leeren aria-label="Zuordnung entfernen">✕</button>` : ""}`;
   };
   const feld = (p, i) => {
-    const [menge, einheit] = bonMenge(p);
+    let [menge, einheit] = bonMenge(p);
+    if (einheit === "Stk" && !alt && p.bonText && p.preis > 0) einheit = "Packung";
     return `<div class="bpos" data-i="${i}">
     <div class="bkopf"><input class="btext" value="${esc(p.bonText)}" placeholder="Name auf dem Bon" aria-label="Name auf dem Bon" maxlength="80" autocomplete="off"><button class="btn del2" data-weg aria-label="Position entfernen">${ico("trash")}</button></div>
     <div class="bwahl">${produktKnopf(p)}</div>
@@ -8382,6 +8677,7 @@ function openPruefen(bon, files = [], text = "", alt = false) {
       <div class="bliste">${bon.positionen.map(feld).join("")}</div>
       <p class="note" id="bvergleich" role="status"></p>
       ${group(menuCell("plus", "Position ergänzen", 'data-neu'))}
+      ${alt ? "" : `<h2></h2>${group(`<label class="cell"><span class="grow">Als Einkauf speichern<div class="tags">erscheint in der Einkaufshistorie</div></span><input type="checkbox" id="balseinkauf" ${alsEinkauf ? "checked" : ""}></label>`)}`}
       ${text ? `<details><summary class="note">Erkannten Text anzeigen</summary><pre class="note">${esc(text)}</pre></details>` : ""}
       ${alt ? dangerButton("bondel", "Bon löschen") : ""}
       `;
@@ -8390,11 +8686,13 @@ function openPruefen(bon, files = [], text = "", alt = false) {
   l.body.oninput = summe;
   /* anderer Laden oder korrigierter Name: Zuordnungen neu anwenden */
   l.body.onchange = e => {
+    if (e.target.id === "balseinkauf") return alsEinkauf = e.target.checked;
     if (e.target.id === "bladenwahl" && e.target.value === "*") { $("#bladenfeld", l.body).hidden = false; return $("#bladen", l.body).focus(); }
     if (e.target.matches("#bladenwahl, #bladen")) { lesen(); if (!alt) bon.positionen.forEach(anwenden); return draw(); }
     if (e.target.matches(".btext") && !alt) {
       lesen();
       const el = e.target.closest(".bpos"), p = bon.positionen[el.dataset.i];
+      neuLesen(p);
       anwenden(p);
       el.outerHTML = feld(p, el.dataset.i);
     }
@@ -8415,6 +8713,64 @@ function openPruefen(bon, files = [], text = "", alt = false) {
     if (e.target.closest("#bondel") && confirm("Diesen Bon und seine Preise löschen?")) { preise.bons = preise.bons.filter(b => b.id !== bon.id); savePreise(); l.close(); }
   };
   draw();
+}
+
+/* „Bon“ im Einkaufswagen: Kamera öffnen, Bon prüfen, danach Gekauftes abhaken */
+function bonFoto() {
+  const feld = document.createElement("input");
+  feld.type = "file"; feld.accept = "image/*"; feld.setAttribute("capture", "environment"); feld.id = "bonkamera"; feld.hidden = true;
+  $("#bonkamera")?.remove();
+  document.body.append(feld);
+  feld.onchange = () => { const fotos = [...feld.files]; feld.remove(); if (fotos.length) openBon(fotos, bonAbgleich); };
+  feld.click();
+}
+/* aktive, offene Elemente der Ansicht, die auf dem Bon stehen; rest = was noch fehlt (null = alles gekauft) */
+function bonTreffer(bon) {
+  const basis = (menge, e) => e === "g" ? [menge / 1000, "kg"] : e === "ml" ? [menge / 1000, "l"] : [menge, e === "kg" || e === "l" ? e : "Stk"];
+  return shown().filter(i => i.aktiv && !i.erledigt).map(i => {
+    const it = itemById(i.id), name = label(it).toLowerCase();
+    const pos = bon.positionen.filter(p => p.preis > 0 && p.produkt.toLowerCase() === name);
+    if (!pos.length) return null;
+    const t = { it, rest: null, gekauft: "" };
+    if (!UNITS[it.unit] || !(it.qty > 0)) return t;
+    const [soll, e] = basis(it.qty, it.unit);
+    let ist = 0;
+    for (const p of pos) {
+      /* Stückwaren zählen Packungen, Gewogenes und Flüssiges die Menge */
+      if (e === "Stk") { if (p.gewogen) return t; ist += p.anzahl ?? (p.einheit === "Stk" ? p.menge : 1); }
+      else if (p.einheit === e) ist += p.menge;
+      else return t;
+    }
+    const zu = v => it.unit === "g" || it.unit === "ml" ? Math.round(v * 1000) : Math.round(v * 1000) / 1000;
+    t.gekauft = `${zu(ist).toLocaleString("de-DE")} ${it.unit}`;
+    if (soll - ist > .0005) t.rest = zu(soll - ist);
+    return t;
+  }).filter(Boolean);
+}
+function bonAbgleich(bon) {
+  const treffer = bonTreffer(bon);
+  if (!treffer.length) return toast("Preise aktualisiert. Nichts Offenes auf dem Bon gefunden.");
+  const blatt = document.createElement("div");
+  blatt.className = "sheetbg";
+  blatt.id = "bonabgleich";
+  blatt.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="Vom Bon abhaken"><div class="sheethead"><button type="button" class="btn" data-nein aria-label="Ignorieren">✕</button><span class="grow" style="text-align:center">Vom Bon abhaken</span><button type="button" class="btn" data-ja aria-label="Übernehmen">${ico("check", 2.8)}</button></div>
+    <div class="sheetbody" style="max-height:60vh;overflow-y:auto">${group(treffer.map((t, n) => `<div class="cell bzeile"><span class="sym">${pic(t.it.sym, t.it.text)}</span><span class="grow">${esc(show(t.it.text))}
+      <div class="tags">${t.rest === null ? `${t.gekauft ? `gekauft ${esc(t.gekauft)} · ` : ""}wird abgehakt` : `gekauft ${esc(t.gekauft)} von ${esc(qtyText(t.it))} · noch ${esc(t.rest.toLocaleString("de-DE"))} ${esc(t.it.unit)}`}</div></span>
+      ${t.rest === null ? `<span class="tick">${ico("check")}</span>` : `<label class="bfertig">erledigt <input type="checkbox" data-n="${n}"></label>`}</div>`).join(""))}</div></div>`;
+  $("#layers").append(blatt);
+  blatt.onclick = e => {
+    if (e.target.closest("[data-nein]")) return blatt.remove();
+    if (!e.target.closest("[data-ja]")) return;
+    const fertig = new Set($$("input[data-n]:checked", blatt).map(c => Number(c.dataset.n)));
+    blatt.remove();
+    change(() => {
+      treffer.forEach((t, n) => {
+        if (t.rest === null || fertig.has(n)) setDone(t.it, true);
+        else t.it.qty = t.rest;
+      });
+      return `${treffer.length} ${treffer.length === 1 ? "Element" : "Elemente"} vom Bon übernommen`;
+    });
+  };
 }
 
 /* gespeicherte Bons, Export und Import der Preisdatei */
@@ -8453,7 +8809,7 @@ function openPreise() {
 const EINKAUF_STORE = tk("einkaufsliste.einkaeufe.v1");
 const betrag = v => Number.isFinite(v) ? v : null;
 const cleanEinkaeufe = a => (Array.isArray(a) ? a : []).filter(e => e && /^\d{4}-\d\d-\d\d$/.test(e.datum) && Array.isArray(e.items)).map(e => ({
-  id: String(e.id), datum: e.datum, name: String(e.name || "Einkaufsliste"), bonId: String(e.bonId || ""), bonSumme: betrag(e.bonSumme),
+  id: String(e.id), datum: e.datum, name: String(e.name || "Einkaufsliste"), bonId: String(e.bonId || ""), bonSumme: betrag(e.bonSumme), ...(e.ausBon === true ? { ausBon: true } : {}),
   items: e.items.map(i => ({ name: String(i?.name || ""), menge: String(i?.menge || ""), schaetz: betrag(i?.schaetz), bon: betrag(i?.bon) }))
 }));
 let einkaeufe = [];
@@ -8483,17 +8839,40 @@ function verknuepfe(e, bonId) {
   }
 }
 function gesamtVon(e) {
-  if (e.bonId && e.bonSumme !== null) return { wert: e.bonSumme, text: "laut Kassenbon" };
-  const mit = e.items.filter(i => i.schaetz !== null);
+  if (e.bonSumme !== null) return { wert: e.bonSumme, text: e.bonId ? "laut Kassenbon" : "selbst eingetragen" };
+  const mit = e.items.filter(i => (i.bon ?? i.schaetz) !== null);
   if (!mit.length) return { wert: null, text: "ohne Preis" };
-  return { wert: mit.reduce((s, i) => s + i.schaetz, 0), text: mit.length < e.items.length ? `geschätzt, ${mit.length} von ${e.items.length} mit Preis` : "geschätzt" };
+  const art = mit.every(i => i.bon !== null) ? "Summe der Preise" : "geschätzt";
+  return { wert: mit.reduce((s, i) => s + (i.bon ?? i.schaetz), 0), text: mit.length < e.items.length ? `${art}, ${mit.length} von ${e.items.length} mit Preis` : art };
+}
+const einkaufGenau = e => e.bonSumme !== null;
+/* Artikel eines Einkaufs, der aus einem Bon entsteht (ohne Pfand und Rabatte) */
+const bonArtikel = b => b.positionen.filter(p => p.preis > 0 && !/pfand|leergut|tragetasche/i.test(p.bonText)).map(p => {
+  const [m, e] = bonMenge(p);
+  return { name: p.produkt || p.bonText, menge: `${m.toLocaleString("de-DE", { maximumFractionDigits: 3 })} ${e}`, schaetz: null, bon: p.preis };
+});
+/* nach dem Speichern eines Bons: vorhandenen Einkauf aktualisieren oder (neu = true) einen anlegen */
+function bonEinkauf(b, neu) {
+  let e = einkaeufe.find(x => x.bonId === b.id);
+  const namen = new Set(b.positionen.map(p => p.produkt.toLowerCase()).filter(Boolean));
+  /* derselbe Einkauf wurde schon aus der Liste gespeichert */
+  if (!e && neu) e = einkaeufe.find(x => !x.bonId && x.datum === b.datum && x.items.some(i => namen.has(i.name.toLowerCase())));
+  if (!e && !neu) return;
+  if (!e) einkaeufe.push(e = { id: `E-${b.datum.replace(/-/g, "")}-${uid().slice(-5)}`, datum: b.datum, name: b.laden, bonId: b.id, bonSumme: null, ausBon: true, items: [] });
+  if (e.ausBon) Object.assign(e, { datum: b.datum, bonId: b.id, bonSumme: Math.round(bonSummeVon(b) * 100) / 100, items: bonArtikel(b) });
+  else {
+    const eigene = e.items.map(i => i.bon);
+    verknuepfe(e, b.id);
+    e.items.forEach((i, n) => i.bon ??= eigene[n]);
+  }
+  saveEinkaeufe();
 }
 const preisText = (wert, genau) => wert === null ? "–" : (genau ? "" : "≈ ") + euro(wert);
 /* Bons rund um das Einkaufsdatum (ohne von Hand eingegebene Preise) */
 const passendeBons = datum => preise.bons.filter(b => !b.id.startsWith("hand-") && b.datum && Math.abs(tage(datum, b.datum)) <= 3);
 const bonWahl = (datum, gewaehlt) => `<h2>Kassenbon (genauer Preis)</h2><div class="field"><select id="ebon" aria-label="Kassenbon"><option value="">Ohne Bon (Schätzung)</option>${passendeBons(datum).map(b => `<option value="${esc(b.id)}" ${b.id === gewaehlt ? "selected" : ""}>${esc(`${b.laden}, ${deDatum(b.datum)}, ${euro(bonSummeVon(b))}`)}</option>`).join("")}</select></div>`;
 const einkaufZeilen = e => group(e.items.map(i => `<div class="cell"><span class="grow">${esc(show(i.name))}${i.menge ? `<div class="tags">${esc(i.menge)}</div>` : ""}</span><span>${preisText(i.bon ?? i.schaetz, i.bon !== null)}</span></div>`).join(""));
-const einkaufSumme = e => { const g = gesamtVon(e); return `<p class="summe">${preisText(g.wert, !!e.bonId)}</p><p class="note">${g.text}</p>`; };
+const einkaufSumme = e => { const g = gesamtVon(e); return `<p class="summe">${preisText(g.wert, einkaufGenau(e))}</p><p class="note">${g.text}</p>`; };
 
 function openEinkauf() {
   const liste = abgehakte();
@@ -8503,9 +8882,18 @@ function openEinkauf() {
     items: liste.map(i => ({ name: label(i), menge: qtyText(i) || "", schaetz: posten(i)?.summe ?? null, bon: null })) };
   const laden = platt(LOGOS[aktListe()?.logo]?.[0] || name);
   const heute = passendeBons(datum).find(b => b.datum === datum && platt(b.laden) && (laden.includes(platt(b.laden)) || platt(b.laden).includes(laden)));
-  if (heute) verknuepfe(e, heute.id);
+  const namen = new Set(e.items.map(i => i.name.toLowerCase()));
+  const ausBon = einkaeufe.find(x => x.ausBon && x.datum === datum && x.items.some(i => namen.has(i.name.toLowerCase())));
+  if (heute || ausBon) verknuepfe(e, ausBon?.bonId || heute.id);
   let leeren = true;
   const l = layer("Einkauf speichern", "Speichern", () => {
+    /* der aus demselben Bon entstandene Eintrag geht hierin auf; nur dort Stehendes bleibt erhalten */
+    const alt = e.bonId && einkaeufe.find(x => x.ausBon && x.bonId === e.bonId);
+    if (alt) {
+      const da = new Set(e.items.map(i => i.name.toLowerCase()));
+      e.items.push(...alt.items.filter(i => !da.has(i.name.toLowerCase())));
+      einkaeufe = einkaeufe.filter(x => x !== alt);
+    }
     einkaeufe.push(e);
     saveEinkaeufe();
     if (leeren) liste.forEach(i => { const it = itemById(i.id); setDone(it, false); setAktiv(it, false); });
@@ -8534,9 +8922,9 @@ function openHistorie() {
       monate.get(m).push(e);
     }
     l.body.innerHTML = [...monate].map(([m, a]) => {
-      const summe = a.reduce((s, e) => s + (gesamtVon(e).wert || 0), 0), genau = a.every(e => e.bonId);
+      const summe = a.reduce((s, e) => s + (gesamtVon(e).wert || 0), 0), genau = a.every(einkaufGenau);
       return `<h2>${new Date(m + "-15").toLocaleDateString("de-DE", { month: "long", year: "numeric" })} · ${a.length === 1 ? "1 Einkauf" : a.length + " Einkäufe"} · ${preisText(summe || null, genau)}</h2>`
-        + group(a.map(e => `<button class="cell" data-eid="${esc(e.id)}"><span class="grow">${esc(e.name)}<div class="tags">${deDatum(e.datum)} · ${e.items.length} Artikel · ${gesamtVon(e).text}</div></span><span>${preisText(gesamtVon(e).wert, !!e.bonId)}</span></button>`).join(""));
+        + group(a.map(e => `<button class="cell" data-eid="${esc(e.id)}"><span class="grow">${esc(e.name)}<div class="tags">${deDatum(e.datum)} · ${e.items.length} Artikel · ${gesamtVon(e).text}</div></span><span>${preisText(gesamtVon(e).wert, einkaufGenau(e))}</span></button>`).join(""));
     }).join("") || `<p class="note">Noch keine Einkäufe gespeichert. Hake Elemente ab und tippe auf <b>Einkauf speichern</b>.</p>`;
   };
   l.body.onclick = ev => { const id = ev.target.closest("[data-eid]")?.dataset.eid; if (id) openEinkaufDetail(id, draw); };
@@ -8544,16 +8932,53 @@ function openHistorie() {
 }
 
 function openEinkaufDetail(id, done) {
-  const e = einkaeufe.find(x => x.id === id), l = layer(e.name);
-  const draw = () => l.body.innerHTML = `${einkaufSumme(e)}
-    <p class="note">${deDatum(e.datum)} · ${esc(e.id)}</p>
-    ${bonWahl(e.datum, e.bonId)}
-    <h2>Gekauft (${e.items.length})</h2>${einkaufZeilen(e)}
-    ${dangerButton("edel", "Einkauf löschen")}`;
-  l.body.onchange = ev => { if (ev.target.id === "ebon") { verknuepfe(e, ev.target.value); saveEinkaeufe(); draw(); done(); } };
+  const orig = einkaeufe.find(x => x.id === id), e = structuredClone(orig);
+  const l = layer("Einkauf bearbeiten", "Speichern", () => {
+    lesen();
+    if (!e.datum) return toast("Bitte das Datum angeben.");
+    e.items = e.items.filter(i => i.name);
+    if (JSON.stringify(e.items) !== JSON.stringify(orig.items)) delete e.ausBon;
+    einkaeufe = einkaeufe.map(x => x === orig ? e : x);
+    saveEinkaeufe(); l.close(); done();
+  });
+  const feld = (i, n) => `<div class="bpos epos" data-i="${n}">
+    <div class="bkopf"><input class="ename" value="${esc(i.name)}" placeholder="Artikel" aria-label="Artikel" maxlength="80"><button type="button" class="btn del2" data-eweg aria-label="Artikel entfernen">${ico("trash")}</button></div>
+    <div class="bzahlen"><input class="emenge" value="${esc(i.menge)}" placeholder="Menge" aria-label="Menge" maxlength="30"><input class="epreis" inputmode="decimal" value="${dez(i.bon ?? i.schaetz)}" placeholder="Preis" aria-label="Preis"><span>€</span></div></div>`;
+  /* nur Geändertes übernehmen, damit Schätzungen Schätzungen bleiben */
+  const lesen = () => {
+    e.name = $("#ename", l.body).value.trim() || "Einkauf";
+    e.datum = $("#edatum", l.body).value;
+    const s = $("#esumme", l.body);
+    if (s.value !== s.defaultValue) e.bonSumme = s.value.trim() ? zahl(s.value) : null;
+    $$(".epos", l.body).forEach(el => {
+      const i = e.items[el.dataset.i], preis = $(".epreis", el);
+      i.name = $(".ename", el).value.trim();
+      i.menge = $(".emenge", el).value.trim();
+      if (preis.value !== preis.defaultValue) { i.bon = preis.value.trim() ? zahl(preis.value) : null; if (i.bon === null) i.schaetz = null; }
+    });
+  };
+  const draw = () => {
+    l.body.innerHTML = `${einkaufSumme(e)}<p class="note">${esc(e.id)}</p>
+      <h2>Name</h2><div class="field"><input type="text" id="ename" value="${esc(e.name)}" maxlength="60"></div>
+      <h2>Datum</h2><div class="field"><input type="date" id="edatum" value="${e.datum}"></div>
+      <h2>Gesamtbetrag (€, leer = Summe der Artikel)</h2><div class="field"><input id="esumme" inputmode="decimal" value="${dez(e.bonSumme)}"></div>
+      ${bonWahl(e.datum, e.bonId)}
+      ${e.bonId && preise.bons.some(b => b.id === e.bonId) ? group(menuCell("import", "Kassenbon bearbeiten", "data-ebon")) : ""}
+      <h2>Gekauft (${e.items.length})</h2><div class="bliste">${e.items.map(feld).join("")}</div>
+      ${group(menuCell("plus", "Artikel ergänzen", "data-eneu"))}
+      ${dangerButton("edel", "Einkauf löschen")}`;
+  };
+  l.body.onchange = ev => { if (ev.target.id === "ebon") { lesen(); delete e.ausBon; verknuepfe(e, ev.target.value); draw(); } };
   l.body.onclick = ev => {
+    const weg = ev.target.closest("[data-eweg]");
+    if (weg) { lesen(); e.items.splice(weg.closest(".epos").dataset.i, 1); return draw(); }
+    if (ev.target.closest("[data-eneu]")) { lesen(); e.items.push({ name: "", menge: "", schaetz: null, bon: null }); draw(); return $(".epos:last-child .ename", l.body).focus(); }
+    if (ev.target.closest("[data-ebon]")) {
+      l.close();
+      return openPruefen(structuredClone(preise.bons.find(b => b.id === e.bonId)), [], "", true, () => { done(); openEinkaufDetail(id, done); });
+    }
     if (!ev.target.closest("#edel")) return;
-    einkaeufe = einkaeufe.filter(x => x !== e);
+    einkaeufe = einkaeufe.filter(x => x !== orig);
     saveEinkaeufe(); l.close(); done();
   };
   draw();
@@ -8563,15 +8988,15 @@ function openEinkaufDetail(id, done) {
    Festgehalten wird der Inhalt (Elemente, Listen, Kategorien, Gerichte, Favoriten, Preise, Einkäufe), nicht die Ansicht.
    Anfangszustand ist der Stand beim Öffnen der App. */
 var hist = null, histGeplant = false;
-const ANSICHT_KEYS = ["sort", "tags", "note", "modus", "hideDone", "hideOff", "kauf", "groesse"];
+const ANSICHT_KEYS = ["sort", "tags", "note", "modus", "hideDone", "hideOff", "kauf", "groesse", "ladenAus"];
 function histStand() {
-  const { items, cats, entfernt, favoriten, eigeneLogos, listen, gewaehlt } = state;
+  const { items, cats, entfernt, favoriten, eigeneLogos, listen, gewaehlt } = state, favProdukte = state.favProdukte || [];
   const ohne = (o, keys) => Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));
   const wahl = g => Object.fromEntries(Object.entries(g || {}).map(([k, w]) => [k, ohne(w, ["zu"])]));
   const e = JSON.stringify(einkaeufe), pr = JSON.stringify(preise), sch = JSON.stringify(schaetz);
   return {
-    voll: JSON.stringify({ items, cats, entfernt, favoriten, eigeneLogos, listen, gewaehlt }), e, p: pr, s: sch,
-    key: [JSON.stringify([items, cats, entfernt, favoriten, eigeneLogos, listen.map(l => ({ ...ohne(l, ANSICHT_KEYS), gewaehlt: wahl(l.gewaehlt) })), wahl(gewaehlt)]), e, pr, sch].join("\u0001")
+    voll: JSON.stringify({ items, cats, entfernt, favoriten, favProdukte, eigeneLogos, listen, gewaehlt }), e, p: pr, s: sch,
+    key: [JSON.stringify([items, cats, entfernt, favoriten, favProdukte, eigeneLogos, listen.map(l => ({ ...ohne(l, ANSICHT_KEYS), gewaehlt: wahl(l.gewaehlt) })), wahl(gewaehlt)]), e, pr, sch].join("\u0001")
   };
 }
 function histMerken() {
@@ -8622,8 +9047,8 @@ function histSchritt(art) {
   nach.push(hist.jetzt);
   histAnwenden(von.pop());
 }
-const HIST_HTML = `<div class="hist" role="toolbar" aria-label="Änderungen">${[["anfang", "anfang", "Zurücksetzen auf den Stand beim Öffnen"], ["zurueck", "rueck", "Rückgängig"], ["vor", "wieder", "Wiederholen"]]
-  .map(([art, icon, name]) => `<button type="button" data-h="${art}" aria-label="${name}" title="${name}" disabled>${ico(icon)}</button>`).join("")}</div>`;
+const HIST_HTML = `<div class="hist" role="toolbar" aria-label="Änderungen"><button type="button" class="schnalle" aria-expanded="false" aria-label="Änderungsleiste ein- oder ausklappen" title="Zurücksetzen, Rückgängig, Wiederholen"><i></i></button><div class="hreihe">${[["anfang", "anfang", "Zurücksetzen auf den Stand beim Öffnen"], ["zurueck", "rueck", "Rückgängig"], ["vor", "wieder", "Wiederholen"]]
+  .map(([art, icon, name]) => `<button type="button" data-h="${art}" aria-label="${name}" title="${name}" disabled>${ico(icon)}</button>`).join("")}</div></div>`;
 function histZeigen() {
   if (hist) $$("[data-h]").forEach(b => b.disabled = !histGeht[b.dataset.h]());
 }
@@ -8631,9 +9056,32 @@ function histZeigen() {
 function histLeiste(l, neu) {
   l.el.insertAdjacentHTML("beforeend", HIST_HTML);
   l.el._neu = neu;
+  $(".schnalle", l.el).setAttribute("aria-expanded", document.body.classList.contains("histauf"));
   histZeigen();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-h]"); if (b) histSchritt(b.dataset.h); });
+/* Schnalle: antippen klappt um, hochziehen öffnet, herunterziehen schließt; gilt auf allen Seiten */
+const histKlappen = auf => {
+  document.body.classList.toggle("histauf", auf);
+  $$(".schnalle").forEach(x => x.setAttribute("aria-expanded", auf));
+};
+let histZug = null, histGezogen = 0;
+document.addEventListener("pointerdown", e => { histZug = e.target.closest?.(".hist") ? e.clientY : null; });
+document.addEventListener("pointermove", e => {
+  if (histZug === null) return;
+  const weg = e.clientY - histZug;
+  if (Math.abs(weg) < 10) return;
+  histZug = null; histGezogen = Date.now();
+  histKlappen(weg < 0);
+});
+document.addEventListener("pointerup", () => { histZug = null; });
+document.addEventListener("pointercancel", () => { histZug = null; });
+/* das Loslassen nach dem Ziehen ist kein Antippen */
+document.addEventListener("click", e => {
+  if (!e.target.closest(".hist")) return;
+  if (Date.now() - histGezogen < 350) { e.stopPropagation(); e.preventDefault(); return; }
+  if (e.target.closest(".schnalle")) histKlappen(!document.body.classList.contains("histauf"));
+}, true);
 
 /* ---------- Testmodus ---------- */
 function testLoeschen() {
